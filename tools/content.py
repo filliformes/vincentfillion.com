@@ -248,8 +248,15 @@ PROJECTS = [
     {
         "id": "quebecoiseries", "title": "QUÉBÉCOISERIES", "year": "2018", "img": "quebecoiseries-wave",
         "format": {"fr": "pièce acousmatique stéréo, 9:15", "en": "stereo acousmatic piece, 9:15"},
-        "text": {"fr": "La nostalgie comme matériau de base ; l'échantillonnage comme technique ; le traitement comme enrobage. Pour « faire du neuf avec du vieux ».",
-                 "en": "Nostalgia as raw material; sampling as technique; processing as coating. To “make new out of old”."},
+        "text": {"fr": "Musique acousmatique.", "en": "Acousmatic music."},
+        "materials": {"fr": "échantillonnage, traitement ; fichier stéréo 24 bits / 48 kHz",
+                      "en": "sampling, processing; stereo WAV file, 24-bit / 48 kHz"},
+        "cartel": [
+            {"fr": "La nostalgie comme matériau de base ;\nL’échantillonnage comme technique ;\nLe traitement comme enrobage ;\nPour « faire du neuf avec du vieux ».",
+             "en": "Born of a desire to explore and tell Quebec culture-specific sounds, this piece grew out of it to escape to lands that were unknown to me. While softly slipping between my fingers, it tried to assert itself far from what had formed its basic idea: the need to reappropriate myself my own culture."},
+            {"fr": "Y’a comme une petite odeur de boule à mites…", "en": ""},
+            {"fr": "Née d’un désir d’explorer des sonorités propres à la culture québécoise, cette pièce a grandi pour fuguer vers des terrains qui m’étaient inconnus.", "en": ""},
+        ],
         "note": {"fr": "4e prix, Jeu de temps / Times Play (JTTP) 2018.",
                  "en": "4th prize, Jeu de temps / Times Play (JTTP) 2018."},
         "shown": [{"fr": "Ultrasons, Salle Claude-Champagne, Montréal, avril 2018", "en": "Ultrasons, Salle Claude-Champagne, Montréal, April 2018"},
