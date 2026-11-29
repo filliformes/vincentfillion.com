@@ -230,12 +230,25 @@ PROJECTS = [
     {
         "id": "ensemble", "title": "ENSEMBLE D'OSCILLATEURS", "year": "2018", "img": "ensemble-osc",
         "format": {"fr": "album, 4 compositions, 46:51", "en": "album, 4 compositions, 46:51"},
-        "text": {"fr": "Performance et arrangements.",
-                 "en": "Performance and arrangements."},
-        "note": {"fr": "Paru sous l'étiquette américaine LINE.",
-                 "en": "Released on the American label LINE."},
+        "text": {"fr": "Interprète aux oscillateurs, au sein de l'Ensemble d'oscillateurs.",
+                 "en": "Oscillator performer in the Ensemble d'oscillateurs."},
+        "materials": {"fr": "dix oscillateurs anciens (HP, Olson) en ondes sinusoïdales, générateur de bruit B&K",
+                      "en": "ten vintage oscillators (HP, Olson) playing sine waves, B&K noise generator"},
+        "note": {"fr": "Paru sous l'étiquette américaine LINE (LINE_098), le 12 octobre 2018.",
+                 "en": "Released on the American label LINE (LINE_098), October 12, 2018."},
+        # from the album page (lineimprint.bandcamp.com/album/4-compositions)
+        "cartel": [
+            {"fr": "Un ensemble d'oscillateurs anciens réuni par Nicolas Bernier au secteur des musiques numériques de l'Université de Montréal : une musique d'ondes sinusoïdales, où l'écoute compte plus que le contrôle. L'album réunit trois pièces écrites pour l'ensemble et un arrangement collectif d'une partition graphique.",
+             "en": "An ensemble of vintage oscillators gathered by Nicolas Bernier in the digital music department of the Université de Montréal: a music of sine waves, where listening matters more than control. The album brings together three pieces written for the ensemble and a collective arrangement of a graphic score."},
+            {"fr": "1. États altérés, Xavier Ménard (2017), 8:58\n2. Shaping Things (A Simple Spectrum), Francisco Meirino (2018), 14:52\n3. Ignis Fatuus (Solis), Kevin Gironnay (2016), 12:45\n4. SYN-Phon, Candas Sisman (2013-2018), 10:16",
+             "en": "1. États altérés, Xavier Ménard (2017), 8:58\n2. Shaping Things (A Simple Spectrum), Francisco Meirino (2018), 14:52\n3. Ignis Fatuus (Solis), Kevin Gironnay (2016), 12:45\n4. SYN-Phon, Candas Sisman (2013-2018), 10:16"},
+            {"fr": "Direction artistique : Nicolas Bernier. Enregistré et mixé par Nicolas Bernier, matricé par Alexis Langevin-Tétrault. Vincent Fillion joue les oscillateurs des pièces 1 à 3.",
+             "en": "Artistic direction: Nicolas Bernier. Recorded and mixed by Nicolas Bernier, mastered by Alexis Langevin-Tétrault. Vincent Fillion plays oscillators on tracks 1 to 3."},
+        ],
+        # the album, played from Bandcamp
+        "bandcamp": "3718587718",
         "gallery": ["ensemble", "ensemble-live"],
-        "press": [("LINE_098", "http://www.lineimprint.com/editions/sound/line_098/")],
+        "press": [("Bandcamp (LINE)", "https://lineimprint.bandcamp.com/album/4-compositions"), ("LINE_098", "http://www.lineimprint.com/editions/sound/line_098/")],
     },
     {
         "id": "corollaire", "title": "COROLLAIRE", "year": "2018", "img": "corollaire",

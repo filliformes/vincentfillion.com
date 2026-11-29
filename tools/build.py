@@ -380,6 +380,9 @@ def page_project(p, lang):
         vid = p["video"]["drive"]
         video = (f'<section class="wrap video"><div class="player"><iframe src="https://drive.google.com/file/d/{vid}/preview" '
                  f'title="{esc(p["title"])}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div></section>')
+    if p.get("bandcamp"):
+        video += (f'<section class="wrap video"><iframe class="bc-player" title="{esc(p["title"])}" loading="lazy" '
+                  f'src="https://bandcamp.com/EmbeddedPlayer/album={p["bandcamp"]}/size=large/bgcol=ffffff/linkcol=e2401c/tracklist=true/artwork=small/transparent=true/" seamless></iframe></section>')
     crumb = f'<a href="{href("projects", lang)}">← {C.UI["back_projects"][lang]}</a>'
     readout = f"{esc(p['title'])}, {esc(t(p['year'], lang))}"
     return head(lang, f"{p['title']} · Vincent Fillion", proj_href(pid), proj_href(pid), desc=t(p["format"], lang), seed=pid) \
