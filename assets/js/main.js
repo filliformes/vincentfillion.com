@@ -263,6 +263,24 @@
   }));
 
   /* ------------------------------------------------------------ 5c. copy email */
+  // a work's main image is its video thumbnail: one click swaps it for the player, in the same place
+  document.querySelectorAll('.lead-play').forEach((b) => b.addEventListener('click', () => {
+    const fig = b.closest('.lead');
+    const box = document.createElement('div');
+    box.className = 'player';
+    const f = document.createElement('iframe');
+    f.src = 'https://drive.google.com/file/d/' + b.dataset.drive + '/preview';
+    f.title = b.dataset.title || '';
+    f.allow = 'autoplay; fullscreen';
+    f.allowFullscreen = true;
+    box.appendChild(f);
+    const pic = fig.querySelector('img');
+    if (pic) { box.style.aspectRatio = 'auto'; box.style.height = pic.getBoundingClientRect().height + 'px'; }   // same frame as the thumbnail: the page does not jump
+    fig.querySelectorAll('img, .lead-play').forEach((el) => el.remove());
+    fig.prepend(box);
+    fig.classList.add('playing');
+  }));
+
   const copy = $('#copy');
   if (copy) copy.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(copy.dataset.email); const old = copy.textContent; copy.textContent = copy.dataset.done; setTimeout(() => { copy.textContent = old; }, 1600); } catch (e) {}

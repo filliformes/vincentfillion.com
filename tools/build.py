@@ -379,10 +379,12 @@ def page_project(p, lang):
             + (f'<figcaption>{fr_en(lang, "photo : ", "photo: ")}{esc(p["photo_credits"][g])}</figcaption>' if g in p.get("photo_credits", {}) else "")
             + '</figure>' for g in gallery_keys) + "</section>"
     video = ""
-    if p.get("video", {}).get("drive"):
-        vid = p["video"]["drive"]
-        video = (f'<section class="wrap video"><div class="player"><iframe src="https://drive.google.com/file/d/{vid}/preview" '
-                 f'title="{esc(p["title"])}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div></section>')
+    # a work with a video: the main image is its thumbnail; a click swaps it for the player (main.js)
+    lead_video = p.get("video", {}).get("drive", "")
+    play = ""
+    if lead_video:
+        play = (f'<button class="lead-play" type="button" data-drive="{lead_video}" data-title="{esc(p["title"])}" '
+                f'aria-label="{fr_en(lang, "lire la vidéo", "play the video")}"><span aria-hidden="true">▶</span></button>')
     if p.get("bandcamp"):
         video += (f'<section class="wrap video"><iframe class="bc-player" title="{esc(p["title"])}" loading="lazy" '
                   f'src="https://bandcamp.com/EmbeddedPlayer/album={p["bandcamp"]}/size=large/bgcol=ffffff/linkcol=e2401c/tracklist=true/artwork=small/transparent=true/" seamless></iframe></section>')
@@ -391,7 +393,7 @@ def page_project(p, lang):
     return head(lang, f"{p['title']} · Vincent Fillion", proj_href(pid), proj_href(pid), desc=t(p["format"], lang), seed=pid) \
         + frame(lang, "projects", proj_href(pid), readout) \
         + page_head(p["title"], f"{esc(t(p['year'], lang))}, {esc(t(p['format'], lang))}", crumb) + f"""
-<figure class="wrap lead"{f' style="--focus:{p["focus"]}"' if p.get("focus") else ''}>{img(lead, p['title'], lazy=False, full=True)}{f'<figcaption>{esc(t(p["credit"], lang))}</figcaption>' if p.get("credit") else ''}</figure>
+<figure class="wrap lead{' has-video' if lead_video else ''}"{f' style="--focus:{p["focus"]}"' if p.get("focus") else ''}>{img(lead, p['title'], lazy=False, full=True)}{play}{f'<figcaption>{esc(t(p["credit"], lang))}</figcaption>' if p.get("credit") else ''}</figure>
 <section class="wrap block split"><dl class="spec">{spec}</dl><div class="prose">{body}</div></section>
 {video}{gallery}{credits or press_html}
 """ + footer(lang)
