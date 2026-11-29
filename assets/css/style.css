@@ -405,3 +405,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* studio services: description, tools on the same line, projects in italics below */
 .services dd .tools { color: var(--fg); }
 .services dd i { font-style: italic; }
+/* the context line (second line, italics) */
+.date-row .note { font-style: italic; }
+.others p i, .spec dd i, .prose p i { font-style: italic; }
+.spec dd .meta + br { display: none; }

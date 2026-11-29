@@ -288,6 +288,13 @@ def page_dates(lang):
         + sections + bands + footer(lang)
 
 
+def note_line(p, lang):
+    """A project's optional second line, in italics."""
+    if not p.get("note"):
+        return ""
+    return f"{'<br>' if t(p.get('text', ''), lang) else ''}<i>{t(p['note'], lang)}</i>"
+
+
 def page_projects(lang):
     tiles = "".join(work_tile(p, lang) for p in project_pages())
     def other_row(p):
@@ -300,7 +307,7 @@ def page_projects(lang):
         return f"""<article class="other" id="{p['id']}">
       <span class="date">{esc(t(p['year'], lang))}</span>
       <h3>{esc(p['title'])}</h3>
-      <div><p class="meta">{esc(t(p['format'], lang))}</p><p>{two_lines(t(p['text'], lang))}</p>
+      <div><p class="meta">{esc(t(p['format'], lang))}</p><p>{two_lines(t(p['text'], lang))}{note_line(p, lang)}</p>
       {f'<ul class="shown">{shown}</ul>' if shown else ''}{f'<p class="links">{linkhtml}</p>' if linkhtml else ''}</div>
     </article>"""
     by_id = {p["id"]: p for p in C.PROJECTS}
@@ -334,7 +341,7 @@ def page_project(p, lang):
         spec = "".join(f"<div><dt>{esc(t(k, lang))}</dt><dd>{esc(t(v, lang))}</dd></div>" for k, v in O["meta"])
         gallery_keys, lead = O["gallery"], "octocosme-1"
     else:
-        body = f"<p>{two_lines(t(p['text'], lang))}</p>"
+        body = f"<p>{two_lines(t(p['text'], lang))}{note_line(p, lang)}</p>"
         spec = f"<div><dt>{fr_en(lang, 'année', 'year')}</dt><dd>{esc(t(p['year'], lang))}</dd></div>" \
                f"<div><dt>format</dt><dd>{esc(t(p['format'], lang))}</dd></div>"
         gallery_keys, lead = p.get("gallery", []), p["img"]
@@ -445,7 +452,7 @@ def page_lab(lang):
             return f'<span class="pending"{pend}>{esc(it["name"])} <span class="stars">{esc(t(it["tag"], lang))}</span></span>'
         return f'<a href="{GH}/{it["repo"]}" rel="noopener">{esc(it["name"])}</a> <span class="stars" data-repo="{it["repo"]}"></span>'
     inst = "".join(f"""<div><dt>{inst_name(it)}</dt>
-      <dd>{esc(t(it['text'], lang))} <span class="meta">{esc(it['stack'])}</span></dd></div>""" for it in C.INSTRUMENTS)
+      <dd>{esc(t(it['text'], lang))} <span class="meta">{esc(it['stack'])}</span>{note_line(it, lang)}</dd></div>""" for it in C.INSTRUMENTS)
     mdata = json.load(open(ROOT / "tools" / "modules_data.json", encoding="utf-8"))
     mods = []
     for name, cat, code, desc in C.MODULES:
