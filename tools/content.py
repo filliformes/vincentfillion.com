@@ -189,7 +189,7 @@ PROJECTS = [
         "format": {"fr": "installation audiovisuelle générative", "en": "generative audiovisual installation"},
         "text": {"fr": "Installation audiovisuelle générative.",
                  "en": "Generative audiovisual installation."},
-        # materials: in italics under the description (work pages)
+        # materials: in italics on the left, under format (work pages)
         "materials": {"fr": "text-to-image, synthèse, algorithmes génératifs", "en": "text-to-image, synthesis, generative algorithms"},
         # cartel: the exhibition label, one paragraph per item (work pages)
         "cartel": [
