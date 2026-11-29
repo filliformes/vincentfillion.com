@@ -400,3 +400,4 @@ ul { margin: 0; padding: 0; list-style: none; }
 .stage-sub a:hover { color: var(--accent); }
 .lede i { font-style: italic; }
 [data-seed="lab"] .lede { max-width: none; }
+[data-seed="contact"] .lede { max-width: none; }

@@ -70,6 +70,16 @@
     punchfx: 'punch', euclidrum: 'euclid', genera: 'genera', loopex: 'loopex', magneto: 'looper',
   };
   const P = {};             // current normalised values by semantic, for the loaded module
+  // the computer's microphone, for Loopex: asked once, kept for the page; never routed to the speakers (no feedback)
+  const MIC = { stream: null, state: 'off' };
+  const askMic = () => {
+    if (MIC.stream || MIC.state === 'asking' || MIC.state === 'denied') return Promise.resolve(MIC.stream);
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { MIC.state = 'none'; return Promise.resolve(null); }
+    MIC.state = 'asking';
+    return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } })
+      .then((s) => { MIC.stream = s; MIC.state = 'on'; return s; })
+      .catch(() => { MIC.state = 'denied'; return null; });
+  };
   const HANDLES = {
     mono: 'cutoff reso hpcut rate depth drive attack decay', ep: 'cutoff drive rate attack decay', tape: 'cutoff drive attack',
     pluck: 'cutoff decay', pad: 'cutoff', swarm: 'depth decay density', grains: 'size density',
@@ -244,6 +254,12 @@
       const input = gain(1); input.connect(out);                                       // monitor what is played
       const sp = ctx.createScriptProcessor(4096, 2, 2), mute = gain(0);
       input.connect(sp); sp.connect(mute); mute.connect(master);
+      const micIn = gain(1); micIn.connect(sp);                                        // mic -> recorder only
+      let micNode = null;
+      const micAn = ctx.createAnalyser(); micAn.fftSize = 512; micIn.connect(micAn);
+      const plugMic = (s) => { if (!s || micNode) return; micNode = ctx.createMediaStreamSource(s); micNode.connect(micIn); E.onChange && E.onChange(); };
+      askMic().then(plugMic);
+      E.micLevel = () => { const a = new Float32Array(micAn.fftSize); micAn.getFloatTimeDomainData(a); let m = 0; for (let i = 0; i < a.length; i++) m = Math.max(m, Math.abs(a[i])); return m; };
       const slots = Array.from({ length: 16 }, () => ({ state: 'empty', buf: null, rev: null, src: null, chunks: null, speed: 0.5, filter: 0.5, pan: 0.5, volume: 0.8, start: 0, end: 1, reverse: 0, send_a: 0 }));
       let recSlot = -1, sel = 0;
       sp.onaudioprocess = (e) => {
@@ -291,7 +307,7 @@
         E.onChange();
       };
       E.slotState = (k) => slots[k].state;
-      E.status = () => `T${String(sel + 1).padStart(2, '0')} ${slots[sel].state.toUpperCase()}`;
+      E.status = () => `T${String(sel + 1).padStart(2, '0')} ${slots[sel].state.toUpperCase()} ${{ on: 'MIC', asking: 'MIC?', denied: 'NO MIC', none: 'NO MIC', off: '' }[MIC.state]}`;
       E.noteOn = (i, m, vel) => {
         const k = E.slotOf(i);
         if (k >= 0) { tap(k); return { slot: k, t: performance.now() }; }
@@ -304,7 +320,7 @@
       };
       E.knob = (k, v) => { const s = slots[sel]; if (k.key in s) { s[k.key] = v; if (k.key === 'reverse' && s.src) play(sel); else applyStrip(s); } };
       E.knobModelled = (k) => ['speed', 'filter', 'pan', 'volume', 'start', 'end', 'reverse', 'send_a'].includes(k.key);
-      E.stopFns.push(() => { sp.onaudioprocess = null; slots.forEach((s) => { if (s.src) try { s.src.stop(); } catch (e) {} }); });
+      E.stopFns.push(() => { sp.onaudioprocess = null; if (micNode) micNode.disconnect(); slots.forEach((s) => { if (s.src) try { s.src.stop(); } catch (e) {} }); });
       return E;
     }
 
