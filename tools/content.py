@@ -90,7 +90,7 @@ HOME = {
     "index_blurb": {
         "projects": {"fr": "installations, performances, vidéomusique", "en": "installations, performances, videomusic"},
         "music": {"fr": "pop/rock, trip-hop, post-hardcore, expérimental", "en": "pop/rock, trip-hop, post-hardcore, experimental"},
-        "studio": {"fr": "mixage, mastering, réalisation, vj, dév", "en": "mixing, mastering, production, vj, dev"},
+        "studio": {"fr": "mixage, matriçage, réalisation, vj, dév", "en": "mixing, mastering, production, vj, dev"},
         "lab": {"fr": "instruments et outils libres, jouables ici", "en": "free instruments and tools, playable here"},
         "about": {"fr": "le parcours", "en": "the path so far"},
         "contact": {"fr": "on se parle", "en": "let's talk"},
