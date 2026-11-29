@@ -333,7 +333,7 @@ OCTOCOSME = {
         ("Lisa Tronca", {"fr": "médiation culturelle, aide à la conception et gestion de projet", "en": "cultural mediation, design assistance and project management"}),
         ("Loup Letac", {"fr": "soudure et optimisation électronique", "en": "soldering and electronic optimization"}),
     ],
-    "gallery": ["octocosme-s1", "octocosme-v1", "octocosme-3", "octocosme-p1", "octocosme-v3", "octocosme-s3", "octocosme-v2", "octocosme-p2", "octocosme-s2", "octocosme-2"],
+    "gallery": ["octocosme-s1", "octocosme-v1", "octocosme-3", "octocosme-p1", "octocosme-v3", "octocosme-s3", "octocosme-v2", "octocosme-p2", "octocosme-2"],
     "press_title": {"fr": "presse", "en": "press"},
     "press": [
         ("AN IN", "AN IN IIII, 2024", "https://www.collectifanin.com/an-in-iii-1"),

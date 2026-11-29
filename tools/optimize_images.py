@@ -19,7 +19,6 @@ JOBS = {
     "octocosme-v2":    ("assets/img/octocosme-vernissage-2.jpg", 1600),
     "octocosme-v3":    ("assets/img/octocosme-vernissage-3.jpg", 2000),
     "octocosme-s1":    ("assets/img/octocosme-still-1.png", 2000),
-    "octocosme-s2":    ("assets/img/octocosme-still-2.png", 2000),
     "octocosme-s3":    ("assets/img/octocosme-still-3.png", 2000),
     "tumultes":        ("TUMULTES/113C2722.jpg", 2000),
     "tumultes-1":      ("assets/img/tumultes-1.jpg", 2000),
