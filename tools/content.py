@@ -512,6 +512,8 @@ DATES_UI = {
     "upcoming": {"fr": "à venir et en cours", "en": "upcoming and ongoing"},
     "bands": {"fr": "Je joue aussi régulièrement", "en": "I also play regularly"},
     "bands_link": {"fr": "en spectacle avec Le Winston Band", "en": "on stage with Le Winston Band"},
+    "bands_and": {"fr": "et pas de signal", "en": "and pas de signal"},
+    "pds_links": [("Instagram", "https://www.instagram.com/pasdesignal____"), ("Facebook", "https://www.facebook.com/p/pas-de-signal-100087411264610/")],
 }
 DATES = [
     {"start": "2027-01-27", "title": "Jeu formes·ondes",
