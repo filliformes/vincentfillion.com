@@ -295,3 +295,5 @@ ul { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 860px) { .date-row { grid-template-columns: 1fr; } .date-row .links { justify-content: flex-start; } }
 .say.bands { max-width: none; }
 .say.bands a { white-space: nowrap; }
+/* narrow columns: justification opens big gaps, keep them ragged */
+.rel-role, .date-row .where, .spec dd { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
