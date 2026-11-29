@@ -383,8 +383,8 @@ STUDIO = {
 # --------------------------------------------------------------------- lab
 LAB = {
     "intro": {
-        "fr": "Depuis 2026, je conçois des instruments et effets audionumériques sous le nom de Filliformes, et je les partage : tout est libre (open-source) et sur GitHub. Appuyez sur les pads pour entendre le caractère de chaque module pour l'Ableton Move (des esquisses jouées dans votre navigateur, pas les vrais moteurs).",
-        "en": "Since 2026 I have been designing digital audio instruments and effects under the name Filliformes, and sharing them: everything is open source and on GitHub. Press the pads to hear each Ableton Move module's character (sketches played in your browser, not the real engines).",
+        "fr": "Depuis 2026, je conçois des instruments et effets audionumériques sous le nom de Filliformes, et je les partage : tout est libre (open-source) et sur GitHub.<br><i>Appuyez sur les pads pour entendre des exemples de chaque module pour l'Ableton Move.</i>",
+        "en": "Since 2026 I have been designing digital audio instruments and effects under the name Filliformes, and sharing them: everything is free (open source) and on GitHub.<br><i>Press the pads to hear examples of each module for Ableton Move.</i>",
     },
     "instruments_title": {"fr": "instruments", "en": "instruments"},
     "pads_title": {"fr": "modules pour l'Ableton Move (Schwung)", "en": "Ableton Move modules (Schwung)"},

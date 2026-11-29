@@ -398,3 +398,5 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* links in the home statement: clickable through the stage, underlined, white */
 .stage-sub a { pointer-events: auto; color: #fff; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
 .stage-sub a:hover { color: var(--accent); }
+.lede i { font-style: italic; }
+[data-seed="lab"] .lede { max-width: none; }

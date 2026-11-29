@@ -450,7 +450,7 @@ def page_lab(lang):
     title = "filliformes"
     readout = fr_en(lang, f"{len(C.MODULES)} modules, {len(C.INSTRUMENTS)} instruments, tout est libre", f"{len(C.MODULES)} modules, {len(C.INSTRUMENTS)} instruments, all open source")
     return head(lang, f"{label('lab', lang).capitalize()} · Filliformes · Vincent Fillion", href("lab", lang), href("lab", other(lang)), seed="lab") \
-        + frame(lang, "lab", href("lab", other(lang)), readout) + page_head(title, esc(t(L["intro"], lang))) + f"""
+        + frame(lang, "lab", href("lab", other(lang)), readout) + page_head(title, t(L["intro"], lang)) + f"""
 <section class="wrap block">
   <div class="row-head"><h2>{esc(t(L['pads_title'], lang))}</h2><span class="meta">{esc(t(L['move_hint'], lang))}</span></div>
   <div class="move-wrap">
