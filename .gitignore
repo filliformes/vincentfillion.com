@@ -1,0 +1,9 @@
+# raw sources: never deployed (web copies live in assets/media)
+assets/img/
+OCTOCOSME/
+TUMULTES/
+Fichiers du site/
+Musique.txt
+add.txt
+tools/__pycache__/
+.claude/

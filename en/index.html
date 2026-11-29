@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-page="home">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vincent Fillion — sound, image, instruments</title>
+<meta name="description" content="Vincent Fillion — audiovisual artist, musician, mixing and mastering engineer, VJ and creative developer in Montréal.">
+<link rel="canonical" href="https://vincentfillion.com/en/index.html">
+<link rel="alternate" hreflang="fr" href="https://vincentfillion.com/fr/index.html">
+<link rel="alternate" hreflang="en" href="https://vincentfillion.com/en/index.html">
+<link rel="alternate" hreflang="x-default" href="https://vincentfillion.com/fr/index.html">
+<meta property="og:title" content="Vincent Fillion — sound, image, instruments">
+<meta property="og:description" content="Vincent Fillion — audiovisual artist, musician, mixing and mastering engineer, VJ and creative developer in Montréal.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vincentfillion.com/en/index.html">
+<meta property="og:image" content="https://vincentfillion.com/assets/media/hero.webp">
+<meta property="og:locale" content="en_CA">
+<meta name="theme-color" content="#EEEAE0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121210" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var t=localStorage.getItem('vf-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;localStorage.setItem('vf-lang','en')}catch(e){}})()</script>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700,800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="index.html" aria-label="Vincent Fillion, home"><span class="led" aria-hidden="true"></span>vincent fillion</a>
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <ol><li><a href="projects.html"><span class="n">01</span>projects</a></li><li><a href="music.html"><span class="n">02</span>music</a></li><li><a href="studio.html"><span class="n">03</span>studio</a></li><li><a href="lab.html"><span class="n">04</span>lab</a></li><li><a href="about.html"><span class="n">05</span>about</a></li><li><a href="contact.html"><span class="n">06</span>contact</a></li></ol>
+  </nav>
+  <div class="bar-tools">
+    <div class="seg mono" aria-label="Language"><a href="../fr/index.html" hreflang="fr" lang="fr" data-lang="fr">FR</a><span class="on" aria-current="true">EN</span></div>
+    <button class="switch" id="theme" type="button" aria-label="Day / night" title="Day / night"><span></span></button>
+    <button class="nav-toggle mono" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="screen">
+    <canvas class="dither" data-src="../assets/media/hero.webp" data-hud="hud" role="img" aria-label="Vincent Fillion playing OCTOCOSM[E]"></canvas>
+    <noscript><img class="screen-img" src="../assets/media/hero.webp" srcset="../assets/media/hero-sm.webp 720w, ../assets/media/hero.webp 2000w" sizes="100vw" alt="Vincent Fillion playing OCTOCOSM[E]" fetchpriority="high"></noscript>
+    <div class="hud mono" id="hud" aria-hidden="true"><span>CH-01</span><span data-hud="grain">G 020</span><span data-hud="seuil">S 050</span><span data-hud="teinte">T 000</span></div>
+  </div>
+  <div class="panel">
+    <h1 class="wordmark">vincent<br>fillion</h1>
+    <p class="tagline">I make sound, images, and the instruments to play them.</p>
+    <ul class="roles mono" aria-label="roles"><li>musician</li><li>sound engineer</li><li>mixing + mastering</li><li>vj</li><li>creative dev</li><li>audiovisual artist</li></ul>
+    <div class="controls">
+      <div class="knob-wrap"><div class="knob" role="slider" tabindex="0" aria-label="grain" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20" data-param="grain" style="--v:0.20;--kc:var(--accent)"><span class="cap"></span></div><span class="knob-label mono">grain</span><output class="knob-val mono" data-for="grain">020</output></div><div class="knob-wrap"><div class="knob" role="slider" tabindex="0" aria-label="thresh" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-param="seuil" style="--v:0.50;--kc:var(--c-fx)"><span class="cap"></span></div><span class="knob-label mono">thresh</span><output class="knob-val mono" data-for="seuil">050</output></div><div class="knob-wrap"><div class="knob" role="slider" tabindex="0" aria-label="tint" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-param="teinte" style="--v:0.00;--kc:var(--c-drum)"><span class="cap"></span></div><span class="knob-label mono">tint</span><output class="knob-val mono" data-for="teinte">000</output></div>
+      <div class="sound-col">
+        <button class="toggle mono" id="sound" type="button" aria-pressed="false"><span class="led" aria-hidden="true"></span>sound</button>
+        <canvas class="scope" id="scope" width="160" height="48" aria-hidden="true"></canvas>
+      </div>
+    </div>
+    <p class="hint small">Turn the knobs. Like in OCTOCOSM[E], every parameter changes both the image and the sound.</p>
+  </div>
+</section>
+
+<section class="wrap block">
+  <p class="label"><span class="br">[00]</span> index</p>
+  <nav class="keys" aria-label="index"><a class="key" href="projects.html" style="--kc:var(--accent)">
+      <span class="key-n mono">01</span><span class="key-dot" aria-hidden="true"></span>
+      <span class="key-t">projects</span>
+      <span class="key-d">installations, performances, videomusic</span></a><a class="key" href="music.html" style="--kc:var(--c-fx)">
+      <span class="key-n mono">02</span><span class="key-dot" aria-hidden="true"></span>
+      <span class="key-t">music</span>
+      <span class="key-d">pop/rock, trip-hop, post-hardcore, experimental</span></a><a class="key" href="studio.html" style="--kc:var(--c-drum)">
+      <span class="key-n mono">03</span><span class="key-dot" aria-hidden="true"></span>
+      <span class="key-t">studio</span>
+      <span class="key-d">mixing, mastering, production, vj, dev</span></a><a class="key" href="lab.html" style="--kc:var(--c-midi)">
+      <span class="key-n mono">04</span><span class="key-dot" aria-hidden="true"></span>
+      <span class="key-t">lab</span>
+      <span class="key-d">free instruments and tools, playable here</span></a><a class="key" href="about.html" style="--kc:var(--c-loop)">
+      <span class="key-n mono">05</span><span class="key-dot" aria-hidden="true"></span>
+      <span class="key-t">about</span>
+      <span class="key-d">the path so far</span></a><a class="key" href="contact.html" style="--kc:var(--ink)">
+      <span class="key-n mono">06</span><span class="key-dot" aria-hidden="true"></span>
+      <span class="key-t">contact</span>
+      <span class="key-d">let&#x27;s talk</span></a></nav>
+</section>
+
+<section class="wrap block now">
+  <p class="label"><span class="br">[••]</span> right now</p>
+  <ul class="now-list"><li><b>Palinopsia</b> v1.3.4 is out: my OSC-played visual instrument, dome-ready.</li><li><b>Attention, c'est chaud !</b> by Le Winston Band is nominated at the 2026 ADISQ. Listen in <a href="music.html">music</a>.</li><li>Over 25 free instruments and effects for Ableton Move. Try them in the <a href="lab.html">lab</a>.</li></ul>
+</section>
+</main>
+<footer class="foot">
+  <div class="foot-grid">
+    <div>
+      <p class="foot-mark">vincent<br>fillion</p>
+    </div>
+    <div>
+      <p class="label">contact</p>
+      <p><a class="mail" href="mailto:vfillion.av@gmail.com">vfillion.av@gmail.com</a></p>
+      <ul class="plain"><li><a href="https://www.instagram.com/vfsonore" rel="me noopener">Instagram ↗</a></li><li><a href="https://www.facebook.com/vincent.fillion/" rel="me noopener">Facebook ↗</a></li><li><a href="https://github.com/filliformes" rel="me noopener">GitHub ↗</a></li></ul>
+    </div>
+    <div class="foot-note">
+      <p>Handmade in Montréal. No trackers, no cookies, no platform. Free hosting, open code.</p>
+      <p class="small">Type: Switzer (Fontshare) + JetBrains Mono. Colours sampled from the OCTOCOSM[E] console.</p>
+    </div>
+  </div>
+  <div class="foot-base mono">
+    <span>© 2026 Vincent Fillion</span>
+    <span>MTL <time id="clock">--:--:--</time></span>
+    <span>45.50°N 73.57°W</span>
+  </div>
+</footer>
+</body>
+</html>
