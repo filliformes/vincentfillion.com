@@ -228,8 +228,16 @@ PROJECTS = [
     },
     {
         "id": "corollaire", "title": "COROLLAIRE", "year": "2018", "img": "corollaire",
-        "format": {"fr": "vidéomusique, 4:51", "en": "videomusic, 4:51"},
+        "format": {"fr": "vidéomusique, 4:52", "en": "videomusic, 4:52"},
         "text": {"fr": "Vidéomusique expérimentale.", "en": "Experimental videomusic."},
+        "materials": {"fr": "Super 8 (archives familiales), sources analogiques, traitements numériques",
+                      "en": "Super 8 found footage, analog sources, digital processing"},
+        "cartel": [
+            {"fr": "Exploration d'une mémoire vidéographique familiale inespérée où le bruit des bandes est aussi visuel que sonore.",
+             "en": "Corollaire is a videomusic work based on Super 8 found footage. An exploration of unexpected Quebec countryside family video memories where tape noise is as visual as sound, it comes from an impulse to show the past to understand the present, to report what was then beautiful and what was less. In constant oscillation between analog sources and digital processing."},
+            {"fr": "Une impulsion de montrer le passé pour comprendre le présent, faire état du beau et du moins.", "en": ""},
+            {"fr": "En oscillation constante entre sources analogiques et traitements numériques.", "en": ""},
+        ],
         "shown": [{"fr": "Seeing Sound Symposium, Bath Spa University, R.-U., mars 2018", "en": "Seeing Sound Symposium, Bath Spa University, UK, March 2018"},
                   {"fr": "EviMus Festival, Sarrebruck, Allemagne, novembre 2018", "en": "EviMus Festival, Saarbrücken, Germany, November 2018"},
                   {"fr": "Grande rencontre des arts médiatiques, Les Percéides, Percé, août 2018", "en": "Grande rencontre des arts médiatiques, Les Percéides, Percé, August 2018"},

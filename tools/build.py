@@ -342,7 +342,7 @@ def page_project(p, lang):
         spec = "".join(f"<div><dt>{esc(t(k, lang))}</dt><dd>{esc(t(v, lang))}</dd></div>" for k, v in O["meta"])
         gallery_keys, lead = O["gallery"], "octocosme-1"
     else:
-        cartel = "".join(f"<p>{esc(t(x, lang))}</p>" for x in p.get("cartel", []))
+        cartel = "".join(f"<p>{esc(t(x, lang))}</p>" for x in p.get("cartel", []) if t(x, lang))
         if cartel:
             cartel = '<div class="cartel">' + cartel + '</div>'
         body = f"<p>{two_lines(t(p['text'], lang))}{note_line(p, lang)}</p>{cartel}"
