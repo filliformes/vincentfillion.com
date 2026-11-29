@@ -432,7 +432,7 @@ def page_lab(lang):
       <p class="oled-1">{esc(t(L['screen_idle'], lang))}</p>
       <p class="oled-2">{fr_en(lang, 'ou utilisez le clavier : 1-8, q-i, a-k, z-,', 'or use the keyboard: 1-8, q-i, a-k, z-,')}</p>
       <p class="oled-3"></p>
-      <a class="oled-link" hidden rel="noopener">{C.UI['on_github'][lang]} ↗</a>
+      <a class="oled-link" hidden rel="noopener" target="_blank">{C.UI['on_github'][lang]} ↗</a>
     </div>
     <div class="pads" id="pads">{''.join(pads)}</div>
   </div>
@@ -476,6 +476,21 @@ PAGE_FUNCS = {
 }
 
 
+EXT = __import__("re").compile(r'<a href="(https?://[^"]+)"([^>]*)>')
+
+
+def external_tabs(page_html):
+    """Every link to another site opens in a new tab, so this site stays open."""
+    def fix(m):
+        url, attrs = m.group(1), m.group(2)
+        if "vincentfillion.com" in url or "target=" in attrs:
+            return m.group(0)
+        if "rel=" not in attrs:
+            attrs += ' rel="noopener"'
+        return f'<a href="{url}"{attrs} target="_blank">'
+    return EXT.sub(fix, page_html)
+
+
 def redirect(target):
     return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Vincent Fillion</title>
 <link rel="canonical" href="{target}"><meta http-equiv="refresh" content="0; url={target}">
@@ -488,9 +503,9 @@ def main():
         out_dir = ROOT / lang
         out_dir.mkdir(exist_ok=True)
         for key, fn in PAGE_FUNCS.items():
-            (out_dir / f"{slug(key, lang)}.html").write_text(fn(lang), encoding="utf-8")
+            (out_dir / f"{slug(key, lang)}.html").write_text(external_tabs(fn(lang)), encoding="utf-8")
         for p in project_pages():
-            (out_dir / proj_href(p["id"])).write_text(page_project(p, lang), encoding="utf-8")
+            (out_dir / proj_href(p["id"])).write_text(external_tabs(page_project(p, lang)), encoding="utf-8")
         print("wrote", lang, len(PAGE_FUNCS) + len(project_pages()), "pages")
 
     (ROOT / "index.html").write_text("""<!doctype html><html lang="fr"><head><meta charset="utf-8">
