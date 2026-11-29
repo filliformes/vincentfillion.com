@@ -91,6 +91,14 @@ PROJECTS = [
         "press": [("Pointe-à-Callière", "https://pacmusee.qc.ca/fr/expositions/detail/grece-des-heros-temps-de-troie/"), ("Méduse Audio", "https://meduseaudio.com/")],
     },
     {
+        "id": "onirarium", "title": "ONIRARIUM", "year": "2026", "img": None,
+        "format": {"fr": "installation immersive pour enfants, Pestacle Studio · conception et implémentation interactive, développement logiciel, électronique",
+                   "en": "immersive installation for children, Pestacle Studio · interactive design and implementation, software development, electronics"},
+        "text": {"fr": "Une installation immersive et ludique de Pestacle Studio pour les enfants de 0 à 12 ans, où l'imaginaire, le mouvement, la lecture et la créativité se rencontrent : une zone pastel entre rêve éveillé, décor fantasmagorique et terrain de jeu.",
+                 "en": "An immersive, playful installation by Pestacle Studio for children aged 0 to 12, where imagination, movement, reading and creativity meet: a pastel zone between daydream, phantasmagoric set and playground."},
+        "press": [("Pestacle Studio", "https://www.pestaclemtl.com/about-3"), ("Instagram", "https://www.instagram.com/p/DYveqmOkfy9/")],
+    },
+    {
         "id": "kamouropsie", "title": "KAMOUROPSIE", "year": "2026", "img": "kamouropsie",
         "credit": {"fr": "photo : Léane Tremblay", "en": "photo: Léane Tremblay"},
         "format": {"fr": "installation audiovisuelle : mur sonore et projection circulaire", "en": "audiovisual installation: a sound wall and a circular projection"},
