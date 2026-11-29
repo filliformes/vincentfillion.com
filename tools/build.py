@@ -365,8 +365,11 @@ def page_project(p, lang):
             "".join(f'<li><a href="{u}" rel="noopener">{esc(n)} ↗</a></li>' for n, u in press) + "</ul></section>"
     credits = ""
     if is_octo:
-        credits = f'<section class="wrap block split"><h2>{C.UI["credits"][lang]}</h2><dl class="spec">' + \
-            "".join(f"<div><dt>{esc(n)}</dt><dd>{esc(t(r, lang))}</dd></div>" for n, r in O["credits"]) + "</dl></section>"
+        # credits on the left, press and links on the right, funders underneath: no empty columns
+        links = "".join(f'<li><a href="{u}" rel="noopener">{esc(n)} ↗</a></li>' for n, u in press)
+        credits = f'<section class="wrap block duo"><div><h2>{C.UI["credits"][lang]}</h2><dl class="spec">' + \
+            "".join(f"<div><dt>{esc(n)}</dt><dd>{esc(t(r, lang))}</dd></div>" for n, r in O["credits"]) + "</dl></div>" + \
+            f'<div><h2>{C.UI["press"][lang]}</h2><ul class="list-links">{links}</ul></div></section>'
         credits += f"""<section class="wrap support"><p>{esc(t(O['support'], lang))}</p>
   <img class="cca" src="../assets/media/cca-black-{lang}.png" alt="{fr_en(lang, 'Conseil des arts du Canada', 'Canada Council for the Arts')}" loading="lazy"></section>"""
     gallery = ""
@@ -390,7 +393,7 @@ def page_project(p, lang):
         + page_head(p["title"], f"{esc(t(p['year'], lang))}, {esc(t(p['format'], lang))}", crumb) + f"""
 <figure class="wrap lead"{f' style="--focus:{p["focus"]}"' if p.get("focus") else ''}>{img(lead, p['title'], lazy=False, full=True)}{f'<figcaption>{esc(t(p["credit"], lang))}</figcaption>' if p.get("credit") else ''}</figure>
 <section class="wrap block split"><dl class="spec">{spec}</dl><div class="prose">{body}</div></section>
-{video}{gallery}{credits}{press_html}
+{video}{gallery}{credits or press_html}
 """ + footer(lang)
 
 
