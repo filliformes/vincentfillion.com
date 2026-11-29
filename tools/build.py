@@ -13,6 +13,7 @@ the cursor burns colour into the photo, and it fades like an afterimage.
 """
 import datetime
 import html
+import json
 from pathlib import Path
 
 import content as C
@@ -188,7 +189,7 @@ def page_home(lang):
   <noscript>{img('hero', alt, 'stage-img', lazy=False, full=True)}</noscript>
   <div class="stage-text">
     {dots('vincent fillion', 'h1', 'huge')}
-    <p class="stage-sub">{esc(t(H['statement'], lang))}</p>
+    <p class="stage-sub">{t(H['statement'], lang)}</p>
   </div>
 </section>
 <section class="wrap block">
@@ -426,30 +427,54 @@ def page_lab(lang):
         return f'<a href="{GH}/{it["repo"]}" rel="noopener">{esc(it["name"])}</a> <span class="stars" data-repo="{it["repo"]}"></span>'
     inst = "".join(f"""<div><dt>{inst_name(it)}</dt>
       <dd>{esc(t(it['text'], lang))} <span class="meta">{esc(it['stack'])}</span></dd></div>""" for it in C.INSTRUMENTS)
-    pads = []
+    mdata = json.load(open(ROOT / "tools" / "modules_data.json", encoding="utf-8"))
+    mods = []
     for name, cat, code, desc in C.MODULES:
-        pads.append(f'<button class="pad" type="button" data-cat="{cat}" data-name="{name}" data-code="{code}" '
-                    f'data-desc="{esc(t(desc, lang))}" data-repo="{GH}/{name}-move" style="--kc:var({CAT_VAR[cat]})"><span>{esc(name)}</span></button>')
-    for _ in range(32 - len(C.MODULES)):
-        pads.append(f'<button class="pad empty" type="button" data-cat="empty" data-desc="{esc(t(L["empty"], lang))}"><span></span></button>')
-    chips = "".join(
-        f'<button class="chip" type="button" data-filter="{c}" aria-pressed="{"true" if c == "all" else "false"}" style="--kc:var({CAT_VAR.get(c, "--fg")})">{esc(t(L["cats"][c], lang))}</button>'
-        for c in ("all", "synth", "drum", "fx", "midi", "loop"))
+        d = mdata.get(name, {})
+        mods.append({"name": name, "cat": cat, "code": code, "desc": t(desc, lang), "repo": f"{GH}/{name}-move",
+                     "abbrev": d.get("abbrev") or name.upper(), "knobs": d.get("knobs", []), "pages": d.get("pages", [])})
+    move_json = json.dumps({"modules": mods, "ui": t(L["move_ui"], lang)}, ensure_ascii=False).replace("</", "<\\/")
+    knobs = "".join(f'<div class="mknob" tabindex="0" role="slider" aria-label="knob {k + 1}" style="--v:.5"><span class="mk-cap"></span><span class="mk-l"></span></div>' for k in range(8))
+    padbtns = "".join(f'<button class="mpad" type="button" aria-label="pad {k + 1}"></button>' for k in range(32))
+    steps = "".join('<span class="mstep"></span>' for _ in range(16))
+    groups = ""
+    for c in ("synth", "drum", "fx", "midi", "loop"):
+        btns = "".join(f'<button type="button" data-mod="{n}" aria-pressed="false">{esc(n)}</button>' for n, cc, _, _ in C.MODULES if cc == c)
+        groups += f'<div class="mgroup" style="--kc:var({CAT_VAR[c]})"><p class="meta">{esc(t(L["cats"][c], lang))}</p>{btns}</div>'
     title = "filliformes"
     readout = fr_en(lang, f"{len(C.MODULES)} modules, {len(C.INSTRUMENTS)} instruments, tout est libre", f"{len(C.MODULES)} modules, {len(C.INSTRUMENTS)} instruments, all open source")
     return head(lang, f"{label('lab', lang).capitalize()} · Filliformes · Vincent Fillion", href("lab", lang), href("lab", other(lang)), seed="lab") \
         + frame(lang, "lab", href("lab", other(lang)), readout) + page_head(title, esc(t(L["intro"], lang))) + f"""
 <section class="wrap block">
-  <div class="row-head"><h2>{esc(t(L['pads_title'], lang))}</h2><div class="chips" role="group">{chips}</div></div>
-  <div class="device">
-    <div class="oled" id="oled" aria-live="polite">
-      <p class="oled-1">{esc(t(L['screen_idle'], lang))}</p>
-      <p class="oled-2">{fr_en(lang, 'ou utilisez le clavier : 1-8, q-i, a-k, z-,', 'or use the keyboard: 1-8, q-i, a-k, z-,')}</p>
-      <p class="oled-3"></p>
-      <a class="oled-link" hidden rel="noopener" target="_blank">{C.UI['on_github'][lang]} ↗</a>
+  <div class="row-head"><h2>{esc(t(L['pads_title'], lang))}</h2><span class="meta">{esc(t(L['move_hint'], lang))}</span></div>
+  <div class="move-wrap">
+    <div class="move" id="move">
+      <div class="mv-screen"><canvas class="oled-px" width="128" height="64" aria-hidden="true"></canvas></div>
+      <div class="mknobs">{knobs}</div>
+      <div class="mvol" data-v="0.7" style="--v:.7" aria-label="volume"><span class="mk-cap"></span></div>
+      <div class="mv-left">
+        <div class="mjog" role="slider" tabindex="0" aria-label="jog: module"><span class="mk-cap"></span></div>
+        <div class="mv-pair"><span class="mround" aria-hidden="true">‹</span><span class="mround" aria-hidden="true">≡</span></div>
+      </div>
+      <div class="mv-tracks" aria-hidden="true"><i style="--tc:#ff3b30"></i><i style="--tc:#ffd60a"></i><i style="--tc:#2e9bff"></i><i style="--tc:#a259ff"></i></div>
+      <div class="move-pads">{padbtns}</div>
+      <div class="mv-right" aria-hidden="true">{''.join('<span class="mround"></span>' for _ in range(8))}</div>
+      <div class="mv-transport" aria-hidden="true"><span class="mround mplay">▶</span><span class="mround">●</span></div>
+      <div class="move-steps">{steps}</div>
+      <div class="mv-arrows">
+        <button class="mbtn mjog-l" type="button" aria-label="previous module">‹</button>
+        <button class="mbtn moct-u" type="button" aria-label="octave up">+</button>
+        <button class="mbtn moct-d" type="button" aria-label="octave down">−</button>
+        <button class="mbtn mjog-r" type="button" aria-label="next module">›</button>
+      </div>
     </div>
-    <div class="pads" id="pads">{''.join(pads)}</div>
+    <aside class="move-info">
+      <p class="move-name">—</p><p class="move-desc"></p><a class="move-repo" hidden rel="noopener" target="_blank">GitHub ↗</a>
+      <div class="move-list" id="move-list">{groups}</div>
+    </aside>
   </div>
+  <script type="application/json" id="move-data">{move_json}</script>
+  <script src="../assets/js/move.js" defer></script>
 </section>
 <section class="wrap block"><div class="row-head"><h2>{esc(t(L['instruments_title'], lang))}</h2><a href="{GH}" rel="me noopener">github.com/{C.SITE['github']} ↗</a></div>
   <dl class="spec">{inst}</dl></section>

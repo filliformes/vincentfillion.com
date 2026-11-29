@@ -58,8 +58,8 @@ META_DESC = {
 HOME = {
     "title": {"fr": "Vincent Fillion", "en": "Vincent Fillion"},
     "statement": {
-        "fr": "Vincent Fillion est un artiste pluridisciplinaire basé à Montréal. Membre des groupes Le Winston Band, possibles et pas de signal, il conçoit aussi des instruments et effets audiovisuels sous le nom de Filliformes.",
-        "en": "Vincent Fillion is a multidisciplinary artist based in Montréal. A member of Le Winston Band, possibles and pas de signal, he also designs audiovisual instruments and effects under the name Filliformes.",
+        "fr": "Vincent Fillion est un artiste pluridisciplinaire basé à Montréal. Membre des groupes <a href=\"http://lewinstonband.com/\">Le Winston Band</a>, <a href=\"https://possibles.bandcamp.com/\">possibles</a> et <a href=\"https://pasdesignal.bandcamp.com/\">pas de signal</a>, il conçoit aussi des instruments et effets audiovisuels sous le nom de <a href=\"https://github.com/filliformes\">Filliformes</a>.",
+        "en": "Vincent Fillion is a multidisciplinary artist based in Montréal. A member of <a href=\"http://lewinstonband.com/\">Le Winston Band</a>, <a href=\"https://possibles.bandcamp.com/\">possibles</a> and <a href=\"https://pasdesignal.bandcamp.com/\">pas de signal</a>, he also designs audiovisual instruments and effects under the name <a href=\"https://github.com/filliformes\">Filliformes</a>.",
     },
     "featured": ["octocosme", "tumultes", "kamouropsie", "corollaire"],
     "now_title": {"fr": "dates", "en": "dates"},
@@ -388,6 +388,10 @@ LAB = {
     },
     "instruments_title": {"fr": "instruments", "en": "instruments"},
     "pads_title": {"fr": "modules pour l'Ableton Move (Schwung)", "en": "Ableton Move modules (Schwung)"},
+    "move_hint": {"fr": "écran, boutons et pages tirés de chaque module · pads : maintenir pour jouer · clavier 1-8, q-i, a-k, z-, · ← → pour changer de module",
+                  "en": "screen, knobs and pages taken from each module · pads: hold to play · keyboard 1-8, q-i, a-k, z-, · ← → to change module"},
+    "move_ui": {"fr": {"pick": "choisir un module", "notModelled": "non modélisé ici", "punchHint": "4x4 gauche : effets"},
+                "en": {"pick": "pick a module", "notModelled": "not modelled here", "punchHint": "left 4x4: effects"}},
     "screen_idle": {"fr": "APPUYEZ SUR UN PAD", "en": "PRESS A PAD"},
     "empty": {"fr": "emplacement libre", "en": "free slot"},
     "list_title": {"fr": "tout, en liste", "en": "everything, as a list"},

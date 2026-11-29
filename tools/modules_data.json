@@ -1,0 +1,1926 @@
+{
+ "aphex": {
+  "knobs": [
+   {
+    "key": "lpf_cut",
+    "label": "LPF Cut",
+    "min": 0,
+    "max": 1,
+    "def": 0.6,
+    "type": "float"
+   },
+   {
+    "key": "lpf_reso",
+    "label": "LPF Peak",
+    "min": 0,
+    "max": 1,
+    "def": 0.2,
+    "type": "float"
+   },
+   {
+    "key": "hpf_cut",
+    "label": "HPF Cut",
+    "min": 0,
+    "max": 1,
+    "def": 0,
+    "type": "float"
+   },
+   {
+    "key": "hpf_reso",
+    "label": "HPF Peak",
+    "min": 0,
+    "max": 1,
+    "def": 0,
+    "type": "float"
+   },
+   {
+    "key": "mg_freq",
+    "label": "MG Freq",
+    "min": 0,
+    "max": 1,
+    "def": 0.3,
+    "type": "float"
+   },
+   {
+    "key": "mg_depth",
+    "label": "MG Depth",
+    "min": 0,
+    "max": 1,
+    "def": 0.4,
+    "type": "float"
+   },
+   {
+    "key": "drive",
+    "label": "Drive",
+    "min": 0,
+    "max": 1,
+    "def": 0.2,
+    "type": "float"
+   },
+   {
+    "key": "volume",
+    "label": "Volume",
+    "min": 0,
+    "max": 1,
+    "def": 0.7,
+    "type": "float"
+   }
+  ],
+  "pages": [
+   "Patch",
+   "VCO 1+2",
+   "Mixer",
+   "Filter",
+   "Envelopes",
+   "MG / ESP",
+   "Patchbay",
+   "Modern"
+  ],
+  "abbrev": "APHEX",
+  "type": "sound_generator",
+  "version": "0.1.1"
+ },
+ "denis": {
+  "knobs": [
+   {
+    "key": "osc1_freq",
+    "label": "Osc1 Freq",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "osc1_timbre",
+    "label": "Osc1 Timbre",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "osc2_pitch",
+    "label": "Osc2 Pitch",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "osc2_harmonics",
+    "label": "Osc2 Harmonics",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "osc_mix",
+    "label": "Osc Mix",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "noise_mix",
+    "label": "Noise Mix",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "noise_type",
+    "label": "Noise Type",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "filter_cutoff",
+    "label": "Filter Cutoff",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   }
+  ],
+  "pages": [
+   "Oscillators",
+   "Control",
+   "Mod & Patch",
+   "Mat: Env",
+   "Mat: LFO",
+   "Mat: S&H",
+   "Mat: Nz"
+  ],
+  "abbrev": "DENIS",
+  "type": "sound_generator",
+  "version": "0.1.2"
+ },
+ "essaim": {
+  "knobs": [
+   {
+    "key": "root_note",
+    "label": "Root Note",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "scale",
+    "label": "Scale",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "rnd_patch",
+    "label": "Rnd Patch",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "same_freq",
+    "label": "Same Freq",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "init_freq",
+    "label": "Init Freq",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "same_speed",
+    "label": "Same Speed",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "rnd_mod",
+    "label": "Rnd Mod",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "rnd_pan",
+    "label": "Rnd Pan",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   }
+  ],
+  "pages": [
+   "Global",
+   "FX",
+   "Voice"
+  ],
+  "abbrev": "ESSM",
+  "type": "sound_generator",
+  "version": "0.2.10"
+ },
+ "dissolver": {
+  "knobs": [
+   {
+    "key": "smoothing",
+    "label": "Dissolve",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "freeze",
+    "label": "Freeze",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "grain_size",
+    "label": "Stretch",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "density",
+    "label": "Spread",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "evolution",
+    "label": "Evolution",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "decay",
+    "label": "Decay",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "brightness",
+    "label": "Tone",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "mix",
+    "label": "Dry/Wet",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   }
+  ],
+  "pages": [
+   "Dissolver",
+   "Advanced"
+  ],
+  "abbrev": "DSLVR",
+  "type": "audio_fx",
+  "version": "0.2.2"
+ },
+ "fizzik": {
+  "knobs": [
+   {
+    "key": "preset",
+    "label": "Preset",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "enum"
+   },
+   {
+    "key": "rnd_patch",
+    "label": "Rnd Patch",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "enum"
+   },
+   {
+    "key": "rnd_exc",
+    "label": "Rnd Exciter",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "enum"
+   },
+   {
+    "key": "rnd_reson",
+    "label": "Rnd Reson",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "enum"
+   },
+   {
+    "key": "cutoff",
+    "label": "Cutoff",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "resonance",
+    "label": "Resonance",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "ftype",
+    "label": "Filter Type",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "enum"
+   },
+   {
+    "key": "voicing",
+    "label": "Voicing",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "enum"
+   }
+  ],
+  "pages": [
+   "preset",
+   "rnd_patch",
+   "rnd_exc",
+   "rnd_reson",
+   "cutoff",
+   "resonance",
+   "ftype",
+   "voicing",
+   "Exciter",
+   "Reson A"
+  ],
+  "abbrev": "FIZZIK",
+  "type": "sound_generator",
+  "version": "0.2.0"
+ },
+ "mello": {
+  "knobs": [
+   {
+    "key": "bank_a",
+    "label": "Bank A",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "enum"
+   },
+   {
+    "key": "bank_b",
+    "label": "Bank B",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "enum"
+   },
+   {
+    "key": "ab_mix",
+    "label": "A Mix B",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "pitch",
+    "label": "Pitch",
+    "min": -24,
+    "max": 24,
+    "def": null,
+    "type": "int"
+   },
+   {
+    "key": "tone",
+    "label": "Tone",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "env_preset",
+    "label": "Envelope",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "enum"
+   },
+   {
+    "key": "crunch",
+    "label": "Crunch",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "volume",
+    "label": "Volume",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   }
+  ],
+  "pages": [
+   "Main",
+   "Envelope",
+   "FX 1",
+   "FX 2",
+   "FX Settings",
+   "Tape",
+   "Sample",
+   "Setup"
+  ],
+  "abbrev": "MELLO",
+  "type": "sound_generator",
+  "version": "0.1.8"
+ },
+ "wurl": {
+  "knobs": [
+   {
+    "key": "volume",
+    "label": "Volume",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "tremolo",
+    "label": "Tremolo",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "attack",
+    "label": "Attack",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "decay",
+    "label": "Decay",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "brightness",
+    "label": "Brightness",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "darken",
+    "label": "Darken",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "bark",
+    "label": "Bark",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "reverb",
+    "label": "Reverb",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   }
+  ],
+  "pages": [
+   "volume",
+   "tremolo",
+   "attack",
+   "decay",
+   "brightness",
+   "darken",
+   "bark",
+   "reverb",
+   "speaker",
+   "tune"
+  ],
+  "abbrev": "WURL",
+  "type": "sound_generator",
+  "version": "0.1.1"
+ },
+ "concat": {
+  "knobs": [
+   {
+    "key": "x_pos",
+    "label": "X Position",
+    "min": 0,
+    "max": 1,
+    "def": 0.5,
+    "type": "float"
+   },
+   {
+    "key": "y_pos",
+    "label": "Y Position",
+    "min": 0,
+    "max": 1,
+    "def": 0.5,
+    "type": "float"
+   },
+   {
+    "key": "density",
+    "label": "Density",
+    "min": 1,
+    "max": 100,
+    "def": 20,
+    "type": "float"
+   },
+   {
+    "key": "grain_size",
+    "label": "Grain Size",
+    "min": 10,
+    "max": 2000,
+    "def": 120,
+    "type": "float"
+   },
+   {
+    "key": "amp_atk",
+    "label": "Amp Attack",
+    "min": 0,
+    "max": 1,
+    "def": 0.01,
+    "type": "float"
+   },
+   {
+    "key": "amp_rel",
+    "label": "Amp Release",
+    "min": 0,
+    "max": 1,
+    "def": 0.2,
+    "type": "float"
+   },
+   {
+    "key": "poly",
+    "label": "Polyphony",
+    "min": 1,
+    "max": 128,
+    "def": 48,
+    "type": "int"
+   },
+   {
+    "key": "cutoff",
+    "label": "Filter",
+    "min": 0,
+    "max": 1,
+    "def": 0.5,
+    "type": "float"
+   }
+  ],
+  "pages": [
+   "x_pos",
+   "y_pos",
+   "density",
+   "grain_size",
+   "amp_atk",
+   "amp_rel",
+   "poly",
+   "cutoff",
+   "View",
+   "Corpus"
+  ],
+  "abbrev": "CONCAT",
+  "type": "sound_generator",
+  "version": "0.2.0"
+ },
+ "forge": {
+  "knobs": [
+   {
+    "key": "kit",
+    "label": "Kit",
+    "min": 0,
+    "max": 136,
+    "def": null,
+    "type": "int"
+   },
+   {
+    "key": "rnd_kit",
+    "label": "Rnd Kit",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "enum"
+   },
+   {
+    "key": "rnd_kit_params",
+    "label": "Rnd Kit Params",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "enum"
+   },
+   {
+    "key": "rnd_voice",
+    "label": "Rnd Voice",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "enum"
+   },
+   {
+    "key": "morph",
+    "label": "Morph",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "all_decay",
+    "label": "All Decay",
+    "min": 0.01,
+    "max": 4,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "rnd_pan",
+    "label": "Rnd Pan",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "enum"
+   },
+   {
+    "key": "save_kit",
+    "label": "Save Kit",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "enum"
+   }
+  ],
+  "pages": [
+   "Perf",
+   "Patch",
+   "Morph & Copy",
+   "Voice",
+   "Mix",
+   "FX",
+   "General",
+   "EQ"
+  ],
+  "abbrev": "FORGE",
+  "type": "sound_generator",
+  "version": "0.2.7"
+ },
+ "krautdrums": {
+  "knobs": [
+   {
+    "key": "lvl_bass",
+    "label": "Bass",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "lvl_conga",
+    "label": "Conga",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "lvl_tom1",
+    "label": "Tom 1",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "lvl_tom2",
+    "label": "Tom 2",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "lvl_claves",
+    "label": "Claves",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "lvl_snare",
+    "label": "Snare",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "lvl_cowbell",
+    "label": "Cow Bell",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "lvl_cymbals",
+    "label": "Cymbals",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   }
+  ],
+  "pages": [
+   "Kraut",
+   "FX",
+   "Attitude",
+   "General",
+   "Rhythms"
+  ],
+  "abbrev": "KD",
+  "type": "sound_generator",
+  "version": "0.1.1"
+ },
+ "weird-dreams": {
+  "knobs": [
+   {
+    "key": "cv_vol",
+    "label": "Cv Vol",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "cv_pan",
+    "label": "Cv Pan",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "cv_freq",
+    "label": "Cv Freq",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "cv_decay",
+    "label": "Cv Decay",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "cv_wave",
+    "label": "Cv Wave",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "cv_mix",
+    "label": "Cv Mix",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "cv_cutoff",
+    "label": "Cv Cutoff",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "cv_preset",
+    "label": "Cv Preset",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   }
+  ],
+  "pages": [
+   "Patch",
+   "General",
+   "Voice",
+   "FX"
+  ],
+  "abbrev": "WDRM",
+  "type": "sound_generator",
+  "version": "0.2.8"
+ },
+ "signal": {
+  "knobs": [
+   {
+    "key": "seq1",
+    "label": "Seq 1",
+    "min": 0,
+    "max": 35,
+    "def": null,
+    "type": "int"
+   },
+   {
+    "key": "seq2",
+    "label": "Seq 2",
+    "min": 0,
+    "max": 35,
+    "def": null,
+    "type": "int"
+   },
+   {
+    "key": "seq3",
+    "label": "Seq 3",
+    "min": 0,
+    "max": 35,
+    "def": null,
+    "type": "int"
+   },
+   {
+    "key": "seq4",
+    "label": "Seq 4",
+    "min": 0,
+    "max": 35,
+    "def": null,
+    "type": "int"
+   },
+   {
+    "key": "syn1",
+    "label": "Syn 1",
+    "min": 0,
+    "max": 50,
+    "def": null,
+    "type": "int"
+   },
+   {
+    "key": "syn2",
+    "label": "Syn 2",
+    "min": 0,
+    "max": 50,
+    "def": null,
+    "type": "int"
+   },
+   {
+    "key": "syn3",
+    "label": "Syn 3",
+    "min": 0,
+    "max": 50,
+    "def": null,
+    "type": "int"
+   },
+   {
+    "key": "syn4",
+    "label": "Syn 4",
+    "min": 0,
+    "max": 50,
+    "def": null,
+    "type": "int"
+   }
+  ],
+  "pages": [
+   "Generate",
+   "Patch",
+   "Sequences",
+   "Modulation",
+   "Mix",
+   "Voice 1",
+   "Voice 2",
+   "Voice 3",
+   "Voice 4",
+   "General"
+  ],
+  "abbrev": "SIGNL",
+  "type": "sound_generator",
+  "version": "0.2.2"
+ },
+ "verglas": {
+  "knobs": [
+   {
+    "key": "position",
+    "label": "Position",
+    "min": 0,
+    "max": 1,
+    "def": 0.5,
+    "type": "float"
+   },
+   {
+    "key": "size",
+    "label": "Size",
+    "min": 0,
+    "max": 1,
+    "def": 0.5,
+    "type": "float"
+   },
+   {
+    "key": "pitch",
+    "label": "Pitch",
+    "min": -24,
+    "max": 24,
+    "def": 0,
+    "type": "int"
+   },
+   {
+    "key": "density",
+    "label": "Density",
+    "min": 0,
+    "max": 1,
+    "def": 1.0,
+    "type": "float"
+   },
+   {
+    "key": "texture",
+    "label": "Texture",
+    "min": 0,
+    "max": 1,
+    "def": 0.5,
+    "type": "float"
+   },
+   {
+    "key": "feedback",
+    "label": "Feedback",
+    "min": 0,
+    "max": 1,
+    "def": 0,
+    "type": "float"
+   },
+   {
+    "key": "reverb",
+    "label": "Reverb",
+    "min": 0,
+    "max": 1,
+    "def": 0,
+    "type": "float"
+   },
+   {
+    "key": "dry_wet",
+    "label": "Mix",
+    "min": 0,
+    "max": 1,
+    "def": 0.5,
+    "type": "float"
+   }
+  ],
+  "pages": [
+   "Filters",
+   "Parameters"
+  ],
+  "abbrev": "VRGL",
+  "type": "audio_fx",
+  "version": "1.2.6"
+ },
+ "gresil": {
+  "knobs": [
+   {
+    "key": "time",
+    "label": "Time",
+    "min": 0,
+    "max": 1,
+    "def": 0.2,
+    "type": "float"
+   },
+   {
+    "key": "size",
+    "label": "Size",
+    "min": 0,
+    "max": 1,
+    "def": 0.75,
+    "type": "float"
+   },
+   {
+    "key": "filter",
+    "label": "Filter",
+    "min": -1,
+    "max": 1,
+    "def": 0,
+    "type": "float"
+   },
+   {
+    "key": "shape",
+    "label": "Shape",
+    "min": 0,
+    "max": 1,
+    "def": 0.5,
+    "type": "float"
+   },
+   {
+    "key": "density",
+    "label": "Density",
+    "min": 0,
+    "max": 1,
+    "def": 0.8,
+    "type": "float"
+   },
+   {
+    "key": "pitch",
+    "label": "Pitch",
+    "min": -24,
+    "max": 24,
+    "def": 0,
+    "type": "int"
+   },
+   {
+    "key": "feedback",
+    "label": "Feedback",
+    "min": 0,
+    "max": 1,
+    "def": 0,
+    "type": "float"
+   },
+   {
+    "key": "reverb",
+    "label": "Reverb",
+    "min": 0,
+    "max": 1,
+    "def": 0,
+    "type": "float"
+   }
+  ],
+  "pages": [
+   null,
+   null,
+   "Beads",
+   "Random",
+   "Filters",
+   "Setup"
+  ],
+  "abbrev": "GRSL",
+  "type": "audio_fx",
+  "version": "0.1.2"
+ },
+ "boris": {
+  "knobs": [
+   {
+    "key": "density",
+    "label": "Density",
+    "min": 0.04,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "grain_size",
+    "label": "Size",
+    "min": 20,
+    "max": 2000,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "position",
+    "label": "Position",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "pitch",
+    "label": "Pitch Shift",
+    "min": 0.25,
+    "max": 4,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "feedback",
+    "label": "Feedback",
+    "min": 0,
+    "max": 90,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "pan_width",
+    "label": "Pan Width",
+    "min": 0,
+    "max": 100,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "freeze",
+    "label": "Freeze",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "enum"
+   },
+   {
+    "key": "mix",
+    "label": "Dry/Wet",
+    "min": 0,
+    "max": 100,
+    "def": null,
+    "type": "float"
+   }
+  ],
+  "pages": [
+   "Granular",
+   "Randomize",
+   "Sync",
+   "Advanced"
+  ],
+  "abbrev": "GRAN",
+  "type": "audio_fx",
+  "version": "0.3.2"
+ },
+ "deforme": {
+  "knobs": [
+   {
+    "key": "algorithm",
+    "label": "Algorithm",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "timbre",
+    "label": "Timbre",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "carrier_level",
+    "label": "Carrier Level",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "mod_level",
+    "label": "Mod Level",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "osc_pitch",
+    "label": "Osc Pitch",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "aux",
+    "label": "Aux",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "feedback",
+    "label": "Feedback",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "mix",
+    "label": "Mix",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   }
+  ],
+  "pages": [
+   "Deforme",
+   "Settings"
+  ],
+  "abbrev": "DFRM",
+  "type": "audio_fx",
+  "version": "0.1.0"
+ },
+ "palette": {
+  "knobs": [
+   {
+    "key": "fx1_amount",
+    "label": "FX1 Amount",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "fx1_macro",
+    "label": "FX1 Macro",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "fx2_amount",
+    "label": "FX2 Amount",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "fx2_macro",
+    "label": "FX2 Macro",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "fx3_amount",
+    "label": "FX3 Amount",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "fx3_macro",
+    "label": "FX3 Macro",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "fx4_amount",
+    "label": "FX4 Amount",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "fx4_macro",
+    "label": "FX4 Macro",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   }
+  ],
+  "pages": [
+   "PALETTE",
+   "PRESETS&RND",
+   "FX 1&2",
+   "FX 3&4",
+   "GLOBAL"
+  ],
+  "abbrev": "PLT",
+  "type": "audio_fx",
+  "version": "0.1.5"
+ },
+ "super-boom": {
+  "knobs": [
+   {
+    "key": "inputGain",
+    "label": "Input",
+    "min": 0.5,
+    "max": 4,
+    "def": 1,
+    "type": "float"
+   },
+   {
+    "key": "compAmount",
+    "label": "Comp",
+    "min": 0,
+    "max": 1,
+    "def": 0,
+    "type": "float"
+   },
+   {
+    "key": "drive",
+    "label": "Drive",
+    "min": 1,
+    "max": 20,
+    "def": 1,
+    "type": "float"
+   },
+   {
+    "key": "driveMix",
+    "label": "DrvMx",
+    "min": 0,
+    "max": 1,
+    "def": 1,
+    "type": "float"
+   },
+   {
+    "key": "distMode",
+    "label": "Mode",
+    "min": 0,
+    "max": 1,
+    "def": 0,
+    "type": "enum"
+   },
+   {
+    "key": "shift",
+    "label": "Shift",
+    "min": -2,
+    "max": 2,
+    "def": 0,
+    "type": "float"
+   },
+   {
+    "key": "mix",
+    "label": "Mix",
+    "min": 0,
+    "max": 1,
+    "def": 1,
+    "type": "float"
+   },
+   {
+    "key": "output",
+    "label": "Level",
+    "min": 0,
+    "max": 2,
+    "def": 1,
+    "type": "float"
+   }
+  ],
+  "pages": [
+   "Boom",
+   "Skulpt",
+   "Pre&Comp",
+   "Seal"
+  ],
+  "abbrev": "BOOM",
+  "type": "audio_fx",
+  "version": "1.4.1"
+ },
+ "spectra": {
+  "knobs": [
+   {
+    "key": "onset",
+    "label": "Onset",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "frequency",
+    "label": "Frequency",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "brightness",
+    "label": "Brightness",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "timbre",
+    "label": "Timbre",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "decay",
+    "label": "Decay",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "root_note",
+    "label": "Root",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "enum"
+   },
+   {
+    "key": "scale",
+    "label": "Scale",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "enum"
+   },
+   {
+    "key": "mix",
+    "label": "Mix",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   }
+  ],
+  "pages": [
+   "Spectra",
+   "Control",
+   "Motion",
+   "Patch"
+  ],
+  "abbrev": "SPCTRA",
+  "type": "audio_fx",
+  "version": "0.2.2"
+ },
+ "structor": {
+  "knobs": [
+   {
+    "key": "envelope",
+    "label": "Envelope",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "density",
+    "label": "Density",
+    "min": 0.05,
+    "max": 20,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "grain_size",
+    "label": "Grain Size",
+    "min": 0.1,
+    "max": 40,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "time_warp",
+    "label": "Time Warp",
+    "min": 0.25,
+    "max": 8,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "feedback",
+    "label": "Feedback",
+    "min": 0,
+    "max": 0.95,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "mode",
+    "label": "Mode",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "enum"
+   },
+   {
+    "key": "Special",
+    "label": "Special",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "mix",
+    "label": "Mix",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   }
+  ],
+  "pages": [
+   "Structor",
+   "Randomize",
+   "Presets"
+  ],
+  "abbrev": "STRCT",
+  "type": "audio_fx",
+  "version": "0.3.2"
+ },
+ "punchfx": {
+  "knobs": [
+   {
+    "key": "bpm",
+    "label": "BPM",
+    "min": 40,
+    "max": 300,
+    "def": 120,
+    "type": "int"
+   },
+   {
+    "key": "volume",
+    "label": "Volume",
+    "min": 0,
+    "max": 1,
+    "def": 0.5,
+    "type": "float"
+   },
+   {
+    "key": "mix",
+    "label": "Dry/Wet",
+    "min": 0,
+    "max": 1,
+    "def": 1,
+    "type": "float"
+   }
+  ],
+  "pages": [
+   "bpm",
+   "volume",
+   "mix"
+  ],
+  "abbrev": "PFXS",
+  "type": "audio_fx",
+  "version": "0.2.1"
+ },
+ "euclidrum": {
+  "knobs": [
+   {
+    "key": "lane1_enabled",
+    "label": "L1",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "enum"
+   },
+   {
+    "key": "lane2_enabled",
+    "label": "L2",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "enum"
+   },
+   {
+    "key": "lane3_enabled",
+    "label": "L3",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "enum"
+   },
+   {
+    "key": "lane4_enabled",
+    "label": "L4",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "enum"
+   },
+   {
+    "key": "lane5_enabled",
+    "label": "L5",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "enum"
+   },
+   {
+    "key": "lane6_enabled",
+    "label": "L6",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "enum"
+   },
+   {
+    "key": "lane7_enabled",
+    "label": "L7",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "enum"
+   },
+   {
+    "key": "lane8_enabled",
+    "label": "L8",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "enum"
+   }
+  ],
+  "pages": [
+   "Global",
+   "L1",
+   "L2",
+   "L3",
+   "L4",
+   "L5",
+   "L6",
+   "L7",
+   "L8"
+  ],
+  "abbrev": "EDRM",
+  "type": "midi_fx",
+  "version": "0.1.2"
+ },
+ "genera": {
+  "knobs": [
+   {
+    "key": "root",
+    "label": "Root",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "enum"
+   },
+   {
+    "key": "division",
+    "label": "Division",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "enum"
+   },
+   {
+    "key": "steps",
+    "label": "Steps",
+    "min": 1,
+    "max": 64,
+    "def": null,
+    "type": "int"
+   },
+   {
+    "key": "capture",
+    "label": "Capture",
+    "min": 0,
+    "max": 64,
+    "def": null,
+    "type": "int"
+   },
+   {
+    "key": "evolve",
+    "label": "Evolve",
+    "min": 0,
+    "max": 100,
+    "def": null,
+    "type": "int"
+   },
+   {
+    "key": "stutter",
+    "label": "Stutter",
+    "min": 0,
+    "max": 100,
+    "def": null,
+    "type": "int"
+   },
+   {
+    "key": "octaves",
+    "label": "Octaves",
+    "min": 0,
+    "max": 100,
+    "def": null,
+    "type": "int"
+   },
+   {
+    "key": "chord",
+    "label": "Chord",
+    "min": 0,
+    "max": 100,
+    "def": null,
+    "type": "int"
+   }
+  ],
+  "pages": [
+   "Genera",
+   "Sync"
+  ],
+  "abbrev": "GEN",
+  "type": "midi_fx",
+  "version": "0.2.4"
+ },
+ "loopex": {
+  "abbrev": "LOOPEX",
+  "type": "overtake",
+  "pages": [
+   "Loop",
+   "Texture",
+   "Tone",
+   "Playheads",
+   "HeadMix"
+  ],
+  "knobs": [
+   {
+    "key": "speed",
+    "label": "Speed",
+    "min": 0,
+    "max": 1,
+    "def": 0.5,
+    "type": "float"
+   },
+   {
+    "key": "filter",
+    "label": "Filter",
+    "min": 0,
+    "max": 1,
+    "def": 0.5,
+    "type": "float"
+   },
+   {
+    "key": "pan",
+    "label": "Pan",
+    "min": 0,
+    "max": 1,
+    "def": 0.5,
+    "type": "float"
+   },
+   {
+    "key": "volume",
+    "label": "Volume",
+    "min": 0,
+    "max": 1,
+    "def": 0.8,
+    "type": "float"
+   },
+   {
+    "key": "start",
+    "label": "Start",
+    "min": 0,
+    "max": 1,
+    "def": 0,
+    "type": "float"
+   },
+   {
+    "key": "end",
+    "label": "End",
+    "min": 0,
+    "max": 1,
+    "def": 1,
+    "type": "float"
+   },
+   {
+    "key": "reverse",
+    "label": "Reverse",
+    "min": 0,
+    "max": 1,
+    "def": 0,
+    "type": "float"
+   },
+   {
+    "key": "send_a",
+    "label": "Send A",
+    "min": 0,
+    "max": 1,
+    "def": 0.3,
+    "type": "float"
+   }
+  ]
+ },
+ "magneto": {
+  "knobs": [
+   {
+    "key": "play",
+    "label": "Play",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "enum"
+   },
+   {
+    "key": "rec",
+    "label": "Rec",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "enum"
+   },
+   {
+    "key": "varspeed",
+    "label": "Var Speed",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "speed",
+    "label": "Speed",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "enum"
+   },
+   {
+    "key": "side",
+    "label": "Side",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "enum"
+   },
+   {
+    "key": "tone",
+    "label": "Tone",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   },
+   {
+    "key": "model",
+    "label": "Tape",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "enum"
+   },
+   {
+    "key": "volume",
+    "label": "Volume",
+    "min": 0,
+    "max": 1,
+    "def": null,
+    "type": "float"
+   }
+  ],
+  "pages": [
+   "Magneto",
+   "Perform",
+   "Channel",
+   "Tape Model",
+   "Deck",
+   "Recordings"
+  ],
+  "abbrev": "MAGNTO",
+  "type": "audio_fx",
+  "version": "0.1.4"
+ }
+}
