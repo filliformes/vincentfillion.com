@@ -6,6 +6,8 @@
 2. Change le texte entre guillemets. Chaque texte existe en deux versions : `"fr": "..."` et `"en": "..."`. Garde les guillemets et les virgules.
 3. Clique sur « Commit changes ». Le site se reconstruit tout seul et la nouvelle version est en ligne en une minute environ (onglet *Actions* pour suivre).
 
+Les noms de groupes, d'instruments et d'œuvres deviennent des liens tout seuls, partout où ils apparaissent dans le texte. La liste est à la fin de `content.py` (`MENTIONS`) : ajoute une ligne pour lier un nouveau nom.
+
 Si une modification casse quelque chose (guillemet oublié, par exemple), l'onglet *Actions* affiche une croix rouge et l'ancienne version du site reste en ligne.
 
 

@@ -671,3 +671,52 @@ DATES = [
     {"start": "2018-03", "title": "Corollaire", "what": {"fr": "diffusion", "en": "screening"}, "where": "Seeing Sound Symposium, Bath Spa University (R.-U.)", "links": []},
     {"start": "2017-04", "title": "Densifications & Stridulations", "what": {"fr": "création, pièces octophoniques", "en": "premiere, octophonic pieces"}, "where": "Ultrasons, Salle Claude-Champagne, Montréal", "links": []},
 ]
+
+# ------------------------------------------------------------------ mentions
+# Every time one of these names appears in the site's text, it becomes a link.
+# Target: a web address, or "page:<id>" (the work's page on this site),
+# "row:<id>" (its line on the projects page), "lab" (the lab page).
+# Names are matched exactly (capitals count). Add a line to link a new name.
+GH = "https://github.com/filliformes/"
+MENTIONS = [
+    # bands
+    (["Le Winston Band", "Winston Band"], "http://lewinstonband.com/"),
+    (["pas de signal", "Pas de signal"], "https://pasdesignal.bandcamp.com/"),
+    (["possibles"], "https://possibles.bandcamp.com/"),
+    (["Punir les corps"], "https://punirlescorps.bandcamp.com/"),
+    (["VAPEUR"], "https://vapeur.bandcamp.com/"),
+    (["Lucky Lex"], "https://luckylex.bandcamp.com/"),
+    (["Couleur Dauphin"], "https://couleurdauphin.bandcamp.com/"),
+    (["Folaube"], "https://folaube.bandcamp.com/"),
+    (["Tribunal"], "https://tribunal.bandcamp.com/"),
+    # instruments and tools
+    (["Palinopsia"], GH + "palinopsia"),
+    (["pandore", "Pandore"], GH + "pandore"),
+    (["datacomposa"], GH + "datacomposa"),
+    (["RECORDA"], GH + "recorda-manual"),
+    (["Spatif"], "lab"),
+    (["RES", "PHASMA", "ESSAIM"], GH + "impressions"),
+    (["Filliformes"], "https://github.com/filliformes"),
+    # works with their own page
+    (["OCTOCOSM[E]", "Octocosm[e]"], "page:octocosme"),
+    (["COSME[S]"], "page:cosmes"),
+    (["KAMOUROPSIE", "Kamouropsie"], "page:kamouropsie"),
+    (["ESPOIR"], "page:espoir"),
+    (["TUMULTES", "Tumultes"], "page:tumultes"),
+    (["COROLLAIRE", "Corollaire"], "page:corollaire"),
+    (["QUÉBÉCOISERIES", "Québécoiseries"], "page:quebecoiseries"),
+    (["ENSEMBLE D'OSCILLATEURS", "Ensemble d'oscillateurs"], "page:ensemble"),
+    # projects listed on the projects page
+    (["IMPRESSION[S]"], "row:impressions"),
+    (["LA GRÈCE DES HÉROS. AU TEMPS DE TROIE", "La Grèce des héros. Au temps de Troie", "La Grèce des héros"], "row:troie"),
+    (["ONIRARIUM"], "row:onirarium"),
+    (["COLLECTIF AN IN", "collectif AN IN", "AN IN"], "row:anin"),
+    (["STUDIO MICHEL", "Studio Michel"], "row:michel"),
+    (["JEU FORMES·ONDES", "Jeu formes·ondes"], "row:jfo"),
+    (["PLEUREUSES"], "row:pleureuses"),
+    (["JAMAIS DIRE JAMAIS", "Jamais dire jamais"], "row:jamais"),
+    (["TA VIE DANSE FLOUE", "Ta vie danse floue"], "row:tvdf"),
+    (["DENSIFICATIONS & STRIDULATIONS", "Densifications & Stridulations", "Densifications"], "row:densifications"),
+    # studio
+    (["Méduse Audio"], "https://meduseaudio.com/"),
+]

@@ -414,3 +414,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 .date-row .note { font-style: normal; }
 [data-seed="studio"] .services dd { color: var(--fg); }
 .lead img { object-position: var(--focus, 50% 50%); }
+/* mentions of a band, instrument or work: a thin underline, the accent on hover */
+a.mention { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); transition: color .2s, text-decoration-color .2s; }
+a.mention:hover, a.mention:focus-visible { color: var(--accent, #e2401c); text-decoration-color: currentColor; }

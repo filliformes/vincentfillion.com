@@ -17,6 +17,7 @@ import json
 from pathlib import Path
 
 import content as C
+from autolink import autolink
 
 ROOT = Path(__file__).resolve().parent.parent
 LANGS = ("fr", "en")
@@ -566,14 +567,38 @@ def redirect(target):
 """
 
 
+def mention_table(lang):
+    """content.MENTIONS resolved for one language: {name: href}."""
+    pages = {p["id"] for p in project_pages()}
+    table = {}
+    for names, target in C.MENTIONS:
+        if target == "lab":
+            url = href("lab", lang)
+        elif target.startswith("page:"):
+            pid = target[5:]
+            url = proj_href(pid) if pid in pages else f'{href("projects", lang)}#{pid}'
+        elif target.startswith("row:"):
+            pid = target[4:]
+            url = proj_href(pid) if pid in pages else f'{href("projects", lang)}#{pid}'
+        else:
+            url = target
+        for n in names:
+            table[n] = url
+    return table
+
+
+def finish(page_html, lang, here):
+    return external_tabs(autolink(page_html, mention_table(lang), here))
+
+
 def main():
     for lang in LANGS:
         out_dir = ROOT / lang
         out_dir.mkdir(exist_ok=True)
         for key, fn in PAGE_FUNCS.items():
-            (out_dir / f"{slug(key, lang)}.html").write_text(external_tabs(fn(lang)), encoding="utf-8")
+            (out_dir / f"{slug(key, lang)}.html").write_text(finish(fn(lang), lang, f"{slug(key, lang)}.html"), encoding="utf-8")
         for p in project_pages():
-            (out_dir / proj_href(p["id"])).write_text(external_tabs(page_project(p, lang)), encoding="utf-8")
+            (out_dir / proj_href(p["id"])).write_text(finish(page_project(p, lang), lang, proj_href(p["id"])), encoding="utf-8")
         print("wrote", lang, len(PAGE_FUNCS) + len(project_pages()), "pages")
 
     (ROOT / "index.html").write_text("""<!doctype html><html lang="fr"><head><meta charset="utf-8">
