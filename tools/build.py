@@ -25,6 +25,12 @@ GH = f"https://github.com/{C.SITE['github']}"
 CAT_VAR = {"synth": "--c-synth", "drum": "--c-drum", "fx": "--c-fx", "midi": "--c-midi", "loop": "--c-loop"}
 
 
+def asset_v(rel):
+    """Short content hash for cache-busting: a changed file gets a new URL, so browsers never mix old CSS with new HTML."""
+    import hashlib
+    return hashlib.md5((ROOT / rel).read_bytes()).hexdigest()[:8]
+
+
 def t(v, lang):
     return v[lang] if isinstance(v, dict) else v
 
@@ -98,9 +104,9 @@ def head(lang, title, path, alt_path, desc=None, seed="home", theme="light"):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,700,800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&display=swap">
-<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/style.css?v={asset_v("assets/css/style.css")}">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/main.js?v={asset_v("assets/js/main.js")}" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">{C.UI['skip'][lang]}</a>
@@ -305,7 +311,7 @@ def page_projects(lang):
     return head(lang, f"{title} · Vincent Fillion", href("projects", lang), href("projects", other(lang)), seed="projects") \
         + frame(lang, "projects", href("projects", other(lang)), readout) \
         + page_head(title, fr_en(lang, "art sonore, installation, performance, vidéomusique, théâtre", "sound art, installation, performance, videomusic, theatre")) + f"""
-<section class="wrap"><div class="works works-3">{tiles}</div></section>
+<section class="wrap block"><div class="row-head"><h2>{fr_en(lang, 'œuvres', 'works')}</h2></div><div class="works works-3">{tiles}</div></section>
 <section class="wrap block">
   <div class="row-head"><h2>{C.UI['others'][lang]}</h2></div>
   <div class="others">{''.join(rows)}</div>
@@ -409,7 +415,7 @@ def page_studio(lang):
     return head(lang, "Studio · Vincent Fillion", href("studio", lang), href("studio", other(lang)), seed="studio") \
         + frame(lang, "studio", href("studio", other(lang)), fr_en(lang, "Méduse Audio, Montréal", "Méduse Audio, Montréal")) \
         + page_head("studio", lede) + f"""
-<section class="wrap block"><dl class="spec services">{services}</dl></section>
+<section class="wrap block"><div class="row-head"><h2>services</h2></div><dl class="spec services">{services}</dl></section>
 <section class="wrap block">
   <div class="row-head"><h2>{esc(t(S['credits_title'], lang))}</h2><a href="{href('music', lang)}">{esc(t(S['credits_more'], lang))} →</a></div>
   <div class="releases releases-6">{creds}</div>
@@ -474,7 +480,7 @@ def page_lab(lang):
     </aside>
   </div>
   <script type="application/json" id="move-data">{move_json}</script>
-  <script src="../assets/js/move.js" defer></script>
+  <script src="../assets/js/move.js?v={asset_v("assets/js/move.js")}" defer></script>
 </section>
 <section class="wrap block"><div class="row-head"><h2>{esc(t(L['instruments_title'], lang))}</h2><a href="{GH}" rel="me noopener">github.com/{C.SITE['github']} ↗</a></div>
   <dl class="spec">{inst}</dl></section>
@@ -488,9 +494,11 @@ def page_about(lang):
     title = label("about", lang)
     return head(lang, f"{title.capitalize()} · Vincent Fillion", href("about", lang), href("about", other(lang)), seed="about") \
         + frame(lang, "about", href("about", other(lang)), fr_en(lang, "né à Montréal, 1994", "born in Montréal, 1994")) + page_head(title, esc(t(A["lede"], lang))) + f"""
-<section class="wrap block split about">
+<section class="wrap block"><div class="row-head"><h2>{fr_en(lang, 'biographie', 'biography')}</h2></div>
+<div class="split about">
   <figure class="portrait">{img('bio-live', 'Vincent Fillion', lazy=False, sizes='(min-width: 900px) 30vw, 100vw')}</figure>
   <div><div class="prose">{body}</div><dl class="spec">{facts}</dl></div>
+</div>
 </section>
 """ + footer(lang)
 
@@ -502,6 +510,7 @@ def page_contact(lang):
         + frame(lang, "contact", href("contact", other(lang)), fr_en(lang, "réponse en quelques jours", "reply within a few days")) \
         + page_head("contact", esc(t(K["intro"], lang))) + f"""
 <section class="wrap block">
+  <div class="row-head"><h2>{fr_en(lang, 'écrire', 'write')}</h2></div>
   <p class="big-mail"><a href="mailto:{C.SITE['email']}">{C.SITE['email']}</a>
     <button class="copy" type="button" id="copy" data-email="{C.SITE['email']}" data-done="{C.UI['copied'][lang]}">{C.UI['copy'][lang]}</button></p>
   <ul class="list-links">{social}</ul>
