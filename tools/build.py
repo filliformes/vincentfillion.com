@@ -419,7 +419,11 @@ def page_studio(lang):
 
 def page_lab(lang):
     L = C.LAB
-    inst = "".join(f"""<div><dt><a href="{GH}/{it['repo']}" rel="noopener">{esc(it['name'])}</a> <span class="stars" data-repo="{it['repo']}"></span></dt>
+    def inst_name(it):
+        if not it.get("repo"):                       # private or unreleased: no link, a status instead
+            return f'{esc(it["name"])} <span class="stars">{esc(t(it["tag"], lang))}</span>'
+        return f'<a href="{GH}/{it["repo"]}" rel="noopener">{esc(it["name"])}</a> <span class="stars" data-repo="{it["repo"]}"></span>'
+    inst = "".join(f"""<div><dt>{inst_name(it)}</dt>
       <dd>{esc(t(it['text'], lang))} <span class="meta">{esc(it['stack'])}</span></dd></div>""" for it in C.INSTRUMENTS)
     pads = []
     for name, cat, code, desc in C.MODULES:

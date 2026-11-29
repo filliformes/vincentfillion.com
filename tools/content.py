@@ -427,10 +427,10 @@ INSTRUMENTS = [
                  "en": "A handheld tape recorder for iPhone, played like an instrument."},
     },
     {
-        "name": "Video-Generators", "tag": "GLSL", "repo": "Video-Generators",
-        "stack": "ISF · GLSL",
-        "text": {"fr": "Générateurs vidéo en format de shader ISF, utilisables dans n'importe quel hôte ISF.",
-                 "en": "Video generators in ISF shader format, usable in any ISF host."},
+        "name": "Spatif", "tag": {"fr": "en développement", "en": "in development"}, "repo": None,
+        "stack": "C · VBAP / DBAP · SpatGRIS · ASIO, Core Audio, JACK",
+        "text": {"fr": "Outil de spatialisation intuitive : le serveur de spatialisation, de mixage et de matriçage de l'ensemble pandore (PHASMA, RES, ESSAIM). Il reçoit les canaux des instruments par le réseau et les place et les déplace sur les haut-parleurs d'une salle, avec des gestes nommés dans le vocabulaire de l'écriture électroacoustique.",
+                 "en": "An intuitive spatialisation tool: the spatialisation, mixing and mastering server of the pandore ensemble (PHASMA, RES, ESSAIM). It receives the instruments' channels over the network and places and moves them across a venue's speakers, with gestures named in the vocabulary of electroacoustic writing."},
     },
 ]
 
