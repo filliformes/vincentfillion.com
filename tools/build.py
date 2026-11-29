@@ -421,7 +421,8 @@ def page_lab(lang):
     L = C.LAB
     def inst_name(it):
         if not it.get("repo"):                       # private or unreleased: no link, a status instead
-            return f'{esc(it["name"])} <span class="stars">{esc(t(it["tag"], lang))}</span>'
+            pend = f' data-pending-repo="{it["pending_repo"]}" data-url="{GH}/{it["pending_repo"]}"' if it.get("pending_repo") else ""
+            return f'<span class="pending"{pend}>{esc(it["name"])} <span class="stars">{esc(t(it["tag"], lang))}</span></span>'
         return f'<a href="{GH}/{it["repo"]}" rel="noopener">{esc(it["name"])}</a> <span class="stars" data-repo="{it["repo"]}"></span>'
     inst = "".join(f"""<div><dt>{inst_name(it)}</dt>
       <dd>{esc(t(it['text'], lang))} <span class="meta">{esc(it['stack'])}</span></dd></div>""" for it in C.INSTRUMENTS)

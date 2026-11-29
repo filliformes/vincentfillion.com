@@ -321,6 +321,14 @@
     const fill = (list) => {
       list.forEach((r) => { stars[r.name] = r.stargazers_count; });
       $$('.stars[data-repo]').forEach((s) => { const n = stars[s.dataset.repo]; if (n) s.textContent = `★ ${n}`; });
+      // a repo that was private when the site was built: link it as soon as GitHub lists it as public
+      $$('[data-pending-repo]').forEach((el) => {
+        if (!(el.dataset.pendingRepo in stars)) return;
+        const a = document.createElement('a');
+        a.href = el.dataset.url; a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = el.firstChild.textContent.trim();
+        el.replaceWith(a);
+      });
     };
     try {
       const cached = sessionStorage.getItem('vf-gh');
