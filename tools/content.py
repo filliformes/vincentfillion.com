@@ -42,6 +42,7 @@ UI = {
     "selected": {"fr": "projets choisis", "en": "selected work"},
     "all_projects": {"fr": "tous les projets", "en": "all projects"},
     "others": {"fr": "autres projets", "en": "other projects"},
+    "for_others": {"fr": "pour les autres", "en": "for others"},
     "shown": {"fr": "diffusion", "en": "shown"},
     "press": {"fr": "presse et liens", "en": "press and links"},
     "credits": {"fr": "crédits", "en": "credits"},
@@ -74,6 +75,9 @@ HOME = {
 # --------------------------------------------------------------- projects
 # image keys refer to assets/media/<key>.webp (and <key>-sm.webp)
 # "shown": where it was presented (one line each). Source: CV + dossier de presse 2026.
+# Projects made for others (theatre, museum, shows): listed under "pour les autres" on the projects page, in this order.
+FOR_OTHERS = ["troie", "onirarium", "pleureuses", "jamais", "tvdf"]
+
 PROJECTS = [
     {
         "id": "impressions", "title": "IMPRESSION[S]", "year": {"fr": "en cours", "en": "ongoing"}, "img": None,
@@ -83,7 +87,7 @@ PROJECTS = [
         "link": "https://github.com/filliformes/impressions",
     },
     {
-        "id": "troie", "title": "LA GRÈCE DES HÉROS. AU TEMPS DE TROIE", "year": "2026", "img": None,
+        "id": "troie", "title": "LA GRÈCE DES HÉROS. AU TEMPS DE TROIE", "year": "2026-2027", "img": None,
         "format": {"fr": "exposition, Pointe-à-Callière · conception sonore pour Méduse Audio", "en": "exhibition, Pointe-à-Callière · sound design for Méduse Audio"},
         "text": {"fr": "Conception sonore réalisée comme collaborateur de Méduse Audio (Marc-Olivier Germain), pour l'exposition de Pointe-à-Callière, cité d'archéologie et d'histoire de Montréal.",
                  "en": "Sound design as a collaborator of Méduse Audio (Marc-Olivier Germain), for the exhibition at Pointe-à-Callière, Montréal's archaeology and history complex."},

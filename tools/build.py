@@ -290,22 +290,23 @@ def page_dates(lang):
 
 def page_projects(lang):
     tiles = "".join(work_tile(p, lang) for p in project_pages())
-    rows = []
-    for p in C.PROJECTS:
-        if p.get("img"):
-            continue
+    def other_row(p):
         shown = "".join(f"<li>{esc(t(s, lang))}</li>" for s in p.get("shown", []))
         links = list(p.get("press", []))
         if p.get("link"):
             host = p["link"].split("/")[2].replace("www.", "")
             links.insert(0, ("GitHub" if "github" in host else host, p["link"]))
         linkhtml = "".join(f'<a href="{u}" rel="noopener">{esc(n)} ↗</a>' for n, u in links)
-        rows.append(f"""<article class="other" id="{p['id']}">
+        return f"""<article class="other" id="{p['id']}">
       <span class="date">{esc(t(p['year'], lang))}</span>
       <h3>{esc(p['title'])}</h3>
       <div><p class="meta">{esc(t(p['format'], lang))}</p><p>{two_lines(t(p['text'], lang))}</p>
       {f'<ul class="shown">{shown}</ul>' if shown else ''}{f'<p class="links">{linkhtml}</p>' if linkhtml else ''}</div>
-    </article>""")
+    </article>"""
+    by_id = {p["id"]: p for p in C.PROJECTS}
+    for_others = [by_id[i] for i in C.FOR_OTHERS if i in by_id and not by_id[i].get("img")]
+    rows = [other_row(p) for p in C.PROJECTS if not p.get("img") and p["id"] not in C.FOR_OTHERS]
+    rows_for = [other_row(p) for p in for_others]
     title = label("projects", lang)
     readout = fr_en(lang, f"{len(C.PROJECTS)} projets, 2017-{YEAR}", f"{len(C.PROJECTS)} projects, 2017-{YEAR}")
     return head(lang, f"{title} · Vincent Fillion", href("projects", lang), href("projects", other(lang)), seed="projects") \
@@ -315,6 +316,10 @@ def page_projects(lang):
 <section class="wrap block">
   <div class="row-head"><h2>{C.UI['others'][lang]}</h2></div>
   <div class="others">{''.join(rows)}</div>
+</section>
+<section class="wrap block">
+  <div class="row-head"><h2>{C.UI['for_others'][lang]}</h2></div>
+  <div class="others">{''.join(rows_for)}</div>
 </section>
 """ + footer(lang)
 
