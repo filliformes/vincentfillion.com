@@ -9,7 +9,7 @@
 Si une modification casse quelque chose (guillemet oublié, par exemple), l'onglet *Actions* affiche une croix rouge et l'ancienne version du site reste en ligne.
 
 
-A handmade static site, bilingual (French first, English option). It has no framework, no tracking and no build server.
+A static site, bilingual (French first, English option). It has no framework, no tracking and no build server.
 
 ## Edit, build, preview
 

@@ -1,6 +1,6 @@
 /* vincentfillion.com — behaviour. No framework, no tracking, no build step.
    1. frame: mobile menu, Montréal clock, remembered language
-   2. dot titles: every page title is redrawn as a field of dots that the cursor pushes around
+   2. signal lines: a thin seeded waveform under every title, swelling under the cursor
    3. palinopsia: the home photo is black and white until the cursor burns colour into it;
       the colour fades like an afterimage. A slow ghost wanders when nobody touches it.
    4. sound (home, opt-in): a drone that follows the gesture
@@ -49,105 +49,54 @@
   addEventListener('pointerleave', () => { ptr.x = ptr.y = -9999; });
   document.addEventListener('mouseleave', () => { ptr.x = ptr.y = -9999; });
 
-  /* ------------------------------------------------------------ 2. dot titles */
-  class DotTitle {
+  /* ------------------------------------------------------------ 2. signal lines */
+  // Under every title: one thin waveform, its partials seeded by the page (each page has its own),
+  // drifting slowly like a scope trace. The cursor swells it locally.
+  class Signal {
     constructor(el, i) {
-      this.el = el; this.text = el.dataset.text;
-      this.c = document.createElement('canvas'); el.appendChild(this.c);
-      this.ctx = this.c.getContext('2d');
-      this.rand = rng(seedOf(SEED + i));
-      this.square = this.rand() < 0.35;                 // some pages get square dots
-      this.dots = []; this.running = false; this.born = performance.now();
-      this.build();
-      new ResizeObserver(() => { clearTimeout(this.rt); this.rt = setTimeout(() => this.build(true), 120); }).observe(el);
-      addEventListener('pointermove', () => this.wake(), { passive: true });
-      addEventListener('scroll', () => this.wake(), { passive: true });
+      this.c = document.createElement('canvas'); this.c.className = 'signal'; this.c.setAttribute('aria-hidden', 'true');
+      el.after(this.c);
+      this.g = this.c.getContext('2d');
+      const r = rng(seedOf(SEED + ':' + i));
+      this.parts = Array.from({ length: 5 }, (_, k) => ({
+        f: 1 + Math.floor(r() * (k < 2 ? 4 : 22)), a: (k < 2 ? 0.55 : 0.16) * (0.5 + r()), p: r() * 6.28, s: (r() - 0.5) * 0.6,
+      }));
+      this.color = getComputedStyle(el).color; this.accent = css('--accent');
+      this.bump = 0; this.visible = true;
+      this.layout();
+      new ResizeObserver(() => this.layout()).observe(this.c);
+      new IntersectionObserver(([e]) => { this.visible = e.isIntersecting; }).observe(this.c);
+      requestAnimationFrame((t) => this.draw(t));
     }
-    build(resized) {
-      const el = this.el, span = el.firstElementChild;
-      el.style.fontSize = '';
-      const cs = getComputedStyle(el);
-      let size = parseFloat(cs.fontSize);
-      const font = (s) => `${cs.fontWeight} ${s}px ${cs.fontFamily}`;
-      const m = this.ctx; m.font = font(size);
-      if ('letterSpacing' in m) m.letterSpacing = cs.letterSpacing;
-      const avail = el.clientWidth - 2, w0 = m.measureText(this.text).width;
-      if (w0 > avail) { size *= avail / w0; el.style.fontSize = size + 'px'; }  // shrink long titles to one line
-      span.style.whiteSpace = 'nowrap';
-      const W = Math.ceil(el.clientWidth), H = Math.ceil(el.clientHeight + size * 0.25);
-      const dpr = Math.min(2, devicePixelRatio || 1);
-      this.c.width = W * dpr; this.c.height = H * dpr; this.c.style.width = W + 'px'; this.c.style.height = H + 'px';
-      this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      this.W = W; this.H = H;
-      // rasterise the text, then sample it on a grid
-      const off = document.createElement('canvas'); off.width = W; off.height = H;
-      const o = off.getContext('2d'); o.font = font(size); if ('letterSpacing' in o) o.letterSpacing = cs.letterSpacing;
-      o.textBaseline = 'alphabetic'; o.fillStyle = '#000';
-      const box = span.getBoundingClientRect(), mine = el.getBoundingClientRect();
-      const met = o.measureText(this.text);
-      const baseline = (box.top - mine.top) + (box.height + met.actualBoundingBoxAscent - met.actualBoundingBoxDescent) / 2;
-      o.fillText(this.text, 0, baseline);
-      const data = o.getImageData(0, 0, W, H).data;
-      const step = Math.max(3, Math.round(size / 19));
-      this.r = step * (this.square ? 0.36 : 0.42); this.step = step;
-      const old = this.dots, rnd = this.rand;
-      this.dots = [];
-      for (let y = step / 2; y < H; y += step) {
-        for (let x = step / 2; x < W; x += step) {
-          if (data[((y | 0) * W + (x | 0)) * 4 + 3] > 120) {
-            const d = { x0: x, y0: y, x, y, vx: 0, vy: 0, heat: 0 };
-            if (!resized && !reduced) {                // first paint: dots fly in from a seeded scatter
-              d.x = x + (rnd() - 0.5) * W * 0.6; d.y = y + (rnd() - 0.5) * H * 3;
-            }
-            this.dots.push(d);
-          }
-        }
-      }
-      if (resized && old.length) this.dots.forEach((d) => { d.x = d.x0; d.y = d.y0; });
-      this.color = getComputedStyle(el).color;
-      this.accent = css('--accent');
-      el.classList.add('ready');
-      this.wake();
+    layout() {
+      const dpr = Math.min(2, devicePixelRatio || 1), w = this.c.clientWidth, h = this.c.clientHeight;
+      this.c.width = w * dpr; this.c.height = h * dpr; this.g.setTransform(dpr, 0, 0, dpr, 0, 0); this.W = w; this.H = h;
     }
-    wake() { if (!this.running) { this.running = true; requestAnimationFrame((t) => this.frame(t)); } }
-    frame() {
+    draw(now) {
+      requestAnimationFrame((t) => this.draw(t));
+      if (!this.visible || document.hidden || !this.W) return;
+      const g = this.g, W = this.W, H = this.H, mid = H / 2, t = reduced ? 0 : now / 1000;
       const rect = this.c.getBoundingClientRect();
-      if (rect.bottom < 0 || rect.top > innerHeight) { this.running = false; return; }
-      const mx = ptr.x - rect.left, my = ptr.y - rect.top;
-      const R = this.step * 7, R2 = R * R;
-      let moving = false;
-      for (const d of this.dots) {
-        if (!reduced) {
-          const dx = d.x - mx, dy = d.y - my, q = dx * dx + dy * dy;
-          if (q < R2) {
-            const f = (1 - Math.sqrt(q) / R) * 2.4, a = Math.atan2(dy, dx);
-            d.vx += Math.cos(a) * f; d.vy += Math.sin(a) * f; d.heat = 1;
-          }
-          d.vx += (d.x0 - d.x) * 0.07; d.vy += (d.y0 - d.y) * 0.07;
-          d.vx *= 0.8; d.vy *= 0.8; d.x += d.vx; d.y += d.vy;
-          d.heat *= 0.94;
-          if (Math.abs(d.vx) + Math.abs(d.vy) > 0.02 || d.heat > 0.02) moving = true;
-        } else { d.x = d.x0; d.y = d.y0; }
+      const mx = ptr.x - rect.left, near = ptr.y > rect.top - 140 && ptr.y < rect.bottom + 140 && mx > -100 && mx < W + 100;
+      this.bump += ((near ? 1 : 0) - this.bump) * 0.06;
+      g.clearRect(0, 0, W, H);
+      g.lineWidth = 1; g.strokeStyle = this.color; g.beginPath();
+      for (let x = 0; x <= W; x += 2) {
+        const u = x / W;
+        let y = 0;
+        for (const p of this.parts) y += p.a * Math.sin(u * p.f * 6.283 + p.p + t * p.s);
+        const local = Math.exp(-((x - mx) ** 2) / (2 * 90 * 90)) * this.bump;   // swell under the cursor
+        const amp = mid * 0.32 + mid * 0.6 * local;
+        x ? g.lineTo(x, mid + y * amp * 0.9) : g.moveTo(x, mid + y * amp * 0.9);
       }
-      const g = this.ctx, r = this.r;
-      g.clearRect(0, 0, this.W, this.H);
-      const draw = (hot) => {
-        g.beginPath();
-        for (const d of this.dots) {
-          if ((d.heat > 0.25) !== hot) continue;
-          if (this.square) g.rect(d.x - r, d.y - r, r * 2, r * 2);
-          else { g.moveTo(d.x + r, d.y); g.arc(d.x, d.y, r, 0, Math.PI * 2); }
-        }
-        g.fillStyle = hot ? this.accent : this.color; g.fill();
-      };
-      draw(false); draw(true);
-      if (moving) requestAnimationFrame((t) => this.frame(t)); else this.running = false;
+      g.stroke();
+      if (this.bump > 0.02 && mx > 0 && mx < W) {           // a single red marker where the cursor reads the signal
+        g.fillStyle = this.accent; g.fillRect(mx, 0, 1, H);
+      }
     }
   }
-  const startDots = () => $$('.dots').forEach((el, i) => new DotTitle(el, i));
-  if (document.fonts && document.fonts.load) {
-    Promise.race([document.fonts.load('800 100px Switzer'), new Promise((r) => setTimeout(r, 1500))]).then(startDots);
-  } else startDots();
+  const startSignals = () => $$('.dots').forEach((el, i) => new Signal(el, i));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(startSignals); else startSignals();
 
   /* ------------------------------------------------------------ 3. palinopsia (home) */
   const palin = $('canvas.palin');

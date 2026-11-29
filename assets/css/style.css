@@ -2,7 +2,7 @@
    vincentfillion.com
    White page, black type, photographs. Colour arrives through attention:
    the cursor burns it into the home photo, project images turn from grey to
-   colour on hover, title dots turn knob-red under the pointer.
+   colour on hover. One graphic: a thin seeded waveform under each title.
    ========================================================================== */
 
 :root {
@@ -76,11 +76,11 @@ ul { margin: 0; padding: 0; list-style: none; }
 .hud .sound { pointer-events: auto; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: .3em; }
 .hud .sound i { font-style: normal; }
 
-/* ------------------------------------------------------------- dot titles */
-.dots { position: relative; font-weight: 800; letter-spacing: -.045em; line-height: .92; font-size: clamp(2.6rem, 5.6vw, 5.4rem); }
-.dots canvas { position: absolute; left: 0; top: 0; pointer-events: none; }
-.js .dots.ready > span { color: transparent; }
-.dots.huge { font-size: clamp(4rem, 14vw, 15rem); letter-spacing: -.055em; }
+/* ------------------------------------------------------------- titles + signal */
+.dots { font-weight: 600; letter-spacing: -.04em; line-height: .95; font-size: clamp(2.6rem, 5.4vw, 5.2rem); }
+.dots.huge { font-size: clamp(3.6rem, 11vw, 11.5rem); letter-spacing: -.05em; font-weight: 600; }
+.signal { display: block; width: 100%; height: 34px; margin-top: 14px; }
+.stage-text .signal { height: 44px; }
 
 .head { padding-top: clamp(84px, 9vw, 130px); padding-bottom: clamp(18px, 2vw, 28px); }
 .crumb { margin-bottom: 18px; color: var(--mute); }
@@ -248,3 +248,18 @@ ul { margin: 0; padding: 0; list-style: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* ------------------------------------------------------------- dates */
+.date-row { display: grid; grid-template-columns: 10rem minmax(0, 2.2fr) minmax(0, 1.3fr) minmax(0, .8fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.date-row .date { color: var(--mute); }
+.date-row b { font-weight: 600; }
+.date-row .what { color: var(--fg); }
+.date-row .note { margin: 6px 0 0; font-size: 14px; color: var(--mute); max-width: 72ch; }
+.date-row .where { font-size: 14px; color: var(--mute); }
+.date-row .links { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14px; justify-content: flex-end; }
+@media (max-width: 860px) {
+  .date-row { grid-template-columns: 1fr; gap: 2px; }
+  .date-row .links { justify-content: flex-start; }
+}
+.dates-sec { padding-block: 10px 18px; }
+.dates-sec .row-head { margin-bottom: 4px; }

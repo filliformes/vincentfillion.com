@@ -128,7 +128,7 @@ def footer(lang):
 <footer class="foot">
   <a href="mailto:{C.SITE['email']}">{C.SITE['email']}</a>
   <span class="foot-links">{social}</span>
-  <span>© {YEAR} Vincent Fillion. {C.UI['footer_note'][lang]}</span>
+  <span>© {YEAR} Vincent Fillion</span>
 </footer>
 </body>
 </html>
@@ -166,8 +166,9 @@ def page_home(lang):
     H = C.HOME
     byid = {p["id"]: p for p in C.PROJECTS}
     works = "".join(work_tile(byid[i], lang, sizes="(min-width: 900px) 25vw, 50vw") for i in H["featured"])
-    news = "".join(
-        f'<li><span class="date">{d}</span><a href="{u}" rel="noopener">{t(txt, lang)}</a></li>' for d, txt, u in H["now"])
+    rows = dates_sorted()
+    latest = [e for e in reversed(rows) if is_upcoming(e)][:1] + [e for e in rows if not is_upcoming(e)][:4]
+    news = "".join(date_row(e, lang, compact=True) for e in latest)
     alt = fr_en(lang, "Vincent Fillion joue OCTOCOSM[E]", "Vincent Fillion playing OCTOCOSM[E]")
     hint = fr_en(lang, "bougez : l'image persiste", "move: the image lingers")
     sound = fr_en(lang, "son", "sound")
@@ -186,10 +187,87 @@ def page_home(lang):
   <div class="works works-4">{works}</div>
 </section>
 <section class="wrap block">
-  <div class="row-head"><h2>{t(H['now_title'], lang)}</h2></div>
-  <ul class="news">{news}</ul>
+  <div class="row-head"><h2>{t(H['now_title'], lang)}</h2><a href="{href('dates', lang)}">{fr_en(lang, 'toutes les dates', 'all dates')} →</a></div>
+  <ul class="dates">{news}</ul>
 </section>
 """ + footer(lang)
+
+
+MONTHS = {
+    "fr": ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
+    "en": ["Jan.", "Feb.", "Mar.", "Apr.", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."],
+}
+
+
+def fmt_date(d, lang, with_year=True):
+    """'2026-11-19' -> '19 nov. 2026' (fr) / 'Nov. 19, 2026' (en); '2018-11' -> 'nov. 2018'."""
+    parts = d.split("-")
+    y, m = parts[0], MONTHS[lang][int(parts[1]) - 1]
+    if len(parts) == 2:
+        return f"{m} {y}" if with_year else m
+    day = int(parts[2])
+    if lang == "fr":
+        return f"{day} {m} {y}" if with_year else f"{day} {m}"
+    return f"{m} {day}, {y}" if with_year else f"{m} {day}"
+
+
+def fmt_range(e, lang):
+    s, end = e["start"], e.get("end")
+    if not end:
+        return fmt_date(s, lang)
+    same_month = s[:7] == end[:7]
+    if lang == "fr":
+        if same_month:
+            return f"{int(s[8:])}-{fmt_date(end, lang)}"
+        return f"{fmt_date(s, lang, False)} au {fmt_date(end, lang)}"
+    if same_month:
+        return f"{fmt_date(s, lang, False)}-{int(end[8:])}, {end[:4]}"
+    return f"{fmt_date(s, lang, False)} to {fmt_date(end, lang)}"
+
+
+def dates_sorted():
+    return sorted(C.DATES, key=lambda e: e["start"], reverse=True)
+
+
+def is_upcoming(e):
+    today = datetime.date.today().isoformat()
+    return (e.get("end") or e["start"]) >= today[:len(e.get("end") or e["start"])]
+
+
+def date_row(e, lang, compact=False):
+    links = "".join(f'<a href="{u}" rel="noopener">{esc(n)} ↗</a>' for n, u in e.get("links", []))
+    note = "" if compact or not e.get("note") else f'<p class="note">{esc(t(e["note"], lang))}</p>'
+    return f"""<li class="date-row">
+      <span class="date">{fmt_range(e, lang)}</span>
+      <div class="date-main"><b>{esc(e['title'])}</b> <span class="what">{t(e['what'], lang)}</span>{note}</div>
+      <span class="where">{esc(t(e['where'], lang))}</span>
+      <span class="links">{links}</span>
+    </li>"""
+
+
+def page_dates(lang):
+    D = C.DATES_UI
+    rows = dates_sorted()
+    up = [e for e in rows if is_upcoming(e)]
+    past = [e for e in rows if not is_upcoming(e)]
+    sections = ""
+    if up:
+        sections += f'<section class="wrap dates-sec"><div class="row-head"><h2>{t(D["upcoming"], lang)}</h2></div><ul class="dates">' + \
+            "".join(date_row(e, lang) for e in reversed(up)) + "</ul></section>"
+    years = []
+    for e in past:
+        y = e["start"][:4]
+        if y not in years:
+            years.append(y)
+    for y in years:
+        sections += f'<section class="wrap dates-sec"><div class="row-head"><h2>{y}</h2></div><ul class="dates">' + \
+            "".join(date_row(e, lang) for e in past if e["start"][:4] == y) + "</ul></section>"
+    bands = f"""<section class="wrap block"><p class="say">{esc(t(D['bands'], lang))}
+      <a href="https://lewinstonband.com/{'spectacles/' if lang == 'fr' else 'en/home/'}" rel="noopener">{esc(t(D['bands_link'], lang))} ↗</a></p></section>"""
+    readout = fr_en(lang, f"{len(past)} dates passées, {len(up)} à venir", f"{len(past)} past dates, {len(up)} upcoming")
+    return head(lang, "Dates · Vincent Fillion", href("dates", lang), href("dates", other(lang)), seed="dates") \
+        + frame(lang, "dates", href("dates", other(lang)), readout) + page_head("dates", esc(t(D["lede"], lang))) \
+        + sections + bands + footer(lang)
 
 
 def page_projects(lang):
@@ -385,7 +463,7 @@ def page_contact(lang):
 
 
 PAGE_FUNCS = {
-    "home": page_home, "projects": page_projects, "music": page_music, "studio": page_studio,
+    "home": page_home, "projects": page_projects, "dates": page_dates, "music": page_music, "studio": page_studio,
     "lab": page_lab, "about": page_about, "contact": page_contact,
 }
 
