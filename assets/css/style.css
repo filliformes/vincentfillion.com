@@ -265,3 +265,22 @@ ul { margin: 0; padding: 0; list-style: none; }
 .dates-sec .row-head { margin-bottom: 4px; }
 .lead figcaption { margin-top: 8px; font-family: var(--mono); font-size: 12px; color: var(--mute); }
 .gallery figcaption { margin-top: 6px; font-family: var(--mono); font-size: 12px; color: var(--mute); }
+
+/* ------------------------------------------------------------- justified text, tighter projects */
+.prose p, .others p, .lede, .stage-sub, .services dd, .date-row .note, .say, .spec dd, .rel-role {
+  text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 6 3 3;
+}
+.others .other { grid-template-columns: 6.5rem minmax(0, 15rem) minmax(0, 1fr); gap: 4px 20px; padding: 10px 0; }
+.others h3 { font-size: 15px; }
+.others p { max-width: none; margin-bottom: 6px; }
+.others .meta { margin-bottom: 4px; }
+.others .shown { margin: 0; }
+.links { margin-top: 4px; }
+.works-3 { grid-template-columns: repeat(4, 1fr); gap: 20px 14px; }
+.work-t { margin-top: 7px; font-size: 15px; }
+.work-m { font-size: 13px; }
+@media (max-width: 1100px) { .works-3 { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 860px) { .works-3 { grid-template-columns: repeat(2, 1fr); } .others .other { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .works-3 { grid-template-columns: 1fr; } }
+[data-seed="projects"] .block { padding-block: 18px 24px; }
+[data-seed="projects"] .head { padding-bottom: 14px; }
