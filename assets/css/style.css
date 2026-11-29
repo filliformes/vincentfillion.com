@@ -417,3 +417,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* mentions of a band, instrument or work: a thin underline, the accent on hover */
 a.mention { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); transition: color .2s, text-decoration-color .2s; }
 a.mention:hover, a.mention:focus-visible { color: var(--accent, #e2401c); text-decoration-color: currentColor; }
+/* work pages: materials in italics under the description, then the exhibition label */
+.mat { display: block; margin-top: 3px; font-style: italic; }
+.cartel { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.cartel p { font-size: 15px; line-height: 1.55; }
+.prose .cartel p, .prose .cartel p:first-child { font-size: 15px; line-height: 1.55; max-width: none; }
