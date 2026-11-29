@@ -186,11 +186,12 @@ PROJECTS = [
     {
         "id": "quebecoiseries", "title": "QUÉBÉCOISERIES", "year": "2018", "img": "quebecoiseries",
         "format": {"fr": "pièce acousmatique stéréo, 9:15", "en": "stereo acousmatic piece, 9:15"},
-        "text": {"fr": "4e prix, Jeu de temps / Times Play (JTTP) 2018.", "en": "4th prize, Jeu de temps / Times Play (JTTP) 2018."},
+        "text": {"fr": "La nostalgie comme matériau de base ; l'échantillonnage comme technique ; le traitement comme enrobage. Pour « faire du neuf avec du vieux ». 4e prix, Jeu de temps / Times Play (JTTP) 2018.",
+                 "en": "Nostalgia as raw material; sampling as technique; processing as coating. To “make new out of old”. 4th prize, Jeu de temps / Times Play (JTTP) 2018."},
         "shown": [{"fr": "Ultrasons, Salle Claude-Champagne, Montréal, avril 2018", "en": "Ultrasons, Salle Claude-Champagne, Montréal, April 2018"},
                   {"fr": "Sound Junction Festival, University of Sheffield, R.-U., avril 2019", "en": "Sound Junction Festival, University of Sheffield, UK, April 2019"},
                   {"fr": "Sélection, Diffrazioni, Firenze Multimedia Festival", "en": "Selection, Diffrazioni, Firenze Multimedia Festival"}],
-        "press": [("JTTP 2018", "https://jttp.sonus.ca/2018/index_fr.html"), ("SoundCloud", "https://soundcloud.com/vincentfillion/quebecoiseries")],
+        "press": [("SONUS (écouter)", "https://sonus.ca/oeuvre/46614--quebecoiseries"), ("JTTP 2018", "https://jttp.sonus.ca/2018/index_fr.html"), ("SoundCloud", "https://soundcloud.com/vincentfillion/quebecoiseries")],
     },
     {
         "id": "tvdf", "title": "TA VIE DANSE FLOUE", "year": "2018", "img": None,
