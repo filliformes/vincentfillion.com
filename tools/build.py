@@ -375,7 +375,7 @@ def page_music(lang):
         ttl = esc(t(g["title"], lang))
         if g.get("link"):
             ttl = f'<a href="{g["link"]}" rel="noopener">{ttl} ↗</a>'
-        role = f'<p class="group-role">{esc(t(g["role"], lang))}</p>' if g.get("role") else ""
+        role = f'<p class="group-role">{esc(t(g["role"], lang)).replace(chr(10), "<br>")}</p>' if g.get("role") else ""
         groups.append(f'<section class="wrap block"><div class="row-head"><h2>{ttl}</h2>{role}</div><div class="releases">{cards}</div></section>')
     n = sum(len(g["items"]) for g in M["groups"])
     title = fr_en(lang, "projets musicaux", "music projects")

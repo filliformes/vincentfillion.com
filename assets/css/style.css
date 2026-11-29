@@ -90,7 +90,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .row-head h2 { font-size: 15px; font-weight: 500; }
 .row-head > a { font-size: 14px; color: var(--mute); }
 .row-head > a:hover { color: var(--accent); }
-.group-role { margin: 0; font-size: 14px; color: var(--mute); max-width: 104ch; text-align: right; text-wrap: balance; }
+.group-role { margin: 0; font-size: 14px; color: var(--mute); max-width: 125ch; text-align: right; text-wrap: balance; }
 
 /* ------------------------------------------------------------- home stage */
 .stage { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: #000; color: #fff; }

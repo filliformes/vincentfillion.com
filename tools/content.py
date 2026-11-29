@@ -272,8 +272,8 @@ MUSIC = {
         {
             "title": "Le Winston Band",
             "link": "http://lewinstonband.com/",
-            "role": {"fr": "Membre fondateur depuis 2012 : guitare, chant, arrangements, production, réalisation, direction technique et de tournée. Plus de 600 spectacles au Canada, en Europe et aux États-Unis.",
-                     "en": "Founding member since 2012: guitar, vocals, arrangements, production, technical and tour direction. Over 600 shows across Canada, Europe and the United States."},
+            "role": {"fr": "Membre fondateur depuis 2012 : guitare, chant, arrangements, production, réalisation, direction technique et de tournée.\nPlus de 600 spectacles au Canada, en Europe et aux États-Unis.",
+                     "en": "Founding member since 2012: guitar, vocals, arrangements, production, technical and tour direction.\nOver 600 shows across Canada, Europe and the United States."},
             "items": [
                 R("Le Winston Band", "Attention, c'est chaud !", "2026", "256033043", "https://lewinstonband.bandcamp.com/album/attention-cest-chaud", "2832655094",
                   {"fr": "guitare, production, échantillonnage, co-réalisation", "en": "guitar, production, sampling, co-production"}, "Simone Records",
