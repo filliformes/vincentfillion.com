@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="en" data-page="about">
+<html lang="en" data-seed="about" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About · Vincent Fillion</title>
 <meta name="description" content="Vincent Fillion, audiovisual artist and instrument builder in Montréal: music, mixing, mastering, VJ and creative development.">
+<meta name="author" content="Vincent Fillion">
 <link rel="canonical" href="https://vincentfillion.com/en/about.html">
 <link rel="alternate" hreflang="fr" href="https://vincentfillion.com/fr/bio.html">
 <link rel="alternate" hreflang="en" href="https://vincentfillion.com/en/about.html">
@@ -12,72 +13,39 @@
 <meta property="og:title" content="About · Vincent Fillion">
 <meta property="og:description" content="Vincent Fillion, audiovisual artist and instrument builder in Montréal: music, mixing, mastering, VJ and creative development.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://vincentfillion.com/en/about.html">
 <meta property="og:image" content="https://vincentfillion.com/assets/media/hero.webp">
 <meta property="og:locale" content="en_CA">
-<meta name="theme-color" content="#EEEAE0" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121210" media="(prefers-color-scheme: dark)">
-<script>(function(){try{var t=localStorage.getItem('vf-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;localStorage.setItem('vf-lang','en')}catch(e){}})()</script>
+<script>document.documentElement.classList.add('js');try{localStorage.setItem('vf-lang','en')}catch(e){}</script>
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700,800&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,700,800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&display=swap">
 <link rel="stylesheet" href="../assets/css/style.css">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <script src="../assets/js/main.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar">
-  <a class="brand" href="index.html" aria-label="Vincent Fillion, home"><span class="led" aria-hidden="true"></span>vincent fillion</a>
-  <nav class="nav" id="nav" aria-label="Main navigation">
-    <ol><li><a href="projects.html"><span class="n">01</span>projects</a></li><li><a href="music.html"><span class="n">02</span>music</a></li><li><a href="studio.html"><span class="n">03</span>studio</a></li><li><a href="lab.html"><span class="n">04</span>lab</a></li><li><a href="about.html" aria-current="page"><span class="n">05</span>about</a></li><li><a href="contact.html"><span class="n">06</span>contact</a></li></ol>
-  </nav>
-  <div class="bar-tools">
-    <div class="seg mono" aria-label="Language"><a href="../fr/bio.html" hreflang="fr" lang="fr" data-lang="fr">FR</a><span class="on" aria-current="true">EN</span></div>
-    <button class="switch" id="theme" type="button" aria-label="Day / night" title="Day / night"><span></span></button>
-    <button class="nav-toggle mono" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-  </div>
+<header class="frame">
+  <a class="mark" href="index.html">vincent fillion</a>
+  <nav class="nav" id="nav"><a href="projects.html">projects</a><a href="music.html">music</a><a href="studio.html">studio</a><a href="lab.html">lab</a><a href="about.html" aria-current=page>about</a><a href="contact.html">contact</a><a class="lang" href="../fr/bio.html" hreflang="fr" lang="fr" data-lang="fr">fr</a></nav>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" data-close="close">menu</button>
 </header>
+<div class="hud hud-bl" aria-hidden="true">born in Montréal, 1994</div>
+<div class="hud hud-br" aria-hidden="true">MTL <time id="clock">--:--:--</time></div>
 <main id="main">
-
-<section class="wrap page-head">
-  <p class="label"><span class="br">[05]</span> about</p>
-  <h1 class="display">raised on rock, schooled in acousmatics, always building something</h1>
-</section>
-<section class="wrap about">
-  <figure class="portrait screen">
-    <canvas class="dither" data-src="../assets/media/bio-live.webp" data-grain="0.18" data-seuil="0.45" role="img" aria-label="Vincent Fillion"></canvas>
-    <noscript><img class="" src="../assets/media/bio-live-sm.webp" srcset="../assets/media/bio-live-sm.webp 720w, ../assets/media/bio-live.webp 2000w" sizes="100vw" alt="Vincent Fillion" fetchpriority="high"></noscript>
-  </figure>
-  <div>
-    <dl class="spec"><div><dt>born</dt><dd>Montréal, 1994</dd></div><div><dt>lives</dt><dd>Montréal</dd></div><div><dt>studies</dt><dd>Master&#x27;s in composition and sound creation, UdeM, supervised by Myriam Boucher (2025-2027) · B. digital music, UdeM (2018)</dd></div><div><dt>shown in</dt><dd>Germany, United States, United Kingdom, Canada</dd></div><div><dt>awards</dt><dd>GAMIQ 2022, winner (Le Winston Band) · ADISQ 2019 and 2026, nominations · JTTP 2018, 4th prize</dd></div></dl>
-    <div class="prose"><p>Vincent Fillion&#x27;s multidisciplinary practice is rooted in pop and rock. After a bachelor&#x27;s degree in digital music at the Université de Montréal, completed in 2018, he immersed himself in sound art, experimental music and audiovisual work, and developed a hunger for democratizing technological art practices.</p><p>The notion of audiovisual simplexity runs through his body of work, which spans acousmatic pieces, videomusic, audiovisual performance and installations. From it comes a need to invent new experimental means of expression, free from the performance pressure that comes with playing a traditional instrument. Along the way, he built expertise in free software, electronics and creative coding.</p><p>His work has been presented at international festivals in Germany, the United States, the United Kingdom and Canada. He continues this path through installation, performance and audiovisual design.</p><p>He splits his time between the studio (mixing, mastering, production), the stage (over 600 shows with Le Winston Band, VJ, audiovisual performance) and the instrument-building workshop, where he designs free instruments: Palinopsia, pandore, dataFLOU and a family of modules for Ableton Move. He is doing a master&#x27;s in composition and sound creation at the Université de Montréal (supervised by Myriam Boucher) and is an intern and artist in residence at Artificiel.</p></div>
-  </div>
+<section class="wrap head"><h1 class="dots " data-text="about"><span>about</span></h1></section>
+<section class="wrap block split about">
+  <figure class="portrait"><img class="" src="../assets/media/bio-live-sm.webp" srcset="../assets/media/bio-live-sm.webp 720w, ../assets/media/bio-live.webp 2000w" sizes="(min-width: 900px) 30vw, 100vw" alt="Vincent Fillion" fetchpriority="high"></figure>
+  <div><div class="prose"><p>Vincent Fillion&#x27;s multidisciplinary practice is rooted in pop and rock. A bachelor&#x27;s in digital music at the Université de Montréal then drew him into sound art, experimental music and audiovisual work, and gave him a hunger for democratizing technological art practices.</p><p>The notion of audiovisual simplexity runs through his body of work, which spans acousmatic pieces, videomusic, audiovisual performance and installations. From it comes a need to invent new experimental means of expression, free from the performance pressure that comes with playing a traditional instrument. Along the way, he developed expertise in free software, electronics and creative coding.</p><p>His first instrument-installation, OCTOCOSM[E], was presented at Mois Multi and AN IN in 2024. Since 2026, he has been developing digital audio instruments and effects under the Filliformes banner. This work runs on Pandore, an open platform for prototyping digital audio instruments, currently in development.</p><p>He also has extensive stage experience in a wide range of ensembles, from rock to electronic to experimental. As a founding member of Le Winston Band since 2012, he has taken part in dozens of national and international tours and in the making of several albums, EPs and music videos.</p><p>His work has been presented at international festivals (Germany, United States, United Kingdom, Canada). He continues this path through digital instrument building, installation, performance, music composition and audiovisual creation.</p></div><dl class="spec"><div><dt>born</dt><dd>Montréal, 1994</dd></div><div><dt>lives</dt><dd>Montréal</dd></div><div><dt>studies</dt><dd>Master&#x27;s in composition and sound creation, UdeM, supervised by Myriam Boucher (2025-2027) · B. digital music, UdeM (2018)</dd></div><div><dt>bands</dt><dd>Le Winston Band, possibles, pas de signal</dd></div><div><dt>co-founder</dt><dd>AN IN and Studio Michel, Kamouraska (2021)</dd></div><div><dt>awards</dt><dd>GAMIQ 2022, winner (Le Winston Band) · ADISQ 2019 and 2026, nominations · JTTP 2018, 4th prize</dd></div></dl></div>
 </section>
 </main>
 <footer class="foot">
-  <div class="foot-grid">
-    <div>
-      <p class="foot-mark">vincent<br>fillion</p>
-    </div>
-    <div>
-      <p class="label">contact</p>
-      <p><a class="mail" href="mailto:vfillion.av@gmail.com">vfillion.av@gmail.com</a></p>
-      <ul class="plain"><li><a href="https://www.instagram.com/vfsonore" rel="me noopener">Instagram ↗</a></li><li><a href="https://www.facebook.com/vincent.fillion/" rel="me noopener">Facebook ↗</a></li><li><a href="https://github.com/filliformes" rel="me noopener">GitHub ↗</a></li></ul>
-    </div>
-    <div class="foot-note">
-      <p>Handmade in Montréal, no Wix. No ad trackers, no cookies. Free hosting, open code.</p>
-      <p class="small">Type: Switzer (Fontshare) + JetBrains Mono. Colours sampled from the OCTOCOSM[E] console.</p>
-    </div>
-  </div>
-  <div class="foot-base mono">
-    <span>© 2026 Vincent Fillion</span>
-    <span>MTL <time id="clock">--:--:--</time></span>
-    <span>45.50°N 73.57°W</span>
-  </div>
+  <a href="mailto:vfillion.av@gmail.com">vfillion.av@gmail.com</a>
+  <span class="foot-links"><a href="https://www.instagram.com/vfsonore" rel="me noopener">instagram</a><a href="https://www.facebook.com/vincent.fillion/" rel="me noopener">facebook</a><a href="https://github.com/filliformes" rel="me noopener">github</a></span>
+  <span>© 2026 Vincent Fillion. Handmade in Montréal, no Wix.</span>
 </footer>
 </body>
 </html>

@@ -31,29 +31,22 @@ PAGES = [
     ("octocosme", "octocosme",  "octocosme",   "octocosm[e]",  "octocosm[e]", False),
 ]
 
-ROLES = {
-    "fr": ["musicien", "ingé son", "mixage + matriçage", "vj", "dév créatif", "artiste audiovisuel"],
-    "en": ["musician", "sound engineer", "mixing + mastering", "vj", "creative dev", "audiovisual artist"],
-}
-
 UI = {
     "skip": {"fr": "Aller au contenu", "en": "Skip to content"},
-    "menu": {"fr": "Menu", "en": "Menu"},
-    "theme": {"fr": "Jour / nuit", "en": "Day / night"},
-    "lang_switch": {"fr": "English", "en": "Français"},
-    "footer_note": {
-        "fr": "Fait main à Montréal, sans Wix. Aucun traqueur publicitaire, aucun témoin. Hébergé gratuitement, code ouvert.",
-        "en": "Handmade in Montréal, no Wix. No ad trackers, no cookies. Free hosting, open code.",
-    },
-    "colophon": {
-        "fr": "Caractères : Switzer (Fontshare) + JetBrains Mono. Couleurs prélevées sur la console d'OCTOCOSM[E].",
-        "en": "Type: Switzer (Fontshare) + JetBrains Mono. Colours sampled from the OCTOCOSM[E] console.",
-    },
+    "menu": {"fr": "menu", "en": "menu"},
+    "close": {"fr": "fermer", "en": "close"},
+    "footer_note": {"fr": "Fait main à Montréal, sans Wix.", "en": "Handmade in Montréal, no Wix."},
     "listen": {"fr": "écouter", "en": "listen"},
-    "load_all": {"fr": "tout charger", "en": "load all"},
-    "see_project": {"fr": "voir le projet", "en": "see the project"},
-    "back_projects": {"fr": "← tous les projets", "en": "← all projects"},
+    "back_projects": {"fr": "projets", "en": "projects"},
     "on_github": {"fr": "ouvrir sur GitHub", "en": "open on GitHub"},
+    "selected": {"fr": "projets choisis", "en": "selected work"},
+    "all_projects": {"fr": "tous les projets", "en": "all projects"},
+    "others": {"fr": "autres projets", "en": "other projects"},
+    "shown": {"fr": "diffusion", "en": "shown"},
+    "press": {"fr": "presse et liens", "en": "press and links"},
+    "credits": {"fr": "crédits", "en": "credits"},
+    "copy": {"fr": "copier", "en": "copy"},
+    "copied": {"fr": "copié", "en": "copied"},
 }
 
 META_DESC = {
@@ -63,38 +56,19 @@ META_DESC = {
 
 # ------------------------------------------------------------------ home page
 HOME = {
-    "title": {"fr": "Vincent Fillion · son, image, instruments", "en": "Vincent Fillion · sound, image, instruments"},
-    "tagline": {
-        "fr": "Je fais du son, de l'image et les instruments pour les jouer.",
-        "en": "I make sound, images, and the instruments to play them.",
+    "title": {"fr": "Vincent Fillion", "en": "Vincent Fillion"},
+    "statement": {
+        "fr": "Vincent Fillion est un artiste pluridisciplinaire basé à Montréal. Membre des groupes Le Winston Band, possibles et pas de signal, il conçoit aussi des instruments et effets audiovisuels sous le nom de Filliformes.",
+        "en": "Vincent Fillion is a multidisciplinary artist based in Montréal. A member of Le Winston Band, possibles and pas de signal, he also designs audiovisual instruments and effects under the name Filliformes.",
     },
-    "hint": {
-        "fr": "Tournez les boutons. Comme dans OCTOCOSM[E], chaque paramètre change l'image et le son.",
-        "en": "Turn the knobs. Like in OCTOCOSM[E], every parameter changes both the image and the sound.",
-    },
-    "knobs": [
-        ("grain", {"fr": "grain", "en": "grain"}),
-        ("seuil", {"fr": "seuil", "en": "thresh"}),
-        ("teinte", {"fr": "teinte", "en": "tint"}),
-    ],
-    "sound": {"fr": "son", "en": "sound"},
-    "now_title": {"fr": "en ce moment", "en": "right now"},
+    "featured": ["octocosme", "tumultes", "ensemble", "corollaire"],
+    "now_title": {"fr": "actualités", "en": "news"},
     "now": [
-        {"fr": "<b>Palinopsia</b> v1.3.4 est sortie : mon instrument visuel joué en OSC, prêt pour le dôme.",
-         "en": "<b>Palinopsia</b> v1.3.4 is out: my OSC-played visual instrument, dome-ready."},
-        {"fr": "<b>Attention, c'est chaud !</b> de Le Winston Band est nommé à l'ADISQ 2026. Écoutez-le dans <a href=\"musique.html\">musique</a>.",
-         "en": "<b>Attention, c'est chaud !</b> by Le Winston Band is nominated at the 2026 ADISQ. Listen in <a href=\"music.html\">music</a>."},
-        {"fr": "25 instruments et effets libres pour l'Ableton Move. Essayez-les dans le <a href=\"labo.html\">labo</a>.",
-         "en": "25 free instruments and effects for Ableton Move. Try them in the <a href=\"lab.html\">lab</a>."},
+        ("11.2026", {"fr": "Palinopsia v1.3.4, mon instrument visuel joué en OSC.", "en": "Palinopsia v1.3.4, my OSC-played visual instrument."}, "https://github.com/filliformes/palinopsia"),
+        ("2026", {"fr": "<i>Attention, c'est chaud !</i> de Le Winston Band, en nomination à l'ADISQ.", "en": "<i>Attention, c'est chaud !</i> by Le Winston Band, nominated at the ADISQ."}, "https://lewinstonband.bandcamp.com/album/attention-cest-chaud"),
+        ("08.2026", {"fr": "PLEUREUSES, Maison culturelle Armand-Vaillancourt (AN IN 5) : mixage, matriçage et mapping vidéo.", "en": "PLEUREUSES, Maison culturelle Armand-Vaillancourt (AN IN 5): mixing, mastering and video mapping."}, "https://www.culturebsl.ca/pleureuses-une-exposition-dart-et-darchitecture-sur-la-documentation-et-la-disparition-du-patrimoine-bati-au-quebec/"),
+        ("10.2025", {"fr": "<i>Jamais dire jamais</i>, Théâtre Aux Écuries : compositeur sonore.", "en": "<i>Jamais dire jamais</i>, Théâtre Aux Écuries: sound composer."}, "https://auxecuries.com/evenements/jamais-dire-jamais/"),
     ],
-    "index_blurb": {
-        "projects": {"fr": "installations, performances, vidéomusique", "en": "installations, performances, videomusic"},
-        "music": {"fr": "pop/rock, trip-hop, post-hardcore, expérimental", "en": "pop/rock, trip-hop, post-hardcore, experimental"},
-        "studio": {"fr": "mixage, matriçage, réalisation, vj, dév", "en": "mixing, mastering, production, vj, dev"},
-        "lab": {"fr": "instruments et outils libres, jouables ici", "en": "free instruments and tools, playable here"},
-        "about": {"fr": "le parcours", "en": "the path so far"},
-        "contact": {"fr": "on se parle", "en": "let's talk"},
-    },
 }
 
 # --------------------------------------------------------------- projects
@@ -131,6 +105,7 @@ PROJECTS = [
         "text": {"fr": "Deux instruments interactifs pour explorer les bourdons du quotidien. Chaque paramètre du panneau change à la fois le son et la vidéo projetée.",
                  "en": "Two interactive instruments for exploring everyday drones. Every parameter on the panel changes both the sound and the projected video."},
         "shown": [{"fr": "Première au 25e Mois Multi, Québec, 1er au 11 février 2024", "en": "Premiere at the 25th Mois Multi, Québec City, February 1-11, 2024"},
+                  {"fr": "AN IN, Kamouraska, 2024", "en": "AN IN, Kamouraska, 2024"},
                   {"fr": "Prototype au Jam 360 (XN Québec), Mois Multi, février 2023", "en": "Prototype at Jam 360 (XN Québec), Mois Multi, February 2023"}],
         "page": True, "open": True,
     },
@@ -201,6 +176,7 @@ OCTOCOSME = {
     "meta": [
         ({"fr": "année", "en": "year"}, "2024"),
         ({"fr": "première", "en": "premiere"}, {"fr": "25e Mois Multi, Québec, 1er au 11 février 2024", "en": "25th Mois Multi, Québec City, February 1-11, 2024"}),
+        ({"fr": "aussi présenté", "en": "also shown"}, {"fr": "AN IN, Kamouraska, 2024", "en": "AN IN, Kamouraska, 2024"}),
         ({"fr": "prototype", "en": "prototype"}, {"fr": "Jam 360 (XN Québec), Mois Multi, 25 février 2023", "en": "Jam 360 (XN Québec), Mois Multi, February 25, 2023"}),
         ({"fr": "format", "en": "format"}, {"fr": "2 instruments, projection, son", "en": "2 instruments, projection, sound"}),
         ({"fr": "soutien", "en": "support"}, {"fr": "Première Ovation, XN Québec, Conseil des arts du Canada", "en": "Première Ovation, XN Québec, Canada Council for the Arts"}),
@@ -360,8 +336,8 @@ STUDIO = {
 # --------------------------------------------------------------------- lab
 LAB = {
     "intro": {
-        "fr": "Je construis mes propres instruments et je les partage : tout est libre (open-source) et sur GitHub. Appuyez sur les pads pour entendre le caractère de chaque module pour l'Ableton Move (des esquisses jouées dans votre navigateur, pas les vrais moteurs).",
-        "en": "I build my own instruments and share them: everything is open source and on GitHub. Press the pads to hear each Ableton Move module's character (sketches played in your browser, not the real engines).",
+        "fr": "Depuis 2026, je conçois des instruments et effets audionumériques sous le nom de Filliformes, et je les partage : tout est libre (open-source) et sur GitHub. Appuyez sur les pads pour entendre le caractère de chaque module pour l'Ableton Move (des esquisses jouées dans votre navigateur, pas les vrais moteurs).",
+        "en": "Since 2026 I have been designing digital audio instruments and effects under the name Filliformes, and sharing them: everything is open source and on GitHub. Press the pads to hear each Ableton Move module's character (sketches played in your browser, not the real engines).",
     },
     "instruments_title": {"fr": "instruments", "en": "instruments"},
     "pads_title": {"fr": "modules pour l'Ableton Move (Schwung)", "en": "Ableton Move modules (Schwung)"},
@@ -446,21 +422,25 @@ ABOUT = {
         ({"fr": "né", "en": "born"}, {"fr": "Montréal, 1994", "en": "Montréal, 1994"}),
         ({"fr": "vit", "en": "lives"}, {"fr": "Montréal", "en": "Montréal"}),
         ({"fr": "formation", "en": "studies"}, {"fr": "Maîtrise en composition et création sonore, UdeM, dir. Myriam Boucher (2025-2027) · B. musiques numériques, UdeM (2018)", "en": "Master's in composition and sound creation, UdeM, supervised by Myriam Boucher (2025-2027) · B. digital music, UdeM (2018)"}),
-        ({"fr": "diffusion", "en": "shown in"}, {"fr": "Allemagne, États-Unis, Royaume-Uni, Canada", "en": "Germany, United States, United Kingdom, Canada"}),
+        ({"fr": "groupes", "en": "bands"}, {"fr": "Le Winston Band, possibles, pas de signal", "en": "Le Winston Band, possibles, pas de signal"}),
+        ({"fr": "cofondateur", "en": "co-founder"}, {"fr": "l'AN IN et le Studio Michel, Kamouraska (2021)", "en": "AN IN and Studio Michel, Kamouraska (2021)"}),
         ({"fr": "distinctions", "en": "awards"}, {"fr": "GAMIQ 2022, lauréat (Le Winston Band) · ADISQ 2019 et 2026, nominations · JTTP 2018, 4e prix", "en": "GAMIQ 2022, winner (Le Winston Band) · ADISQ 2019 and 2026, nominations · JTTP 2018, 4th prize"}),
     ],
+    # Source: "Biographie FR 2026" (Vincent), verbatim.
     "body": {
         "fr": [
-            "La démarche multidisciplinaire de Vincent Fillion prend racine dans la musique pop et rock. Grâce à un baccalauréat en musiques numériques à l'Université de Montréal achevé en 2018, il se plonge dans l'art sonore, l'expérimental et l'audiovisuel. Il y développe une avidité pour la démocratisation des pratiques liées aux arts technologiques.",
-            "La notion de simplexité audiovisuelle est intimement liée à son corpus d'œuvres, qui comprend pièces acousmatiques, vidéomusique, performance audiovisuelle et installations. En découle un besoin d'inventer de nouveaux moyens d'expression expérimentaux dénués de la pression de performance qu'implique la pratique d'un instrument de musique traditionnel. À travers ce parcours, il développe une expertise en logiciels libres, en électronique et en programmation créative.",
-            "Son travail a été présenté dans plusieurs festivals internationaux (Allemagne, États-Unis, Royaume-Uni, Canada). Il poursuit aujourd'hui cette démarche en installation, en performance et en conception audiovisuelle.",
-            "Il partage son temps entre le studio (mixage, matriçage, réalisation), la scène (plus de 600 spectacles avec Le Winston Band, VJ, performance audiovisuelle) et l'atelier d'artiste-luthier, où il conçoit des instruments libres : Palinopsia, pandore, dataFLOU et une famille de modules pour l'Ableton Move. Il fait une maîtrise en composition et création sonore à l'Université de Montréal (dir. Myriam Boucher) et est en stage et en résidence chez Artificiel.",
+            "La démarche multidisciplinaire de Vincent Fillion prend racine dans la musique pop et rock. Un bac en musiques numériques à l'Université de Montréal le plonge ensuite dans l'art sonore, l'expérimental et l'audiovisuel. Il y développe une avidité pour la démocratisation des pratiques liées aux arts technologiques.",
+            "La notion de simplexité audiovisuelle est intimement liée à son corpus d'œuvres, qui comprend pièces acousmatiques, vidéomusique, performance audiovisuelle et installations. En découle un besoin d'inventer de nouveaux moyens d'expression expérimentaux dénués de la pression de performance qu'implique la pratique d'un instrument de musique traditionnel. À travers ce parcours, il développe une expertise en logiciels libres, électronique et programmation créative.",
+            "Son premier projet d'instrument-installation, OCTOCOSM[E], est présenté au Mois Multi et à l'AN IN 2024. Depuis 2026, il développe des instruments et effets audionumériques sous la bannière Filliformes. Ce travail se déploie sur Pandore, une plateforme ouverte de prototypage d'instruments audionumériques en cours de développement.",
+            "Il possède également une importante expérience scénique au sein d'ensembles variés, allant du rock à l'électro en passant par l'expérimental. Comme membre fondateur du groupe Le Winston Band depuis 2012, il a participé à des dizaines de tournées nationales et internationales, ainsi qu'à la réalisation de plusieurs albums, mini-albums et vidéoclips.",
+            "Son travail a été présenté dans plusieurs festivals internationaux (Allemagne, États-Unis, Royaume-Uni, Canada). Il poursuit actuellement cette démarche en lutherie numérique, installation, performance, composition musicale et création audiovisuelle.",
         ],
         "en": [
-            "Vincent Fillion's multidisciplinary practice is rooted in pop and rock. After a bachelor's degree in digital music at the Université de Montréal, completed in 2018, he immersed himself in sound art, experimental music and audiovisual work, and developed a hunger for democratizing technological art practices.",
-            "The notion of audiovisual simplexity runs through his body of work, which spans acousmatic pieces, videomusic, audiovisual performance and installations. From it comes a need to invent new experimental means of expression, free from the performance pressure that comes with playing a traditional instrument. Along the way, he built expertise in free software, electronics and creative coding.",
-            "His work has been presented at international festivals in Germany, the United States, the United Kingdom and Canada. He continues this path through installation, performance and audiovisual design.",
-            "He splits his time between the studio (mixing, mastering, production), the stage (over 600 shows with Le Winston Band, VJ, audiovisual performance) and the instrument-building workshop, where he designs free instruments: Palinopsia, pandore, dataFLOU and a family of modules for Ableton Move. He is doing a master's in composition and sound creation at the Université de Montréal (supervised by Myriam Boucher) and is an intern and artist in residence at Artificiel.",
+            "Vincent Fillion's multidisciplinary practice is rooted in pop and rock. A bachelor's in digital music at the Université de Montréal then drew him into sound art, experimental music and audiovisual work, and gave him a hunger for democratizing technological art practices.",
+            "The notion of audiovisual simplexity runs through his body of work, which spans acousmatic pieces, videomusic, audiovisual performance and installations. From it comes a need to invent new experimental means of expression, free from the performance pressure that comes with playing a traditional instrument. Along the way, he developed expertise in free software, electronics and creative coding.",
+            "His first instrument-installation, OCTOCOSM[E], was presented at Mois Multi and AN IN in 2024. Since 2026, he has been developing digital audio instruments and effects under the Filliformes banner. This work runs on Pandore, an open platform for prototyping digital audio instruments, currently in development.",
+            "He also has extensive stage experience in a wide range of ensembles, from rock to electronic to experimental. As a founding member of Le Winston Band since 2012, he has taken part in dozens of national and international tours and in the making of several albums, EPs and music videos.",
+            "His work has been presented at international festivals (Germany, United States, United Kingdom, Canada). He continues this path through digital instrument building, installation, performance, music composition and audiovisual creation.",
         ],
     },
 }

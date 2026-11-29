@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="en" data-page="studio">
+<html lang="en" data-seed="studio" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Studio · Vincent Fillion</title>
 <meta name="description" content="Vincent Fillion, audiovisual artist and instrument builder in Montréal: music, mixing, mastering, VJ and creative development.">
+<meta name="author" content="Vincent Fillion">
 <link rel="canonical" href="https://vincentfillion.com/en/studio.html">
 <link rel="alternate" hreflang="fr" href="https://vincentfillion.com/fr/studio.html">
 <link rel="alternate" hreflang="en" href="https://vincentfillion.com/en/studio.html">
@@ -12,163 +13,77 @@
 <meta property="og:title" content="Studio · Vincent Fillion">
 <meta property="og:description" content="Vincent Fillion, audiovisual artist and instrument builder in Montréal: music, mixing, mastering, VJ and creative development.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://vincentfillion.com/en/studio.html">
 <meta property="og:image" content="https://vincentfillion.com/assets/media/hero.webp">
 <meta property="og:locale" content="en_CA">
-<meta name="theme-color" content="#EEEAE0" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121210" media="(prefers-color-scheme: dark)">
-<script>(function(){try{var t=localStorage.getItem('vf-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;localStorage.setItem('vf-lang','en')}catch(e){}})()</script>
+<script>document.documentElement.classList.add('js');try{localStorage.setItem('vf-lang','en')}catch(e){}</script>
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700,800&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,700,800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&display=swap">
 <link rel="stylesheet" href="../assets/css/style.css">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <script src="../assets/js/main.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar">
-  <a class="brand" href="index.html" aria-label="Vincent Fillion, home"><span class="led" aria-hidden="true"></span>vincent fillion</a>
-  <nav class="nav" id="nav" aria-label="Main navigation">
-    <ol><li><a href="projects.html"><span class="n">01</span>projects</a></li><li><a href="music.html"><span class="n">02</span>music</a></li><li><a href="studio.html" aria-current="page"><span class="n">03</span>studio</a></li><li><a href="lab.html"><span class="n">04</span>lab</a></li><li><a href="about.html"><span class="n">05</span>about</a></li><li><a href="contact.html"><span class="n">06</span>contact</a></li></ol>
-  </nav>
-  <div class="bar-tools">
-    <div class="seg mono" aria-label="Language"><a href="../fr/studio.html" hreflang="fr" lang="fr" data-lang="fr">FR</a><span class="on" aria-current="true">EN</span></div>
-    <button class="switch" id="theme" type="button" aria-label="Day / night" title="Day / night"><span></span></button>
-    <button class="nav-toggle mono" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-  </div>
+<header class="frame">
+  <a class="mark" href="index.html">vincent fillion</a>
+  <nav class="nav" id="nav"><a href="projects.html">projects</a><a href="music.html">music</a><a href="studio.html" aria-current=page>studio</a><a href="lab.html">lab</a><a href="about.html">about</a><a href="contact.html">contact</a><a class="lang" href="../fr/studio.html" hreflang="fr" lang="fr" data-lang="fr">fr</a></nav>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" data-close="close">menu</button>
 </header>
+<div class="hud hud-bl" aria-hidden="true">by appointment, Montréal</div>
+<div class="hud hud-br" aria-hidden="true">MTL <time id="clock">--:--:--</time></div>
 <main id="main">
-
-<section class="wrap page-head">
-  <p class="label"><span class="br">[03]</span> studio</p>
-  <h1 class="display">mixing, mastering, production, vj, development</h1>
-  <p class="lede">A studio, not a factory. I mostly work with independent artists and self-released projects.</p>
-</section>
-<section class="wrap modules"><a class="module" href="contact.html?type=0" style="--kc:var(--accent)">
-      <span class="module-n mono">01</span>
-      <h2 class="h2">Mixing</h2>
-      <p>pas de signal, possibles, Punir les corps, Folaube, Tribunal. A mix that serves the song and keeps its rough edges.</p>
-      <span class="module-led" aria-hidden="true"></span>
-    </a><a class="module" href="contact.html?type=1" style="--kc:var(--c-fx)">
-      <span class="module-n mono">02</span>
-      <h2 class="h2">Mastering</h2>
-      <p>pas de signal, Couleur Dauphin, Folaube, Tribunal, VAPEUR. Loud when it should be, without crushing the dynamics.</p>
-      <span class="module-led" aria-hidden="true"></span>
-    </a><a class="module" href="contact.html?type=2" style="--kc:var(--c-drum)">
-      <span class="module-n mono">03</span>
-      <h2 class="h2">Production</h2>
-      <p>Album production, arrangements and recording: Le Winston Band, pas de signal, possibles.</p>
-      <span class="module-led" aria-hidden="true"></span>
-    </a><a class="module" href="contact.html?type=3" style="--kc:var(--c-midi)">
-      <span class="module-n mono">04</span>
-      <h2 class="h2">Sound design</h2>
-      <p>For theatre (Jamais dire jamais, Ta vie danse floue), installation, video and multichannel.</p>
-      <span class="module-led" aria-hidden="true"></span>
-    </a><a class="module" href="contact.html?type=4" style="--kc:var(--c-loop)">
-      <span class="module-n mono">05</span>
-      <h2 class="h2">VJ and live visuals</h2>
-      <p>Visuals played live on my own instrument, Palinopsia, synced to the music over OSC and Ableton Link. Dome projection possible.</p>
-      <span class="module-led" aria-hidden="true"></span>
-    </a><a class="module" href="contact.html?type=5" style="--kc:var(--ink)">
-      <span class="module-n mono">06</span>
-      <h2 class="h2">Creative development</h2>
-      <p>Instruments, interactive installations and custom tools: C/C++, DSP, WebGL, Electron, Max, Pure Data.</p>
-      <span class="module-led" aria-hidden="true"></span>
-    </a></section>
+<section class="wrap head"><h1 class="dots " data-text="studio"><span>studio</span></h1><p class="lede">mixing, mastering, production, vj, development. A studio, not a factory. I mostly work with independent artists and self-released projects.</p></section>
+<section class="wrap block"><dl class="spec services"><div><dt>Mixing</dt><dd>pas de signal, possibles, Punir les corps, Folaube, Tribunal. A mix that serves the song and keeps its rough edges.</dd></div><div><dt>Mastering</dt><dd>pas de signal, Couleur Dauphin, Folaube, Tribunal, VAPEUR. Loud when it should be, without crushing the dynamics.</dd></div><div><dt>Production</dt><dd>Album production, arrangements and recording: Le Winston Band, pas de signal, possibles.</dd></div><div><dt>Sound design</dt><dd>For theatre (Jamais dire jamais, Ta vie danse floue), installation, video and multichannel.</dd></div><div><dt>VJ and live visuals</dt><dd>Visuals played live on my own instrument, Palinopsia, synced to the music over OSC and Ableton Link. Dome projection possible.</dd></div><div><dt>Creative development</dt><dd>Instruments, interactive installations and custom tools: C/C++, DSP, WebGL, Electron, Max, Pure Data.</dd></div></dl></section>
 <section class="wrap block">
-  <p class="label"><span class="br">[↳]</span> selected mixing and mastering</p>
-  <div class="releases releases-sm"><article class="rel rel-sm" data-album="633380538">
-      <div class="cover">
-        <img src="https://f4.bcbits.com/img/a3085318047_16.jpg" alt="pas de signal, 13h07" loading="lazy" decoding="async" width="700" height="700">
-        <button class="cover-play mono" type="button" aria-label="listen : pas de signal, 13h07"><span aria-hidden="true">▶</span> listen</button>
-      </div>
-      <p class="rel-meta mono"><span>01</span><span>2025</span></p>
-      <h3><a href="https://pasdesignal.bandcamp.com/album/13h07" rel="noopener">13h07</a></h3>
-      <p class="artist">pas de signal</p>
-      
-      
-    </article><article class="rel rel-sm" data-album="2171787328">
-      <div class="cover">
-        <img src="https://f4.bcbits.com/img/a2425492465_16.jpg" alt="possibles, possibles" loading="lazy" decoding="async" width="700" height="700">
-        <button class="cover-play mono" type="button" aria-label="listen : possibles, possibles"><span aria-hidden="true">▶</span> listen</button>
-      </div>
-      <p class="rel-meta mono"><span>02</span><span>2024</span></p>
-      <h3><a href="https://possibles.bandcamp.com/album/possibles" rel="noopener">possibles</a></h3>
-      <p class="artist">possibles</p>
-      
-      
-    </article><article class="rel rel-sm" data-album="471544934">
-      <div class="cover">
-        <img src="https://f4.bcbits.com/img/a1510769245_16.jpg" alt="Couleur Dauphin, Cadeau Rochiste" loading="lazy" decoding="async" width="700" height="700">
-        <button class="cover-play mono" type="button" aria-label="listen : Couleur Dauphin, Cadeau Rochiste"><span aria-hidden="true">▶</span> listen</button>
-      </div>
-      <p class="rel-meta mono"><span>03</span><span>2024</span></p>
-      <h3><a href="https://couleurdauphin.bandcamp.com/album/cadeau-rochiste" rel="noopener">Cadeau Rochiste</a></h3>
-      <p class="artist">Couleur Dauphin</p>
-      
-      
-    </article><article class="rel rel-sm" data-album="1614061546">
-      <div class="cover">
-        <img src="https://f4.bcbits.com/img/a2102108697_16.jpg" alt="pas de signal, pas de signal" loading="lazy" decoding="async" width="700" height="700">
-        <button class="cover-play mono" type="button" aria-label="listen : pas de signal, pas de signal"><span aria-hidden="true">▶</span> listen</button>
-      </div>
-      <p class="rel-meta mono"><span>04</span><span>2023</span></p>
-      <h3><a href="https://pasdesignal.bandcamp.com/album/pas-de-signal" rel="noopener">pas de signal</a></h3>
-      <p class="artist">pas de signal</p>
-      
-      
-    </article><article class="rel rel-sm" data-album="2737837938">
-      <div class="cover">
-        <img src="https://f4.bcbits.com/img/a1219842226_16.jpg" alt="Folaube, Lâcher les fauves" loading="lazy" decoding="async" width="700" height="700">
-        <button class="cover-play mono" type="button" aria-label="listen : Folaube, Lâcher les fauves"><span aria-hidden="true">▶</span> listen</button>
-      </div>
-      <p class="rel-meta mono"><span>05</span><span>2023</span></p>
-      <h3><a href="https://folaube.bandcamp.com/album/l-cher-les-fauves-3" rel="noopener">Lâcher les fauves</a></h3>
-      <p class="artist">Folaube</p>
-      
-      
-    </article><article class="rel rel-sm" data-album="2231731941">
-      <div class="cover">
-        <img src="https://f4.bcbits.com/img/a2603061384_16.jpg" alt="Punir les corps, In Vibro" loading="lazy" decoding="async" width="700" height="700">
-        <button class="cover-play mono" type="button" aria-label="listen : Punir les corps, In Vibro"><span aria-hidden="true">▶</span> listen</button>
-      </div>
-      <p class="rel-meta mono"><span>06</span><span>2021</span></p>
-      <h3><a href="https://punirlescorps.bandcamp.com/album/in-vibro" rel="noopener">In Vibro</a></h3>
-      <p class="artist">Punir les corps</p>
-      
-      
+  <div class="row-head"><h2>selected mixing and mastering</h2><a href="music.html">full discography →</a></div>
+  <div class="releases releases-6"><article class="rel" data-album="633380538">
+      <div class="cover"><img src="https://f4.bcbits.com/img/a3085318047_16.jpg" alt="pas de signal, 13h07" loading="lazy" decoding="async" width="700" height="700">
+        <button class="cover-play" type="button" aria-label="listen : pas de signal, 13h07">▶ listen</button></div>
+      <a class="rel-t" href="https://pasdesignal.bandcamp.com/album/13h07" rel="noopener">13h07</a>
+      <span class="rel-a">pas de signal</span>
+      <span class="rel-m">2025</span>
+    </article><article class="rel" data-album="2171787328">
+      <div class="cover"><img src="https://f4.bcbits.com/img/a2425492465_16.jpg" alt="possibles, possibles" loading="lazy" decoding="async" width="700" height="700">
+        <button class="cover-play" type="button" aria-label="listen : possibles, possibles">▶ listen</button></div>
+      <a class="rel-t" href="https://possibles.bandcamp.com/album/possibles" rel="noopener">possibles</a>
+      <span class="rel-a">possibles</span>
+      <span class="rel-m">2024</span>
+    </article><article class="rel" data-album="471544934">
+      <div class="cover"><img src="https://f4.bcbits.com/img/a1510769245_16.jpg" alt="Couleur Dauphin, Cadeau Rochiste" loading="lazy" decoding="async" width="700" height="700">
+        <button class="cover-play" type="button" aria-label="listen : Couleur Dauphin, Cadeau Rochiste">▶ listen</button></div>
+      <a class="rel-t" href="https://couleurdauphin.bandcamp.com/album/cadeau-rochiste" rel="noopener">Cadeau Rochiste</a>
+      <span class="rel-a">Couleur Dauphin</span>
+      <span class="rel-m">2024</span>
+    </article><article class="rel" data-album="1614061546">
+      <div class="cover"><img src="https://f4.bcbits.com/img/a2102108697_16.jpg" alt="pas de signal, pas de signal" loading="lazy" decoding="async" width="700" height="700">
+        <button class="cover-play" type="button" aria-label="listen : pas de signal, pas de signal">▶ listen</button></div>
+      <a class="rel-t" href="https://pasdesignal.bandcamp.com/album/pas-de-signal" rel="noopener">pas de signal</a>
+      <span class="rel-a">pas de signal</span>
+      <span class="rel-m">2023</span>
+    </article><article class="rel" data-album="2737837938">
+      <div class="cover"><img src="https://f4.bcbits.com/img/a1219842226_16.jpg" alt="Folaube, Lâcher les fauves" loading="lazy" decoding="async" width="700" height="700">
+        <button class="cover-play" type="button" aria-label="listen : Folaube, Lâcher les fauves">▶ listen</button></div>
+      <a class="rel-t" href="https://folaube.bandcamp.com/album/l-cher-les-fauves-3" rel="noopener">Lâcher les fauves</a>
+      <span class="rel-a">Folaube</span>
+      <span class="rel-m">2023</span>
+    </article><article class="rel" data-album="2231731941">
+      <div class="cover"><img src="https://f4.bcbits.com/img/a2603061384_16.jpg" alt="Punir les corps, In Vibro" loading="lazy" decoding="async" width="700" height="700">
+        <button class="cover-play" type="button" aria-label="listen : Punir les corps, In Vibro">▶ listen</button></div>
+      <a class="rel-t" href="https://punirlescorps.bandcamp.com/album/in-vibro" rel="noopener">In Vibro</a>
+      <span class="rel-a">Punir les corps</span>
+      <span class="rel-m">2021</span>
     </article></div>
-  <p class="small"><a href="music.html">full discography →</a></p>
 </section>
-<section class="wrap block rates">
-  <p class="lede">Rates on request, adapted to independent projects. Write me with a description of the project and a link to your demos.</p>
-  <a class="btn btn-big" href="contact.html">Start a project →</a>
-</section>
+<section class="wrap block"><p class="say">Rates on request, adapted to independent projects. Write me with a description of the project and a link to your demos. <a href="mailto:vfillion.av@gmail.com">vfillion.av@gmail.com</a></p></section>
 </main>
 <footer class="foot">
-  <div class="foot-grid">
-    <div>
-      <p class="foot-mark">vincent<br>fillion</p>
-    </div>
-    <div>
-      <p class="label">contact</p>
-      <p><a class="mail" href="mailto:vfillion.av@gmail.com">vfillion.av@gmail.com</a></p>
-      <ul class="plain"><li><a href="https://www.instagram.com/vfsonore" rel="me noopener">Instagram ↗</a></li><li><a href="https://www.facebook.com/vincent.fillion/" rel="me noopener">Facebook ↗</a></li><li><a href="https://github.com/filliformes" rel="me noopener">GitHub ↗</a></li></ul>
-    </div>
-    <div class="foot-note">
-      <p>Handmade in Montréal, no Wix. No ad trackers, no cookies. Free hosting, open code.</p>
-      <p class="small">Type: Switzer (Fontshare) + JetBrains Mono. Colours sampled from the OCTOCOSM[E] console.</p>
-    </div>
-  </div>
-  <div class="foot-base mono">
-    <span>© 2026 Vincent Fillion</span>
-    <span>MTL <time id="clock">--:--:--</time></span>
-    <span>45.50°N 73.57°W</span>
-  </div>
+  <a href="mailto:vfillion.av@gmail.com">vfillion.av@gmail.com</a>
+  <span class="foot-links"><a href="https://www.instagram.com/vfsonore" rel="me noopener">instagram</a><a href="https://www.facebook.com/vincent.fillion/" rel="me noopener">facebook</a><a href="https://github.com/filliformes" rel="me noopener">github</a></span>
+  <span>© 2026 Vincent Fillion. Handmade in Montréal, no Wix.</span>
 </footer>
 </body>
 </html>

@@ -1,5 +1,14 @@
 # vincentfillion.com
 
+## Modifier le texte (sans rien installer)
+
+1. Ouvre [tools/content.py sur GitHub](https://github.com/filliformes/vincentfillion.com/blob/main/tools/content.py) et clique sur le crayon (« Edit this file »).
+2. Change le texte entre guillemets. Chaque texte existe en deux versions : `"fr": "..."` et `"en": "..."`. Garde les guillemets et les virgules.
+3. Clique sur « Commit changes ». Le site se reconstruit tout seul et la nouvelle version est en ligne en une minute environ (onglet *Actions* pour suivre).
+
+Si une modification casse quelque chose (guillemet oublié, par exemple), l'onglet *Actions* affiche une croix rouge et l'ancienne version du site reste en ligne.
+
+
 A handmade static site, bilingual (French first, English option). It has no framework, no tracking and no build server.
 
 ## Edit, build, preview

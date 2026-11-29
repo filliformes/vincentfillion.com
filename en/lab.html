@@ -1,130 +1,66 @@
 <!doctype html>
-<html lang="en" data-page="lab">
+<html lang="en" data-seed="lab" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lab · Vincent Fillion</title>
+<title>Lab · Filliformes · Vincent Fillion</title>
 <meta name="description" content="Vincent Fillion, audiovisual artist and instrument builder in Montréal: music, mixing, mastering, VJ and creative development.">
+<meta name="author" content="Vincent Fillion">
 <link rel="canonical" href="https://vincentfillion.com/en/lab.html">
 <link rel="alternate" hreflang="fr" href="https://vincentfillion.com/fr/labo.html">
 <link rel="alternate" hreflang="en" href="https://vincentfillion.com/en/lab.html">
 <link rel="alternate" hreflang="x-default" href="https://vincentfillion.com/fr/labo.html">
-<meta property="og:title" content="Lab · Vincent Fillion">
+<meta property="og:title" content="Lab · Filliformes · Vincent Fillion">
 <meta property="og:description" content="Vincent Fillion, audiovisual artist and instrument builder in Montréal: music, mixing, mastering, VJ and creative development.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://vincentfillion.com/en/lab.html">
 <meta property="og:image" content="https://vincentfillion.com/assets/media/hero.webp">
 <meta property="og:locale" content="en_CA">
-<meta name="theme-color" content="#EEEAE0" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121210" media="(prefers-color-scheme: dark)">
-<script>(function(){try{var t=localStorage.getItem('vf-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;localStorage.setItem('vf-lang','en')}catch(e){}})()</script>
+<script>document.documentElement.classList.add('js');try{localStorage.setItem('vf-lang','en')}catch(e){}</script>
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700,800&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,700,800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&display=swap">
 <link rel="stylesheet" href="../assets/css/style.css">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <script src="../assets/js/main.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar">
-  <a class="brand" href="index.html" aria-label="Vincent Fillion, home"><span class="led" aria-hidden="true"></span>vincent fillion</a>
-  <nav class="nav" id="nav" aria-label="Main navigation">
-    <ol><li><a href="projects.html"><span class="n">01</span>projects</a></li><li><a href="music.html"><span class="n">02</span>music</a></li><li><a href="studio.html"><span class="n">03</span>studio</a></li><li><a href="lab.html" aria-current="page"><span class="n">04</span>lab</a></li><li><a href="about.html"><span class="n">05</span>about</a></li><li><a href="contact.html"><span class="n">06</span>contact</a></li></ol>
-  </nav>
-  <div class="bar-tools">
-    <div class="seg mono" aria-label="Language"><a href="../fr/labo.html" hreflang="fr" lang="fr" data-lang="fr">FR</a><span class="on" aria-current="true">EN</span></div>
-    <button class="switch" id="theme" type="button" aria-label="Day / night" title="Day / night"><span></span></button>
-    <button class="nav-toggle mono" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-  </div>
+<header class="frame">
+  <a class="mark" href="index.html">vincent fillion</a>
+  <nav class="nav" id="nav"><a href="projects.html">projects</a><a href="music.html">music</a><a href="studio.html">studio</a><a href="lab.html" aria-current=page>lab</a><a href="about.html">about</a><a href="contact.html">contact</a><a class="lang" href="../fr/labo.html" hreflang="fr" lang="fr" data-lang="fr">fr</a></nav>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" data-close="close">menu</button>
 </header>
+<div class="hud hud-bl" aria-hidden="true">25 modules, 5 instruments, all open source</div>
+<div class="hud hud-br" aria-hidden="true">MTL <time id="clock">--:--:--</time></div>
 <main id="main">
-
-<section class="wrap page-head">
-  <p class="label"><span class="br">[04]</span> lab</p>
-  <h1 class="display">free instruments, made by hand</h1>
-  <p class="lede">I build my own instruments and share them: everything is open source and on GitHub. Press the pads to hear each Ableton Move module&#x27;s character (sketches played in your browser, not the real engines).</p>
-  <p><a class="btn mono" href="https://github.com/filliformes" rel="me noopener">github.com/filliformes ↗</a></p>
-</section>
-
+<section class="wrap head"><h1 class="dots " data-text="filliformes"><span>filliformes</span></h1><p class="lede">Since 2026 I have been designing digital audio instruments and effects under the name Filliformes, and sharing them: everything is open source and on GitHub. Press the pads to hear each Ableton Move module&#x27;s character (sketches played in your browser, not the real engines).</p></section>
 <section class="wrap block">
-  <p class="label"><span class="br">[A]</span> instruments</p>
-  <div class="insts"><a class="inst" href="https://github.com/filliformes/palinopsia" rel="noopener">
-      <div class="inst-top mono"><span>v1.3.4</span><span class="stars" data-repo="palinopsia"></span></div>
-      <h3 class="h2">Palinopsia</h3>
-      <p>An OSC-played visual instrument: a four-layer ISF shader compositor with dozens of generators and effects, NDI/Spout/Syphon out, dome-ready. The visual counterpart of pandore and dataFLOU.</p>
-      <p class="inst-stack mono small">Electron · React · WebGL2 · ISF · OSC</p>
-    </a><a class="inst" href="https://github.com/filliformes/pandore" rel="noopener">
-      <div class="inst-top mono"><span>hardware</span><span class="stars" data-repo="pandore"></span></div>
-      <h3 class="h2">pandore</h3>
-      <p>An open-source platform for prototyping digital audio instruments around the LattePanda Mu, designed in residency at Artificiel.</p>
-      <p class="inst-stack mono small">LattePanda Mu · C · Linux</p>
-    </a><a class="inst" href="https://github.com/filliformes/datacomposa" rel="noopener">
-      <div class="inst-top mono"><span>compositor</span><span class="stars" data-repo="datacomposa"></span></div>
-      <h3 class="h2">dataFLOU</h3>
-      <p>An OSC scene compositor: a multi-destination OSC/MIDI sequencer with modulators, MIDI Learn, a scene grid and a timeline.</p>
-      <p class="inst-stack mono small">Electron · TypeScript · OSC · MIDI</p>
-    </a><a class="inst" href="https://github.com/filliformes/recorda-manual" rel="noopener">
-      <div class="inst-top mono"><span>iOS</span><span class="stars" data-repo="recorda-manual"></span></div>
-      <h3 class="h2">RECORDA</h3>
-      <p>A handheld tape recorder for iPhone, played like an instrument.</p>
-      <p class="inst-stack mono small">iPhone</p>
-    </a><a class="inst" href="https://github.com/filliformes/Video-Generators" rel="noopener">
-      <div class="inst-top mono"><span>GLSL</span><span class="stars" data-repo="Video-Generators"></span></div>
-      <h3 class="h2">Video-Generators</h3>
-      <p>Video generators in ISF shader format, usable in any ISF host.</p>
-      <p class="inst-stack mono small">ISF · GLSL</p>
-    </a></div>
-</section>
-
-<section class="wrap block">
-  <p class="label"><span class="br">[B]</span> Ableton Move modules (Schwung)</p>
+  <div class="row-head"><h2>Ableton Move modules (Schwung)</h2><div class="chips" role="group"><button class="chip" type="button" data-filter="all" aria-pressed="true" style="--kc:var(--fg)">all</button><button class="chip" type="button" data-filter="synth" aria-pressed="false" style="--kc:var(--c-synth)">synth</button><button class="chip" type="button" data-filter="drum" aria-pressed="false" style="--kc:var(--c-drum)">drums</button><button class="chip" type="button" data-filter="fx" aria-pressed="false" style="--kc:var(--c-fx)">effect</button><button class="chip" type="button" data-filter="midi" aria-pressed="false" style="--kc:var(--c-midi)">midi</button><button class="chip" type="button" data-filter="loop" aria-pressed="false" style="--kc:var(--c-loop)">looper</button></div></div>
   <div class="device">
-    <div class="device-top">
-      <div class="oled mono" id="oled" aria-live="polite">
-        <p class="oled-1">PRESS A PAD</p>
-        <p class="oled-2">25 MODULES · 32 PADS</p>
-        <p class="oled-3"></p>
-        <a class="oled-link" hidden rel="noopener">open on GitHub ↗</a>
-      </div>
-      <div class="chips" role="group" aria-label="filtre"><button class="chip mono" type="button" data-filter="all" aria-pressed="true" style="--kc:var(--ink)"><i></i>all</button><button class="chip mono" type="button" data-filter="synth" aria-pressed="false" style="--kc:var(--c-synth)"><i></i>synth</button><button class="chip mono" type="button" data-filter="drum" aria-pressed="false" style="--kc:var(--c-drum)"><i></i>drums</button><button class="chip mono" type="button" data-filter="fx" aria-pressed="false" style="--kc:var(--c-fx)"><i></i>effect</button><button class="chip mono" type="button" data-filter="midi" aria-pressed="false" style="--kc:var(--c-midi)"><i></i>midi</button><button class="chip mono" type="button" data-filter="loop" aria-pressed="false" style="--kc:var(--c-loop)"><i></i>looper</button></div>
+    <div class="oled" id="oled" aria-live="polite">
+      <p class="oled-1">PRESS A PAD</p>
+      <p class="oled-2">or use the keyboard: 1-8, q-i, a-k, z-,</p>
+      <p class="oled-3"></p>
+      <a class="oled-link" hidden rel="noopener">open on GitHub ↗</a>
     </div>
     <div class="pads" id="pads"><button class="pad" type="button" data-cat="synth" data-name="aphex" data-code="C" data-desc="Korg MS-10/MS-20 hybrid mono synth: KORG-35/OTA filters and a patchbay." data-repo="https://github.com/filliformes/aphex-move" style="--kc:var(--c-synth)"><span>aphex</span></button><button class="pad" type="button" data-cat="synth" data-name="denis" data-code="C" data-desc="Monophonic West Coast synth inspired by Serge: bipolar modulation matrix, complex oscillators." data-repo="https://github.com/filliformes/denis-move" style="--kc:var(--c-synth)"><span>denis</span></button><button class="pad" type="button" data-cat="synth" data-name="essaim" data-code="C" data-desc="A swarm of 32 self-triggering rhythmic oscillators: FM, SVF filters, scale quantization." data-repo="https://github.com/filliformes/essaim-move" style="--kc:var(--c-synth)"><span>essaim</span></button><button class="pad" type="button" data-cat="synth" data-name="dissolver" data-code="C" data-desc="Spectral pad generator: dissolves transients into evolving ambient textures." data-repo="https://github.com/filliformes/dissolver-move" style="--kc:var(--c-synth)"><span>dissolver</span></button><button class="pad" type="button" data-cat="synth" data-name="fizzik" data-code="C" data-desc="Physical modelling synthesizer." data-repo="https://github.com/filliformes/fizzik-move" style="--kc:var(--c-synth)"><span>fizzik</span></button><button class="pad" type="button" data-cat="synth" data-name="mello" data-code="C" data-desc="Mellotron emulation: tape section, several preamp models, built-in multi-FX." data-repo="https://github.com/filliformes/mello-move" style="--kc:var(--c-synth)"><span>mello</span></button><button class="pad" type="button" data-cat="synth" data-name="wurl" data-code="C" data-desc="Physically modelled Wurlitzer 200A electric piano (OpenWurli port)." data-repo="https://github.com/filliformes/wurl-move" style="--kc:var(--c-synth)"><span>wurl</span></button><button class="pad" type="button" data-cat="synth" data-name="concat" data-code="C" data-desc="Corpus-based concatenative synthesis instrument." data-repo="https://github.com/filliformes/concat-move" style="--kc:var(--c-synth)"><span>concat</span></button><button class="pad" type="button" data-cat="drum" data-name="forge" data-code="C" data-desc="8-voice FM/subtractive drum synth: kit morphing, self-oscillating ladder filter, 137 kits." data-repo="https://github.com/filliformes/forge-move" style="--kc:var(--c-drum)"><span>forge</span></button><button class="pad" type="button" data-cat="drum" data-name="krautdrums" data-code="C" data-desc="16-voice tonal drum machine after the 1969 Elka Drummer One, with tape echoes and plates." data-repo="https://github.com/filliformes/krautdrums-move" style="--kc:var(--c-drum)"><span>krautdrums</span></button><button class="pad" type="button" data-cat="drum" data-name="weird-dreams" data-code="C" data-desc="8-voice analog drum machine: 64 kits and bus effects." data-repo="https://github.com/filliformes/weird-dreams-move" style="--kc:var(--c-drum)"><span>weird-dreams</span></button><button class="pad" type="button" data-cat="drum" data-name="signal" data-code="C" data-desc="Polymetric microsound rhythm generator with a breakbeat engine and A/B morph." data-repo="https://github.com/filliformes/signal-move" style="--kc:var(--c-drum)"><span>signal</span></button><button class="pad" type="button" data-cat="fx" data-name="verglas" data-code="C++" data-desc="Mutable Instruments Clouds granular processor: granular, stretch, looper, spectral." data-repo="https://github.com/filliformes/verglas-move" style="--kc:var(--c-fx)"><span>verglas</span></button><button class="pad" type="button" data-cat="fx" data-name="gresil" data-code="C++" data-desc="Mutable Instruments Beads granular textures." data-repo="https://github.com/filliformes/gresil-move" style="--kc:var(--c-fx)"><span>gresil</span></button><button class="pad" type="button" data-cat="fx" data-name="boris" data-code="C" data-desc="Real-time granular effect with live input capture and MIDI sync." data-repo="https://github.com/filliformes/boris-move" style="--kc:var(--c-fx)"><span>boris</span></button><button class="pad" type="button" data-cat="fx" data-name="deforme" data-code="C++" data-desc="Warps + Parasites meta-modulator with cross-track modulation routing." data-repo="https://github.com/filliformes/deforme-move" style="--kc:var(--c-fx)"><span>deforme</span></button><button class="pad" type="button" data-cat="fx" data-name="palette" data-code="C" data-desc="4-slot serial multi-effect, 24 reorderable effects." data-repo="https://github.com/filliformes/palette-move" style="--kc:var(--c-fx)"><span>palette</span></button><button class="pad" type="button" data-cat="fx" data-name="super-boom" data-code="C" data-desc="OTO Boum-inspired master bus destructor: preamps, saturation, filterbank, vocoder, tape." data-repo="https://github.com/filliformes/super-boom-move" style="--kc:var(--c-fx)"><span>super-boom</span></button><button class="pad" type="button" data-cat="fx" data-name="spectra" data-code="C" data-desc="Pitch-tracking multiband spectral resonator: 12 scales × 12 roots." data-repo="https://github.com/filliformes/spectra-move" style="--kc:var(--c-fx)"><span>spectra</span></button><button class="pad" type="button" data-cat="fx" data-name="structor" data-code="C" data-desc="Musique concrète deconstructor: 8 algorithmic modes, per-grain filtering." data-repo="https://github.com/filliformes/structor-move" style="--kc:var(--c-fx)"><span>structor</span></button><button class="pad" type="button" data-cat="fx" data-name="punchfx" data-code="C" data-desc="16 pressure-sensitive punch-in effects, PO-33 style." data-repo="https://github.com/filliformes/punchfx-move" style="--kc:var(--c-fx)"><span>punchfx</span></button><button class="pad" type="button" data-cat="midi" data-name="euclidrum" data-code="C" data-desc="8-lane generative Euclidean sequencer: mutation, drift, CC outs." data-repo="https://github.com/filliformes/euclidrum-move" style="--kc:var(--c-midi)"><span>euclidrum</span></button><button class="pad" type="button" data-cat="midi" data-name="genera" data-code="C" data-desc="Generative note and chord sequencer: 7 modes, stutter, 20 scales." data-repo="https://github.com/filliformes/genera-move" style="--kc:var(--c-midi)"><span>genera</span></button><button class="pad" type="button" data-cat="loop" data-name="loopex" data-code="C" data-desc="16-track live tape looper." data-repo="https://github.com/filliformes/loopex-move" style="--kc:var(--c-loop)"><span>loopex</span></button><button class="pad" type="button" data-cat="loop" data-name="magneto" data-code="C" data-desc="Stereo cassette looper and recorder, with tape effects." data-repo="https://github.com/filliformes/magneto-move" style="--kc:var(--c-loop)"><span>magneto</span></button><button class="pad empty" type="button" data-cat="empty" data-desc="free slot"><span></span></button><button class="pad empty" type="button" data-cat="empty" data-desc="free slot"><span></span></button><button class="pad empty" type="button" data-cat="empty" data-desc="free slot"><span></span></button><button class="pad empty" type="button" data-cat="empty" data-desc="free slot"><span></span></button><button class="pad empty" type="button" data-cat="empty" data-desc="free slot"><span></span></button><button class="pad empty" type="button" data-cat="empty" data-desc="free slot"><span></span></button><button class="pad empty" type="button" data-cat="empty" data-desc="free slot"><span></span></button></div>
-    <p class="device-foot mono small"><span>VF-MOVE</span><span>sound: WebAudio sketches</span></p>
   </div>
 </section>
-
-<section class="wrap block">
-  <p class="label"><span class="br">[C]</span> everything, as a list</p>
-  <div class="table-wrap"><table class="list">
-    <thead><tr><th>module</th><th>type</th><th>code</th><th>description</th></tr></thead>
-    <tbody><tr data-cat="synth"><td><a href="https://github.com/filliformes/aphex-move" rel="noopener">aphex</a></td><td><span class="dot" style="--kc:var(--c-synth)"></span>synth</td><td class="mono">C</td><td>Korg MS-10/MS-20 hybrid mono synth: KORG-35/OTA filters and a patchbay.</td></tr><tr data-cat="synth"><td><a href="https://github.com/filliformes/denis-move" rel="noopener">denis</a></td><td><span class="dot" style="--kc:var(--c-synth)"></span>synth</td><td class="mono">C</td><td>Monophonic West Coast synth inspired by Serge: bipolar modulation matrix, complex oscillators.</td></tr><tr data-cat="synth"><td><a href="https://github.com/filliformes/essaim-move" rel="noopener">essaim</a></td><td><span class="dot" style="--kc:var(--c-synth)"></span>synth</td><td class="mono">C</td><td>A swarm of 32 self-triggering rhythmic oscillators: FM, SVF filters, scale quantization.</td></tr><tr data-cat="synth"><td><a href="https://github.com/filliformes/dissolver-move" rel="noopener">dissolver</a></td><td><span class="dot" style="--kc:var(--c-synth)"></span>synth</td><td class="mono">C</td><td>Spectral pad generator: dissolves transients into evolving ambient textures.</td></tr><tr data-cat="synth"><td><a href="https://github.com/filliformes/fizzik-move" rel="noopener">fizzik</a></td><td><span class="dot" style="--kc:var(--c-synth)"></span>synth</td><td class="mono">C</td><td>Physical modelling synthesizer.</td></tr><tr data-cat="synth"><td><a href="https://github.com/filliformes/mello-move" rel="noopener">mello</a></td><td><span class="dot" style="--kc:var(--c-synth)"></span>synth</td><td class="mono">C</td><td>Mellotron emulation: tape section, several preamp models, built-in multi-FX.</td></tr><tr data-cat="synth"><td><a href="https://github.com/filliformes/wurl-move" rel="noopener">wurl</a></td><td><span class="dot" style="--kc:var(--c-synth)"></span>synth</td><td class="mono">C</td><td>Physically modelled Wurlitzer 200A electric piano (OpenWurli port).</td></tr><tr data-cat="synth"><td><a href="https://github.com/filliformes/concat-move" rel="noopener">concat</a></td><td><span class="dot" style="--kc:var(--c-synth)"></span>synth</td><td class="mono">C</td><td>Corpus-based concatenative synthesis instrument.</td></tr><tr data-cat="drum"><td><a href="https://github.com/filliformes/forge-move" rel="noopener">forge</a></td><td><span class="dot" style="--kc:var(--c-drum)"></span>drums</td><td class="mono">C</td><td>8-voice FM/subtractive drum synth: kit morphing, self-oscillating ladder filter, 137 kits.</td></tr><tr data-cat="drum"><td><a href="https://github.com/filliformes/krautdrums-move" rel="noopener">krautdrums</a></td><td><span class="dot" style="--kc:var(--c-drum)"></span>drums</td><td class="mono">C</td><td>16-voice tonal drum machine after the 1969 Elka Drummer One, with tape echoes and plates.</td></tr><tr data-cat="drum"><td><a href="https://github.com/filliformes/weird-dreams-move" rel="noopener">weird-dreams</a></td><td><span class="dot" style="--kc:var(--c-drum)"></span>drums</td><td class="mono">C</td><td>8-voice analog drum machine: 64 kits and bus effects.</td></tr><tr data-cat="drum"><td><a href="https://github.com/filliformes/signal-move" rel="noopener">signal</a></td><td><span class="dot" style="--kc:var(--c-drum)"></span>drums</td><td class="mono">C</td><td>Polymetric microsound rhythm generator with a breakbeat engine and A/B morph.</td></tr><tr data-cat="fx"><td><a href="https://github.com/filliformes/verglas-move" rel="noopener">verglas</a></td><td><span class="dot" style="--kc:var(--c-fx)"></span>effect</td><td class="mono">C++</td><td>Mutable Instruments Clouds granular processor: granular, stretch, looper, spectral.</td></tr><tr data-cat="fx"><td><a href="https://github.com/filliformes/gresil-move" rel="noopener">gresil</a></td><td><span class="dot" style="--kc:var(--c-fx)"></span>effect</td><td class="mono">C++</td><td>Mutable Instruments Beads granular textures.</td></tr><tr data-cat="fx"><td><a href="https://github.com/filliformes/boris-move" rel="noopener">boris</a></td><td><span class="dot" style="--kc:var(--c-fx)"></span>effect</td><td class="mono">C</td><td>Real-time granular effect with live input capture and MIDI sync.</td></tr><tr data-cat="fx"><td><a href="https://github.com/filliformes/deforme-move" rel="noopener">deforme</a></td><td><span class="dot" style="--kc:var(--c-fx)"></span>effect</td><td class="mono">C++</td><td>Warps + Parasites meta-modulator with cross-track modulation routing.</td></tr><tr data-cat="fx"><td><a href="https://github.com/filliformes/palette-move" rel="noopener">palette</a></td><td><span class="dot" style="--kc:var(--c-fx)"></span>effect</td><td class="mono">C</td><td>4-slot serial multi-effect, 24 reorderable effects.</td></tr><tr data-cat="fx"><td><a href="https://github.com/filliformes/super-boom-move" rel="noopener">super-boom</a></td><td><span class="dot" style="--kc:var(--c-fx)"></span>effect</td><td class="mono">C</td><td>OTO Boum-inspired master bus destructor: preamps, saturation, filterbank, vocoder, tape.</td></tr><tr data-cat="fx"><td><a href="https://github.com/filliformes/spectra-move" rel="noopener">spectra</a></td><td><span class="dot" style="--kc:var(--c-fx)"></span>effect</td><td class="mono">C</td><td>Pitch-tracking multiband spectral resonator: 12 scales × 12 roots.</td></tr><tr data-cat="fx"><td><a href="https://github.com/filliformes/structor-move" rel="noopener">structor</a></td><td><span class="dot" style="--kc:var(--c-fx)"></span>effect</td><td class="mono">C</td><td>Musique concrète deconstructor: 8 algorithmic modes, per-grain filtering.</td></tr><tr data-cat="fx"><td><a href="https://github.com/filliformes/punchfx-move" rel="noopener">punchfx</a></td><td><span class="dot" style="--kc:var(--c-fx)"></span>effect</td><td class="mono">C</td><td>16 pressure-sensitive punch-in effects, PO-33 style.</td></tr><tr data-cat="midi"><td><a href="https://github.com/filliformes/euclidrum-move" rel="noopener">euclidrum</a></td><td><span class="dot" style="--kc:var(--c-midi)"></span>midi</td><td class="mono">C</td><td>8-lane generative Euclidean sequencer: mutation, drift, CC outs.</td></tr><tr data-cat="midi"><td><a href="https://github.com/filliformes/genera-move" rel="noopener">genera</a></td><td><span class="dot" style="--kc:var(--c-midi)"></span>midi</td><td class="mono">C</td><td>Generative note and chord sequencer: 7 modes, stutter, 20 scales.</td></tr><tr data-cat="loop"><td><a href="https://github.com/filliformes/loopex-move" rel="noopener">loopex</a></td><td><span class="dot" style="--kc:var(--c-loop)"></span>looper</td><td class="mono">C</td><td>16-track live tape looper.</td></tr><tr data-cat="loop"><td><a href="https://github.com/filliformes/magneto-move" rel="noopener">magneto</a></td><td><span class="dot" style="--kc:var(--c-loop)"></span>looper</td><td class="mono">C</td><td>Stereo cassette looper and recorder, with tape effects.</td></tr></tbody>
-  </table></div>
-</section>
+<section class="wrap block"><div class="row-head"><h2>instruments</h2><a href="https://github.com/filliformes" rel="me noopener">github.com/filliformes ↗</a></div>
+  <dl class="spec"><div><dt><a href="https://github.com/filliformes/palinopsia" rel="noopener">Palinopsia</a> <span class="stars" data-repo="palinopsia"></span></dt>
+      <dd>An OSC-played visual instrument: a four-layer ISF shader compositor with dozens of generators and effects, NDI/Spout/Syphon out, dome-ready. The visual counterpart of pandore and dataFLOU. <span class="meta">Electron · React · WebGL2 · ISF · OSC</span></dd></div><div><dt><a href="https://github.com/filliformes/pandore" rel="noopener">pandore</a> <span class="stars" data-repo="pandore"></span></dt>
+      <dd>An open-source platform for prototyping digital audio instruments around the LattePanda Mu, designed in residency at Artificiel. <span class="meta">LattePanda Mu · C · Linux</span></dd></div><div><dt><a href="https://github.com/filliformes/datacomposa" rel="noopener">dataFLOU</a> <span class="stars" data-repo="datacomposa"></span></dt>
+      <dd>An OSC scene compositor: a multi-destination OSC/MIDI sequencer with modulators, MIDI Learn, a scene grid and a timeline. <span class="meta">Electron · TypeScript · OSC · MIDI</span></dd></div><div><dt><a href="https://github.com/filliformes/recorda-manual" rel="noopener">RECORDA</a> <span class="stars" data-repo="recorda-manual"></span></dt>
+      <dd>A handheld tape recorder for iPhone, played like an instrument. <span class="meta">iPhone</span></dd></div><div><dt><a href="https://github.com/filliformes/Video-Generators" rel="noopener">Video-Generators</a> <span class="stars" data-repo="Video-Generators"></span></dt>
+      <dd>Video generators in ISF shader format, usable in any ISF host. <span class="meta">ISF · GLSL</span></dd></div></dl></section>
 </main>
 <footer class="foot">
-  <div class="foot-grid">
-    <div>
-      <p class="foot-mark">vincent<br>fillion</p>
-    </div>
-    <div>
-      <p class="label">contact</p>
-      <p><a class="mail" href="mailto:vfillion.av@gmail.com">vfillion.av@gmail.com</a></p>
-      <ul class="plain"><li><a href="https://www.instagram.com/vfsonore" rel="me noopener">Instagram ↗</a></li><li><a href="https://www.facebook.com/vincent.fillion/" rel="me noopener">Facebook ↗</a></li><li><a href="https://github.com/filliformes" rel="me noopener">GitHub ↗</a></li></ul>
-    </div>
-    <div class="foot-note">
-      <p>Handmade in Montréal, no Wix. No ad trackers, no cookies. Free hosting, open code.</p>
-      <p class="small">Type: Switzer (Fontshare) + JetBrains Mono. Colours sampled from the OCTOCOSM[E] console.</p>
-    </div>
-  </div>
-  <div class="foot-base mono">
-    <span>© 2026 Vincent Fillion</span>
-    <span>MTL <time id="clock">--:--:--</time></span>
-    <span>45.50°N 73.57°W</span>
-  </div>
+  <a href="mailto:vfillion.av@gmail.com">vfillion.av@gmail.com</a>
+  <span class="foot-links"><a href="https://www.instagram.com/vfsonore" rel="me noopener">instagram</a><a href="https://www.facebook.com/vincent.fillion/" rel="me noopener">facebook</a><a href="https://github.com/filliformes" rel="me noopener">github</a></span>
+  <span>© 2026 Vincent Fillion. Handmade in Montréal, no Wix.</span>
 </footer>
 </body>
 </html>
