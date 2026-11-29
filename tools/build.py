@@ -155,7 +155,7 @@ def page_head(title, lede=None, crumb=None):
 
 def work_tile(p, lang, sizes="(min-width: 900px) 33vw, 100vw"):
     return f"""<a class="work" href="{proj_href(p['id'])}">
-      <span class="work-img">{img(p['img'], p['title'], sizes=sizes)}</span>
+      <span class="work-img" style="--ghost:url('../assets/media/{p['img']}-sm.webp')">{img(p['img'], p['title'], sizes=sizes)}</span>
       <span class="work-t">{esc(p['title'])}</span>
       <span class="work-m">{esc(t(p['year'], lang))}, {esc(t(p['format'], lang))}</span>
     </a>"""
