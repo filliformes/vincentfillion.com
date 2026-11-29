@@ -387,9 +387,11 @@ def page_studio(lang):
     S = C.STUDIO
     services = "".join(f"<div><dt>{esc(t(n, lang))}</dt><dd>{esc(t(x, lang))}</dd></div>" for _id, n, x in S["services"])
     creds = "".join(release_card(r, lang, small=True) for r in studio_credits())
-    lede = fr_en(lang, "mixage, matriçage, réalisation, vj, développement. ", "mixing, mastering, production, vj, development. ") + esc(t(S["intro"], lang))
+    bn, bu = S["base_link"]
+    lede = fr_en(lang, "mixage, matriçage, réalisation, vj, développement. ", "mixing, mastering, production, vj, development. ") + esc(t(S["intro"], lang)) \
+        + f' {esc(t(S["base"], lang))} <a href="{bu}" rel="noopener">{bn} ↗</a>.' 
     return head(lang, "Studio · Vincent Fillion", href("studio", lang), href("studio", other(lang)), seed="studio") \
-        + frame(lang, "studio", href("studio", other(lang)), fr_en(lang, "sur rendez-vous, Montréal", "by appointment, Montréal")) \
+        + frame(lang, "studio", href("studio", other(lang)), fr_en(lang, "Méduse Audio, Montréal", "Méduse Audio, Montréal")) \
         + page_head("studio", lede) + f"""
 <section class="wrap block"><dl class="spec services">{services}</dl></section>
 <section class="wrap block">

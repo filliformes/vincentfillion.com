@@ -83,6 +83,14 @@ PROJECTS = [
         "link": "https://github.com/filliformes/impressions",
     },
     {
+        "id": "troie", "title": "LA GRÈCE DES HÉROS. AU TEMPS DE TROIE", "year": "2026", "img": None,
+        "format": {"fr": "exposition, Pointe-à-Callière · conception sonore pour Méduse Audio", "en": "exhibition, Pointe-à-Callière · sound design for Méduse Audio"},
+        "text": {"fr": "Conception sonore réalisée comme collaborateur de Méduse Audio (Marc-Olivier Germain), pour l'exposition de Pointe-à-Callière, cité d'archéologie et d'histoire de Montréal.",
+                 "en": "Sound design as a collaborator of Méduse Audio (Marc-Olivier Germain), for the exhibition at Pointe-à-Callière, Montréal's archaeology and history complex."},
+        "shown": [{"fr": "Pointe-à-Callière, Montréal, 4 juin 2026 au 7 mars 2027", "en": "Pointe-à-Callière, Montréal, June 4, 2026 to March 7, 2027"}],
+        "press": [("Pointe-à-Callière", "https://pacmusee.qc.ca/fr/expositions/detail/grece-des-heros-temps-de-troie/"), ("Méduse Audio", "https://meduseaudio.com/")],
+    },
+    {
         "id": "kamouropsie", "title": "KAMOUROPSIE", "year": "2026", "img": None,
         "format": {"fr": "installation audiovisuelle : mur sonore et projection circulaire", "en": "audiovisual installation: a sound wall and a circular projection"},
         "text": {"fr": "Présentée à l'AN IN 5, au Centre d'art de Kamouraska.", "en": "Shown at AN IN 5, Centre d'art de Kamouraska."},
@@ -338,8 +346,8 @@ STUDIO = {
          {"fr": "Réalisation d'albums, arrangements et enregistrement : Le Winston Band, pas de signal, possibles.",
           "en": "Album production, arrangements and recording: Le Winston Band, pas de signal, possibles."}),
         ("sound", {"fr": "Conception sonore", "en": "Sound design"},
-         {"fr": "Pour le théâtre (Jamais dire jamais, Ta vie danse floue), l'installation, la vidéo et le multicanal.",
-          "en": "For theatre (Jamais dire jamais, Ta vie danse floue), installation, video and multichannel."}),
+         {"fr": "Pour le théâtre (Jamais dire jamais, Ta vie danse floue), le musée (Pointe-à-Callière, avec Méduse Audio), l'installation, la vidéo et le multicanal.",
+          "en": "For theatre (Jamais dire jamais, Ta vie danse floue), museums (Pointe-à-Callière, with Méduse Audio), installation, video and multichannel."}),
         ("vj", {"fr": "VJ et visuels live", "en": "VJ and live visuals"},
          {"fr": "Visuels joués en direct avec mon propre instrument, Palinopsia, synchronisés à la musique par OSC et Ableton Link. Projection en dôme possible.",
           "en": "Visuals played live on my own instrument, Palinopsia, synced to the music over OSC and Ableton Link. Dome projection possible."}),
@@ -352,6 +360,8 @@ STUDIO = {
         "en": "Rates on request, adapted to independent projects. Write me with a description of the project and a link to your demos.",
     },
     "cta": {"fr": "Démarrer un projet →", "en": "Start a project →"},
+    "base": {"fr": "Le studio d'enregistrement et de mixage opère depuis", "en": "The recording and mixing studio operates out of"},
+    "base_link": ("Méduse Audio", "https://meduseaudio.com/"),
     "credits_title": {"fr": "quelques mixages et matriçages", "en": "selected mixing and mastering"},
     "credits_more": {"fr": "toute la discographie", "en": "full discography"},
 }
@@ -497,7 +507,7 @@ JFO = "https://www.instagram.com/jeuformesondes"
 DATES_UI = {
     "title": {"fr": "dates", "en": "dates"},
     "lede": {"fr": "Performances, présentations, résidences, expositions et diffusions.", "en": "Performances, talks, residencies, exhibitions and screenings."},
-    "upcoming": {"fr": "à venir", "en": "upcoming"},
+    "upcoming": {"fr": "à venir et en cours", "en": "upcoming and ongoing"},
     "bands": {"fr": "Je joue aussi régulièrement en spectacle avec Le Winston Band.", "en": "I also play shows regularly with Le Winston Band."},
     "bands_link": {"fr": "dates de Le Winston Band", "en": "Le Winston Band tour dates"},
 }
@@ -505,6 +515,9 @@ DATES = [
     {"start": "2027-01-27", "title": "Jeu formes·ondes",
      "what": {"fr": "jams expérimentaux mensuels, chaque dernier mercredi du mois, 18 h · co-organisation", "en": "monthly experimental jams, every last Wednesday of the month, 6 pm · co-organiser"},
      "where": "La Cale, Montréal", "links": [("Instagram", JFO)]},
+    {"start": "2026-06-04", "end": "2027-03-07", "title": "La Grèce des héros. Au temps de Troie",
+     "what": {"fr": "exposition · conception sonore pour Méduse Audio (Marc-Olivier Germain)", "en": "exhibition · sound design for Méduse Audio (Marc-Olivier Germain)"},
+     "where": "Pointe-à-Callière, Montréal", "links": [("Pointe-à-Callière", "https://pacmusee.qc.ca/fr/expositions/detail/grece-des-heros-temps-de-troie/")]},
     {"start": "2026-11-19", "title": "Fulldome meetup",
      "what": {"fr": "présentation de Palinopsia", "en": "Palinopsia presentation"},
      "where": "SAT, Montréal", "links": []},
