@@ -509,7 +509,7 @@ def page_lab(lang):
 
 def page_about(lang):
     A = C.ABOUT
-    facts = "".join(f"<div><dt>{esc(t(k, lang))}</dt><dd>{esc(t(v, lang))}</dd></div>" for k, v in A["facts"])
+    facts = "".join(f"<div><dt>{esc(t(k, lang))}</dt><dd>{esc(t(v, lang)).replace(chr(10), '<br>')}</dd></div>" for k, v in A["facts"])
     body = "".join(f"<p>{esc(p)}</p>" for p in A["body"][lang])
     title = label("about", lang)
     return head(lang, f"{title.capitalize()} · Vincent Fillion", href("about", lang), href("about", other(lang)), seed="about") \

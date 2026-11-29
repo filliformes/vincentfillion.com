@@ -130,6 +130,12 @@ PROJECTS = [
         "press": [("collectifanin.com", "https://www.collectifanin.com/")],
     },
     {
+        "id": "michel", "title": "STUDIO MICHEL", "year": {"fr": "depuis 2021", "en": "since 2021"}, "img": None,
+        "format": {"fr": "OBNL, Kamouraska · cofondateur", "en": "non-profit, Kamouraska · co-founder"},
+        "text": {"fr": "Studio et résidence, captation et salle de spectacle.", "en": "Studio and residency, recording and performance venue."},
+        "press": [("Facebook", "https://www.facebook.com/p/Studio-Michel-61586611172024/"), ("Instagram", "https://www.instagram.com/studio_michel_kamou/")],
+    },
+    {
         "id": "jfo", "title": "JEU FORMES·ONDES", "year": {"fr": "depuis 2026", "en": "since 2026"}, "img": None,
         "format": {"fr": "jams expérimentaux mensuels · cofondateur, co-organisation, performance", "en": "monthly experimental jams · co-founder, co-organiser, performance"},
         "text": {"fr": "Une série de jams expérimentaux, chaque mois.",
@@ -527,7 +533,7 @@ ABOUT = {
     "facts": [
         ({"fr": "né", "en": "born"}, {"fr": "Montréal, 1994", "en": "Montréal, 1994"}),
         ({"fr": "vit", "en": "lives"}, {"fr": "Montréal", "en": "Montréal"}),
-        ({"fr": "formation", "en": "studies"}, {"fr": "Maîtrise en composition et création sonore, UdeM, dir. Myriam Boucher (2025-2027) · B. musiques numériques, UdeM (2014-2018)", "en": "Master's in composition and sound creation, UdeM, supervised by Myriam Boucher (2025-2027) · B. digital music, UdeM (2018)"}),
+        ({"fr": "formation", "en": "studies"}, {"fr": "Maîtrise en composition et création sonore, UdeM, dir. Myriam Boucher (2025-2027)\nBac. musiques numériques, UdeM (2014-2018)\nDEC en cinéma et communications, Cégep de Saint-Laurent (2011-2013)", "en": "Master's in composition and sound creation, UdeM, supervised by Myriam Boucher (2025-2027)\nB.Mus. in digital music, UdeM (2014-2018)\nDEC in film and communications, Cégep de Saint-Laurent (2011-2013)"}),
         ({"fr": "groupes", "en": "bands"}, {"fr": "Le Winston Band, possibles, pas de signal", "en": "Le Winston Band, possibles, pas de signal"}),
         ({"fr": "cofondateur", "en": "co-founder"}, {"fr": "l'AN IN et le Studio Michel, Kamouraska (2021) · Jeu formes·ondes (2026)", "en": "AN IN and Studio Michel, Kamouraska (2021) · Jeu formes·ondes (2026)"}),
         ({"fr": "distinctions", "en": "awards"}, {"fr": "GAMIQ 2022, lauréat (Le Winston Band) · ADISQ 2019 et 2026, nominations · JTTP 2018, 4e prix", "en": "GAMIQ 2022, winner (Le Winston Band) · ADISQ 2019 and 2026, nominations · JTTP 2018, 4th prize"}),
