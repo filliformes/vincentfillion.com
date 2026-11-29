@@ -301,8 +301,8 @@ MUSIC = {
 # ------------------------------------------------------------------ studio
 STUDIO = {
     "intro": {
-        "fr": "Un studio, pas une usine. Je travaille surtout avec des artistes indépendant·e·s et des projets autoproduits.",
-        "en": "A studio, not a factory. I mostly work with independent artists and self-released projects.",
+        "fr": "Je travaille surtout avec des artistes indépendant·e·s et des projets autoproduits.",
+        "en": "I mostly work with independent artists and self-released projects.",
     },
     "services": [
         ("mix", {"fr": "Mixage", "en": "Mixing"},
@@ -368,7 +368,7 @@ INSTRUMENTS = [
                  "en": "An open-source platform for prototyping digital audio instruments around the LattePanda Mu, designed in residency at Artificiel."},
     },
     {
-        "name": "dataFLOU", "tag": "compositor", "repo": "datacomposa",
+        "name": "datacomposa", "tag": "compositor", "repo": "datacomposa",
         "stack": "Electron · TypeScript · OSC · MIDI",
         "text": {"fr": "Compositeur de scènes OSC : séquenceur OSC/MIDI multi-destinations avec modulateurs, MIDI Learn, grille de scènes et ligne du temps.",
                  "en": "An OSC scene compositor: a multi-destination OSC/MIDI sequencer with modulators, MIDI Learn, a scene grid and a timeline."},
@@ -421,7 +421,7 @@ ABOUT = {
     "facts": [
         ({"fr": "né", "en": "born"}, {"fr": "Montréal, 1994", "en": "Montréal, 1994"}),
         ({"fr": "vit", "en": "lives"}, {"fr": "Montréal", "en": "Montréal"}),
-        ({"fr": "formation", "en": "studies"}, {"fr": "Maîtrise en composition et création sonore, UdeM, dir. Myriam Boucher (2025-2027) · B. musiques numériques, UdeM (2018)", "en": "Master's in composition and sound creation, UdeM, supervised by Myriam Boucher (2025-2027) · B. digital music, UdeM (2018)"}),
+        ({"fr": "formation", "en": "studies"}, {"fr": "Maîtrise en composition et création sonore, UdeM, dir. Myriam Boucher (2025-2027) · B. musiques numériques, UdeM (2014-2018)", "en": "Master's in composition and sound creation, UdeM, supervised by Myriam Boucher (2025-2027) · B. digital music, UdeM (2018)"}),
         ({"fr": "groupes", "en": "bands"}, {"fr": "Le Winston Band, possibles, pas de signal", "en": "Le Winston Band, possibles, pas de signal"}),
         ({"fr": "cofondateur", "en": "co-founder"}, {"fr": "l'AN IN et le Studio Michel, Kamouraska (2021)", "en": "AN IN and Studio Michel, Kamouraska (2021)"}),
         ({"fr": "distinctions", "en": "awards"}, {"fr": "GAMIQ 2022, lauréat (Le Winston Band) · ADISQ 2019 et 2026, nominations · JTTP 2018, 4e prix", "en": "GAMIQ 2022, winner (Le Winston Band) · ADISQ 2019 and 2026, nominations · JTTP 2018, 4th prize"}),
@@ -448,16 +448,12 @@ ABOUT = {
 # ------------------------------------------------------------------ contact
 CONTACT = {
     "intro": {
-        "fr": "Mixage, matriçage, réalisation, VJ, instrument sur mesure ou simple question : écrivez-moi.",
-        "en": "Mixing, mastering, production, VJ, a custom instrument or just a question: write me.",
+        "fr": "Mixage, matriçage, réalisation, musique originale, conception sonore, VJ, instrument sur mesure ou simple question : écrivez-moi.",
+        "en": "Mixing, mastering, production, original music, sound design, VJ, a custom instrument or just a question: write me.",
     },
     "copy": {"fr": "copier", "en": "copy"},
     "copied": {"fr": "copié ✓", "en": "copied ✓"},
     "composer_title": {"fr": "ou composez votre message ici", "en": "or compose your message here"},
-    "composer_note": {
-        "fr": "Ce formulaire n'envoie rien à personne : il ouvre votre propre logiciel de courriel avec le message prêt.",
-        "en": "This form sends nothing anywhere: it opens your own email app with the message ready.",
-    },
     "f_name": {"fr": "nom", "en": "name"},
     "f_type": {"fr": "type de demande", "en": "request type"},
     "f_msg": {"fr": "message", "en": "message"},
