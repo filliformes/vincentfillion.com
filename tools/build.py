@@ -407,7 +407,15 @@ def studio_credits():
 
 def page_studio(lang):
     S = C.STUDIO
-    services = "".join(f"<div><dt>{esc(t(n, lang))}</dt><dd>{two_lines(esc(t(x, lang)))}</dd></div>" for _id, n, x in S["services"])
+    def service(sv):
+        desc = esc(t(sv["desc"], lang))
+        if sv.get("link"):
+            label, url = sv["link"]
+            desc = desc.replace("{link}", f'<a href="{url}">{esc(label)}</a>')
+        credits = t(sv["credits"], lang)
+        more = f'<br><i>{esc(credits)}</i>' if credits else ""
+        return f'<div><dt>{esc(t(sv["name"], lang))}</dt><dd>{desc} <span class="tools">{esc(t(sv["tools"], lang))}</span>{more}</dd></div>'
+    services = "".join(service(sv) for sv in S["services"])
     creds = "".join(release_card(r, lang, small=True) for r in studio_credits())
     bn, bu = S["base_link"]
     lede = fr_en(lang, "mixage, matriçage, réalisation, vj, développement. ", "mixing, mastering, production, vj, development. ") + esc(t(S["intro"], lang)) \

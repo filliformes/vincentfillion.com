@@ -401,3 +401,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .lede i { font-style: italic; }
 [data-seed="lab"] .lede { max-width: none; }
 [data-seed="contact"] .lede { max-width: none; }
+
+/* studio services: description, tools on the same line, projects in italics below */
+.services dd .tools { color: var(--fg); }
+.services dd i { font-style: italic; }
