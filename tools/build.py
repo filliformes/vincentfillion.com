@@ -545,18 +545,20 @@ PAGE_FUNCS = {
 }
 
 
-EXT = __import__("re").compile(r'<a href="(https?://[^"]+)"([^>]*)>')
+EXT = __import__("re").compile(r'<a\s([^>]*)>')
+HREF = __import__("re").compile(r'href="((?:https?:)?//[^"]+)"')
 
 
 def external_tabs(page_html):
-    """Every link to another site opens in a new tab, so this site stays open."""
+    """Every link to another site opens in a new tab, so this site stays open (whatever the attribute order)."""
     def fix(m):
-        url, attrs = m.group(1), m.group(2)
-        if "vincentfillion.com" in url or "target=" in attrs:
+        attrs = m.group(1)
+        h = HREF.search(attrs)
+        if not h or "vincentfillion.com" in h.group(1) or "target=" in attrs:
             return m.group(0)
         if "rel=" not in attrs:
             attrs += ' rel="noopener"'
-        return f'<a href="{url}"{attrs} target="_blank">'
+        return f'<a {attrs} target="_blank">'
     return EXT.sub(fix, page_html)
 
 
