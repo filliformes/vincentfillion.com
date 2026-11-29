@@ -303,3 +303,16 @@ ul { margin: 0; padding: 0; list-style: none; }
 .say.bands a { white-space: nowrap; }
 /* narrow columns: justification opens big gaps, keep them ragged */
 .rel-role, .date-row .where, .spec dd { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+.services dd { max-width: none; }
+
+/* studio: tighter */
+[data-seed="studio"] .head { padding-bottom: 10px; }
+[data-seed="studio"] .block { padding-block: 16px 20px; }
+[data-seed="studio"] .services > div { grid-template-columns: 15rem minmax(0, 1fr); padding: 8px 0; gap: 4px 24px; }
+[data-seed="studio"] .services dt { font-size: 16.5px; }
+[data-seed="studio"] .services dd { font-size: 15px; line-height: 1.45; }
+[data-seed="studio"] .row-head { margin-bottom: 12px; }
+[data-seed="studio"] .releases-6 { gap: 16px 12px; }
+[data-seed="studio"] .say { font-size: clamp(17px, 1.4vw, 20px); max-width: none; }
+@media (max-width: 560px) { [data-seed="studio"] .services > div { grid-template-columns: 1fr; } }
+.lede { max-width: 82ch; }

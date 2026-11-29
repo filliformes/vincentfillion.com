@@ -153,6 +153,15 @@ def page_head(title, lede=None, crumb=None):
     return f'<section class="wrap head">{c}{dots(title)}{l}</section>'
 
 
+SENT = __import__("re").compile(r"(?<!dir\.)(?<=[.!?»])\s+(?=[A-ZÀ-ÖØ-Þ«(])")
+
+
+def two_lines(text):
+    """A block of exactly two sentences gets one sentence per line."""
+    parts = SENT.split(text.strip())
+    return "<br>".join(parts) if len(parts) == 2 else text
+
+
 def work_tile(p, lang, sizes="(min-width: 900px) 33vw, 100vw"):
     return f"""<a class="work" href="{proj_href(p['id'])}">
       <span class="work-img" style="--ghost:url('../assets/media/{p['img']}-sm.webp')">{img(p['img'], p['title'], sizes=sizes)}</span>
@@ -287,7 +296,7 @@ def page_projects(lang):
         rows.append(f"""<article class="other" id="{p['id']}">
       <span class="date">{esc(t(p['year'], lang))}</span>
       <h3>{esc(p['title'])}</h3>
-      <div><p class="meta">{esc(t(p['format'], lang))}</p><p>{t(p['text'], lang)}</p>
+      <div><p class="meta">{esc(t(p['format'], lang))}</p><p>{two_lines(t(p['text'], lang))}</p>
       {f'<ul class="shown">{shown}</ul>' if shown else ''}{f'<p class="links">{linkhtml}</p>' if linkhtml else ''}</div>
     </article>""")
     title = label("projects", lang)
@@ -313,7 +322,7 @@ def page_project(p, lang):
         spec = "".join(f"<div><dt>{esc(t(k, lang))}</dt><dd>{esc(t(v, lang))}</dd></div>" for k, v in O["meta"])
         gallery_keys, lead = O["gallery"], "octocosme-1"
     else:
-        body = f"<p>{t(p['text'], lang)}</p>"
+        body = f"<p>{two_lines(t(p['text'], lang))}</p>"
         spec = f"<div><dt>{fr_en(lang, 'année', 'year')}</dt><dd>{esc(t(p['year'], lang))}</dd></div>" \
                f"<div><dt>format</dt><dd>{esc(t(p['format'], lang))}</dd></div>"
         gallery_keys, lead = p.get("gallery", []), p["img"]
@@ -391,7 +400,7 @@ def studio_credits():
 
 def page_studio(lang):
     S = C.STUDIO
-    services = "".join(f"<div><dt>{esc(t(n, lang))}</dt><dd>{esc(t(x, lang))}</dd></div>" for _id, n, x in S["services"])
+    services = "".join(f"<div><dt>{esc(t(n, lang))}</dt><dd>{two_lines(esc(t(x, lang)))}</dd></div>" for _id, n, x in S["services"])
     creds = "".join(release_card(r, lang, small=True) for r in studio_credits())
     bn, bu = S["base_link"]
     lede = fr_en(lang, "mixage, matriçage, réalisation, vj, développement. ", "mixing, mastering, production, vj, development. ") + esc(t(S["intro"], lang)) \
