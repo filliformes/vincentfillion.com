@@ -253,7 +253,8 @@ PROJECTS = [
                   {"fr": "EviMus Festival, Sarrebruck, Allemagne, novembre 2018", "en": "EviMus Festival, Saarbrücken, Germany, November 2018"},
                   {"fr": "Grande rencontre des arts médiatiques, Les Percéides, Percé, août 2018", "en": "Grande rencontre des arts médiatiques, Les Percéides, Percé, August 2018"},
                   {"fr": "Ultrasons et SOIR, Montréal, 2018", "en": "Ultrasons and SOIR, Montréal, 2018"}],
-        "gallery": ["corollaire-2"],
+        # the full work, played from Google Drive (file shared "anyone with the link")
+        "video": {"drive": "1BlJh4IkT2tHXtj59O9FxyJQ_efreoOEZ"},
         "press": [("Quartier Libre", "http://quartierlibre.ca/laudiovisuel-montrelais-celebre-outre-atlantique/")],
     },
     {

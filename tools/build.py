@@ -375,6 +375,11 @@ def page_project(p, lang):
             f'<figure>{img(g, p["title"], sizes="(min-width: 900px) 33vw, 100vw")}'
             + (f'<figcaption>{fr_en(lang, "photo : ", "photo: ")}{esc(p["photo_credits"][g])}</figcaption>' if g in p.get("photo_credits", {}) else "")
             + '</figure>' for g in gallery_keys) + "</section>"
+    video = ""
+    if p.get("video", {}).get("drive"):
+        vid = p["video"]["drive"]
+        video = (f'<section class="wrap video"><div class="player"><iframe src="https://drive.google.com/file/d/{vid}/preview" '
+                 f'title="{esc(p["title"])}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div></section>')
     crumb = f'<a href="{href("projects", lang)}">← {C.UI["back_projects"][lang]}</a>'
     readout = f"{esc(p['title'])}, {esc(t(p['year'], lang))}"
     return head(lang, f"{p['title']} · Vincent Fillion", proj_href(pid), proj_href(pid), desc=t(p["format"], lang), seed=pid) \
@@ -382,7 +387,7 @@ def page_project(p, lang):
         + page_head(p["title"], f"{esc(t(p['year'], lang))}, {esc(t(p['format'], lang))}", crumb) + f"""
 <figure class="wrap lead"{f' style="--focus:{p["focus"]}"' if p.get("focus") else ''}>{img(lead, p['title'], lazy=False, full=True)}{f'<figcaption>{esc(t(p["credit"], lang))}</figcaption>' if p.get("credit") else ''}</figure>
 <section class="wrap block split"><dl class="spec">{spec}</dl><div class="prose">{body}</div></section>
-{gallery}{credits}{press_html}
+{video}{gallery}{credits}{press_html}
 """ + footer(lang)
 
 
