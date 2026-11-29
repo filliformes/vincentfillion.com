@@ -102,8 +102,8 @@ PROJECTS = [
     {
         "id": "anin", "title": "COLLECTIF AN IN", "year": {"fr": "depuis 2021", "en": "since 2021"}, "img": None,
         "format": {"fr": "exposition automnale au Kamouraska · cofondateur, co-organisation, direction technique", "en": "autumn exhibition in Kamouraska · co-founder, co-organiser, technical director"},
-        "text": {"fr": "Une exposition gratuite d'art contemporain, hors saison touristique, avec des artistes qui vivent sur le territoire. J'y ai présenté ESPOIR (2022), OCTOCOSM[E] (2024) et KAMOUROPSIE (2026).",
-                 "en": "A free contemporary art exhibition, off tourist season, with artists who live in the region. I showed ESPOIR (2022), OCTOCOSM[E] (2024) and KAMOUROPSIE (2026) there."},
+        "text": {"fr": "Une exposition gratuite d'art contemporain, hors saison touristique, avec des artistes qui réfléchissent au territoire. Dans une région où les lieux de diffusion sont rares, c'est un espace de liberté artistique, tous médiums confondus, et un lieu de rencontre pour la communauté artistique du Bas-Saint-Laurent, émergente comme établie. Le collectif fondateur y expose aussi ses propres propositions : projets critiques sur le patrimoine, installations interactives, musique et projections expérimentales. COROLLAIRE & QUÉBÉCOISERIES (2021), ESPOIR (2022), CRA$H LE CA$H (2023), OCTOCOSM[E] (2024) et KAMOUROPSIE (2026).",
+                 "en": "A free contemporary art exhibition, off tourist season, with artists who reflect on the region. Where venues are rare, it is a space of artistic freedom, in every medium, and a meeting place for the Lower St. Lawrence art community, emerging and established alike. The founding collective also shows its own work there: critical projects on heritage, interactive installations, experimental music and projections. COROLLAIRE & QUÉBÉCOISERIES (2021), ESPOIR (2022), CRA$H LE CA$H (2023), OCTOCOSM[E] (2024) and KAMOUROPSIE (2026)."},
         "press": [("collectifanin.com", "https://www.collectifanin.com/")],
     },
     {
