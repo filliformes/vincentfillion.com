@@ -64,10 +64,10 @@
   /* ---------------------------------------------------------------- engines */
   // every engine: { kind, layout, noteOn(i, midi, vel) -> handle, noteOff(handle), set(sem, v), stop() }
   const ENGINE_OF = {
-    aphex: 'mono', denis: 'mono', essaim: 'swarm', dissolver: 'pad', fizzik: 'pluck', mello: 'tape', wurl: 'ep', concat: 'grains',
-    forge: 'drums', krautdrums: 'drums', 'weird-dreams': 'drums', signal: 'drums',
+    aphex: 'mono', denis: 'mono', essaim: 'swarm', fizzik: 'pluck', mello: 'tape', wurl: 'ep', concat: 'grains',
+    forge: 'drums', krautdrums: 'kraut', 'weird-dreams': 'drums', signal: 'signal', dissolver: 'dissolver',
     verglas: 'fx', gresil: 'fx', boris: 'fx', deforme: 'fx', palette: 'fx', 'super-boom': 'fx', spectra: 'fx', structor: 'fx',
-    punchfx: 'punch', euclidrum: 'euclid', genera: 'genera', loopex: 'looper', magneto: 'looper',
+    punchfx: 'punch', euclidrum: 'euclid', genera: 'genera', loopex: 'loopex', magneto: 'looper',
   };
   const P = {};             // current normalised values by semantic, for the loaded module
   const HANDLES = {
@@ -88,6 +88,225 @@
       if (s === 'gain') out.gain.setTargetAtTime(0.2 + v * 1.1, t, 0.05);
       if (s === 'reverb') send.gain.setTargetAtTime(v * 0.9, t, 0.05);
     };
+
+    /* ---- engines rebuilt from the modules' real DSP (see /dsp-review notes in the commit) ---- */
+
+    if (kind === 'kraut') {                   // KrautDrums: Elka Drummer One. Every hit is a high-Q resonator struck by a 1 ms pulse. No noise anywhere.
+      E.layout = 'drums';
+      // note 36..51 -> voice; [name, f0, Q0, f1, Q1, decay ms, pitch sag, group knob]
+      const V = [
+        ['Bass', 71.6, 8, 0, 0, 250, .065, 'lvl_bass'], ['Conga', 102.8, 12, 0, 0, 200, .04, 'lvl_conga'],
+        ['Tom1', 228.3, 10, 0, 0, 250, .05, 'lvl_tom1'], ['Tom2', 350, 10, 0, 0, 260, .05, 'lvl_tom2'],
+        ['Claves', 2210.5, 25, 0, 0, 30, .005, 'lvl_claves'], ['Snare', 192.9, 6, 310, 8, 220, .03, 'lvl_snare'],
+        ['ShortCym', 4074, 30, 5400, 25, 90, .005, 'lvl_cymbals'], ['LongCym', 3461, 35, 4900, 30, 1200, .005, 'lvl_cymbals'],
+        ['CowBell', 536.1, 18, 800, 18, 350, .02, 'lvl_cowbell'], ['Bass2', 60, 6, 0, 0, 180, .07, 'lvl_bass'],
+        ['Tom3', 723.4, 11, 0, 0, 220, .05, 'lvl_tom2'], ['Conga2', 150, 14, 0, 0, 180, .04, 'lvl_conga'],
+        ['Claves2', 2800, 28, 0, 0, 25, .005, 'lvl_claves'], ['Snare2', 220, 7, 360, 9, 200, .03, 'lvl_snare'],
+        ['MidCym', 3700, 32, 5100, 28, 500, .005, 'lvl_cymbals'], ['CowBell2', 640, 18, 880, 18, 320, .02, 'lvl_cowbell'],
+      ];
+      E.slots = V.map((v) => v[0]);
+      E.slotOf = (i) => (i % 8 < 4 ? (3 - Math.floor(i / 8)) * 4 + (i % 8) : -1);
+      // the strike: 1 ms pulse with a short RC tail, positive half only (voice_diode)
+      const pulse = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * 0.004), ctx.sampleRate);
+      { const d = pulse.getChannelData(0), n1 = Math.round(ctx.sampleRate * 0.001); for (let i = 0; i < d.length; i++) d[i] = i < n1 ? 1 : Math.exp(-(i - n1) / (ctx.sampleRate * 0.0004)); }
+      // A80 tape colour on by default (Tape 0.25): cubic soft clip x1.75, +1 dB at 120 Hz, top rolled at ~14.7 kHz, HPF 60 Hz, tanh(0.9x) limiter
+      const bus = gain(1), cubic = ctx.createWaveShaper();
+      { const n = 2048, c = new Float32Array(n); for (let i = 0; i < n; i++) { let x = (i / (n - 1) * 2 - 1) * 1.75; x = Math.max(-1.5, Math.min(1.5, x)); c[i] = (x - x * x * x / 6.75) / 1.75 * 1.6; } cubic.curve = c; }
+      const bump = filt('peaking', 120, 1.5); bump.gain.value = 1;
+      const top = filt('lowpass', 14750, 0.5), hp = filt('highpass', 60, 0.707), lim = ctx.createWaveShaper();
+      { const n = 2048, c = new Float32Array(n); for (let i = 0; i < n; i++) { const x = i / (n - 1) * 2 - 1; c[i] = Math.tanh(0.9 * x * 1.4); } lim.curve = c; }
+      bus.connect(cubic); cubic.connect(bump); bump.connect(top); top.connect(hp); hp.connect(lim); lim.connect(out);
+      const groups = {}; ['lvl_bass', 'lvl_conga', 'lvl_tom1', 'lvl_tom2', 'lvl_claves', 'lvl_snare', 'lvl_cowbell', 'lvl_cymbals'].forEach((k) => { groups[k] = gain(0.7); groups[k].connect(bus); });
+      E.hit = (k, vel = 0.9, t = ctx.currentTime) => {
+        const [, f0, q0, f1, q1, dec, sag, grp] = V[k];
+        const det = Math.pow(2, ((Math.random() - 0.5) * 2 * 25 * 0.15) / 1200);       // per-hit detune, Drift 0.15
+        const src = ctx.createBufferSource(); src.buffer = pulse;
+        const strike = gain(3 + 7 * vel), env = gain(0);
+        src.connect(strike);
+        const res = (f, q, w) => {
+          const b = filt('bandpass', f * det, q), g = gain(w);
+          b.frequency.setValueAtTime(f * det, t); b.frequency.setTargetAtTime(f * det * (1 - sag), t + 0.005, dec / 1000 / 2);   // pitch sags as the hit decays
+          strike.connect(b); b.connect(g); g.connect(env);
+        };
+        if (f1) { res(f0, q0, 0.6); res(f1, q1, 0.4); } else res(f0, q0, 1);
+        env.gain.setValueAtTime(4, t); env.gain.setTargetAtTime(0.0001, t + 0.001, dec / 1000 / 3);
+        env.connect(groups[grp]); src.start(t); src.stop(t + 0.01);
+      };
+      E.noteOn = (i, m, vel) => { const k = E.slotOf(i); if (k >= 0) E.hit(k, vel); return null; };
+      E.noteOff = () => {};
+      E.knob = (k, v) => { if (groups[k.key]) groups[k.key].gain.setTargetAtTime(v * 1.1, ctx.currentTime, 0.03); };
+      E.knobModelled = (k) => !!groups[k.key];
+      const KD = { lvl_bass: .85, lvl_conga: .65, lvl_tom1: .7, lvl_tom2: .7, lvl_claves: .55, lvl_snare: .8, lvl_cowbell: .6, lvl_cymbals: .55 };   // create_instance defaults
+      E.knobInit = (k) => (k.key in KD ? KD[k.key] : null);
+      return E;
+    }
+
+    if (kind === 'signal') {                  // Signal: a self-playing 4-voice sequencer. Boot patch Ikeda Grid: sine pips on drifting grids.
+      E.layout = 'drums';
+      const BPM = 120, stepDur = 60 / BPM / 8;                    // subdivision 8 = 62.5 ms steps
+      const VO = [ { f: 1000, dec: 0.002, pan: -0.5, len: 24 }, { f: 2000, dec: 0.001, pan: 0.5, len: 32 },
+                   { f: 4000, dec: 0.003, pan: -0.3, len: 8 }, { f: 500, dec: 0.001, pan: 0.3, len: 16 } ];
+      const seq = [11, 12, 13, 14], syn = [1, 2, 3, 1];
+      const rng = (a) => () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      const pattern = (seed, len) => { const r = rng(seed * 7919 + len); return Array.from({ length: len }, (_, i) => (i % 4 === 0 ? r() < 0.85 : r() < 0.33) ? 1 : 0); };
+      const pats = VO.map((v, k) => pattern(seq[k], v.len));
+      const bus = gain(0.35), lim = shaper(0.25); bus.connect(lim); lim.connect(out);
+      const synDecay = (s) => (s === 0 ? 0 : 0.0002 * Math.pow(1.45, s - 1));   // presets 1,2,3 = 0.2, 0.5, 2 ms pips and longer above
+      E.slots = ['V1', 'V2', 'V3', 'V4', 'V1 -8va', 'V2 -8va', 'V3 -8va', 'V4 -8va', 'V1 -2 oct', 'V2 -2 oct', 'V3 -2 oct', 'V4 -2 oct', 'V1 -3 oct', 'V2 -3 oct', 'V3 -3 oct', 'V4 -3 oct'];
+      E.slotOf = (i) => (i % 8 < 4 ? (3 - Math.floor(i / 8)) * 4 + (i % 8) : -1);
+      const pip = (k, t, div = 1, vel = 1) => {
+        if (!seq[k] && div === 1 && t > ctx.currentTime + 0.001) return;
+        const v = VO[k], dec = syn[k] === 1 && k === 3 ? v.dec : Math.max(v.dec, synDecay(syn[k]));
+        const o = osc(syn[k] > 30 ? 'square' : syn[k] > 20 ? 'triangle' : 'sine', v.f / div, t), g = gain(0), p = ctx.createStereoPanner();
+        p.pan.value = v.pan; o.connect(g); g.connect(p); p.connect(bus);
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.9 * vel, t + 0.0001); g.gain.setTargetAtTime(0, t + 0.0001, dec / 4 + 0.00005);
+        o.start(t); o.stop(t + dec * 6 + 0.02);
+      };
+      let running = false, step = 0, nextT = 0, timer = null;
+      const sched = () => {
+        while (nextT < ctx.currentTime + 0.12) {
+          VO.forEach((v, k) => { if (seq[k] && pats[k][step % v.len] && Math.random() < 0.8) pip(k, nextT); });
+          if (stepCb) { const s = step % 16, at = (nextT - ctx.currentTime) * 1000; setTimeout(() => stepCb(s), Math.max(0, at)); }
+          step++; nextT += stepDur;
+        }
+      };
+      E.transport = () => { running = !running; if (running) { step = 0; nextT = ctx.currentTime + 0.05; sched(); timer = setInterval(sched, 25); } else clearInterval(timer); return running; };
+      E.isRunning = () => running;
+      E.status = () => (running ? '> 120 BPM' : 'PLAY: >');
+      E.noteOn = (i, m, vel) => { const k = E.slotOf(i); if (k >= 0) pip(k % 4, ctx.currentTime + 0.002, [1, 2, 4, 8][Math.floor(k / 4)], vel); return null; };
+      E.noteOff = () => {};
+      E.knob = (kn, v) => {
+        const m = /^(seq|syn)([1-4])$/.exec(kn.key); if (!m) return;
+        const idx = +m[2] - 1, val = Math.round(kn.min + v * (kn.max - kn.min));
+        if (m[1] === 'seq') { seq[idx] = val; if (val) pats[idx] = pattern(val, VO[idx].len); } else syn[idx] = val;
+      };
+      E.knobModelled = (k) => /^(seq|syn)[1-4]$/.test(k.key);
+      E.knobInit = (k) => { const m = /^(seq|syn)([1-4])$/.exec(k.key); if (!m) return null; const val = m[1] === 'seq' ? seq[+m[2] - 1] : syn[+m[2] - 1]; return (val - k.min) / (k.max - k.min); };
+      E.stopFns.push(() => { clearInterval(timer); running = false; });
+      return E;
+    }
+
+    if (kind === 'dissolver') {               // Dissolver: an audio effect. Keeps the input's spectrum, throws its phases away, holds it, echoes it darkly.
+      // In the browser the pads play a test source into it (on the Move it processes the track's audio; pads do nothing).
+      const fxIn = gain(1), dryG = gain(0), wetG = gain(0), half = gain(0.5);
+      fxIn.connect(dryG); dryG.connect(out);
+      // random-phase resynthesis ~ convolution with decorrelated noise; a slow fade-in of the noise erases transients (Dissolve/Stretch),
+      // its length is how long the spectrum is held (Freeze)
+      const conv = ctx.createConvolver(); conv.normalize = true;
+      const smear = gain(1), lowRestore = filt('lowpass', 430, 0.7), lowG = gain(0.5);
+      fxIn.connect(half); half.connect(conv); conv.connect(smear);
+      fxIn.connect(lowRestore); lowRestore.connect(lowG); lowG.connect(smear);                 // bins under ~430 Hz pulled back toward the dry
+      // Evolution: slowly wandering micro-delays keep the pad breathing
+      const evo = [0, 1].map((c) => { const d = ctx.createDelay(0.1), l = osc('sine', 0.07 + c * 0.05, 0), a = gain(0.004); d.delayTime.value = 0.02 + c * 0.013; l.connect(a); a.connect(d.delayTime); l.start(); smear.connect(d); return { d, a, l }; });
+      const merge = ctx.createChannelMerger(2); evo[0].d.connect(merge, 0, 0); evo[1].d.connect(merge, 0, 1);
+      // Tone: tilt around ~2.1 kHz
+      const lowSh = filt('lowshelf', 2100, 0.7), highSh = filt('highshelf', 2100, 0.7); merge.connect(lowSh); lowSh.connect(highSh);
+      // Decay: one long delay (0.25 + decay*8 s), feedback decay*0.85, ~2 kHz lowpass and a soft clip in the loop
+      const dl = ctx.createDelay(9), fb = gain(0.5), dlp = filt('lowpass', 2000, 0.5), dsat = shaper(0.1);
+      highSh.connect(wetG); highSh.connect(dl); dl.connect(dlp); dlp.connect(dsat); dsat.connect(fb); fb.connect(dl); dsat.connect(wetG);
+      wetG.connect(out);
+      const st = { smoothing: 0.5, freeze: 0.3, grain_size: 0.5, density: 0.6, evolution: 1, decay: 0.6, brightness: 0.5, mix: 0.7 };
+      let irTimer = null;
+      const buildIR = () => {
+        const fade = 0.04 + st.grain_size * 0.5 + st.smoothing * 0.25;                 // longer fade-in = softer, more dissolved attacks
+        const hold = 0.6 + st.freeze * 7 + st.density * 1.5;                           // how long the spectrum lingers
+        const len = Math.ceil(ctx.sampleRate * (fade + hold)), b = ctx.createBuffer(2, len, ctx.sampleRate);
+        for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < len; i++) { const tt = i / ctx.sampleRate; const env = tt < fade ? Math.pow(tt / fade, 2) : Math.exp(-(tt - fade) / (hold / 4)); d[i] = (Math.random() * 2 - 1) * env; } }
+        conv.buffer = b;
+      };
+      const apply = () => {
+        const t = ctx.currentTime, mix = st.mix;
+        dryG.gain.setTargetAtTime(Math.cos(mix * Math.PI / 2), t, 0.05); wetG.gain.setTargetAtTime(Math.sin(mix * Math.PI / 2) * 1.6, t, 0.05);   // equal-power
+        dl.delayTime.setTargetAtTime(0.25 + st.decay * 8, t, 0.3); fb.gain.setTargetAtTime(st.decay * 0.85, t, 0.05);
+        const tl = (st.brightness - 0.5) * 2;
+        highSh.gain.setTargetAtTime(20 * Math.log10(tl > 0 ? 1 + 1.5 * tl : 1 - 0.7 * -tl), t, 0.05);
+        lowSh.gain.setTargetAtTime(20 * Math.log10(tl > 0 ? 1 - 0.7 * tl : 1 + 1.5 * -tl), t, 0.05);
+        evo.forEach((e) => e.a.gain.setTargetAtTime(0.0005 + st.evolution * 0.006, t, 0.1));
+      };
+      buildIR(); apply();
+      E.knob = (k, v) => {
+        if (!(k.key in st)) return; st[k.key] = k.min + v * (k.max - k.min); apply();
+        if (['smoothing', 'freeze', 'grain_size', 'density'].includes(k.key)) { clearTimeout(irTimer); irTimer = setTimeout(buildIR, 150); }
+      };
+      E.knobModelled = (k) => k.key in st;
+      E.knobInit = (k) => (k.key in st ? st[k.key] : null);   // module.json defaults
+      E.noteOn = (i, m, vel) => pluck(m, 0.5 * vel, fxIn, true);
+      E.noteOff = (h) => { if (h) release(h.g, ctx.currentTime, 0.3); };
+      E.stopFns.push(() => evo.forEach((e) => e.l.stop()));
+      return E;
+    }
+
+    if (kind === 'loopex') {                  // Loopex: BlackBox-style pad looper. Tap to record, tap to close; the loop then plays back UNCHANGED.
+      // left 4x4 = 16 loop slots (grey empty, red rec, green play, white pause; hold 1 s clears)
+      // right 4x4 = the live input in this sketch (on the Move it is your audio input / tracks; the right pads are punch-in FX there)
+      E.layout = 'loops';
+      E.slotOf = (i) => (i % 8 < 4 ? (3 - Math.floor(i / 8)) * 4 + (i % 8) : -1);
+      const input = gain(1); input.connect(out);                                       // monitor what is played
+      const sp = ctx.createScriptProcessor(4096, 2, 2), mute = gain(0);
+      input.connect(sp); sp.connect(mute); mute.connect(master);
+      const slots = Array.from({ length: 16 }, () => ({ state: 'empty', buf: null, rev: null, src: null, chunks: null, speed: 0.5, filter: 0.5, pan: 0.5, volume: 0.8, start: 0, end: 1, reverse: 0, send_a: 0 }));
+      let recSlot = -1, sel = 0;
+      sp.onaudioprocess = (e) => {
+        if (recSlot < 0) return;
+        const s = slots[recSlot]; s.chunks.push([e.inputBuffer.getChannelData(0).slice(), e.inputBuffer.getChannelData(1).slice()]);
+        if (s.chunks.length * 4096 > ctx.sampleRate * 45) close(recSlot);              // 45 s ceiling closes the take
+      };
+      const strip = (s) => {
+        if (s.chain) return s.chain;
+        const g = gain(s.volume), p = ctx.createStereoPanner(), lp = filt('lowpass', 20000, 0.7), hp = filt('highpass', 10, 0.7), sendG = gain(0);
+        lp.connect(hp); hp.connect(g); g.connect(p); p.connect(out); g.connect(sendG); sendG.connect(revSend);
+        s.chain = { in: lp, g, p, lp, hp, sendG }; return s.chain;
+      };
+      const applyStrip = (s) => {
+        const c = strip(s), t = ctx.currentTime;
+        c.g.gain.setTargetAtTime(s.volume, t, 0.03); c.p.pan.setTargetAtTime(s.pan * 2 - 1, t, 0.03); c.sendG.gain.setTargetAtTime(s.send_a * 0.8, t, 0.03);
+        const f = s.filter;                                                             // DJ filter: dry at the centre, LP to the left, HP to the right
+        c.lp.frequency.setTargetAtTime(f < 0.46 ? 200 * Math.pow(90, f / 0.46) : 20000, t, 0.03);
+        c.hp.frequency.setTargetAtTime(f > 0.54 ? 20 * Math.pow(100, (f - 0.54) / 0.46) : 10, t, 0.03);
+        if (s.src) { s.src.playbackRate.setTargetAtTime(Math.pow(2, s.speed * 4 - 2), t, 0.05); setLoop(s); }   // Speed: +-2 octaves, pitch and time together like tape
+      };
+      const setLoop = (s) => { if (!s.src || !s.buf) return; const d = s.buf.duration, a = s.start * d, len = Math.max(0.03, s.end * (d - a)); s.src.loopStart = s.reverse > 0.5 ? d - a - len : a; s.src.loopEnd = s.reverse > 0.5 ? d - a : a + len; };
+      const play = (k) => {
+        const s = slots[k]; if (!s.buf) return;
+        if (s.src) try { s.src.stop(); } catch (e) {}
+        const src = ctx.createBufferSource(); src.buffer = s.reverse > 0.5 ? s.rev : s.buf; src.loop = true;
+        src.playbackRate.value = Math.pow(2, s.speed * 4 - 2); s.src = src; setLoop(s);
+        src.connect(strip(s).in); src.start(ctx.currentTime, src.loopStart); s.state = 'play'; applyStrip(s);
+      };
+      const close = (k) => {
+        const s = slots[k], n = s.chunks.reduce((a, c) => a + c[0].length, 0);
+        recSlot = -1;
+        if (n < ctx.sampleRate * 0.05) { s.state = 'empty'; s.chunks = null; E.onChange(); return; }
+        const b = ctx.createBuffer(2, n, ctx.sampleRate), r = ctx.createBuffer(2, n, ctx.sampleRate);
+        for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); let o = 0; s.chunks.forEach((ch) => { d.set(ch[c], o); o += ch[c].length; }); const rd = r.getChannelData(c); for (let i = 0; i < n; i++) rd[i] = d[n - 1 - i]; }
+        s.buf = b; s.rev = r; s.chunks = null; play(k); E.onChange();
+      };
+      const clear = (k) => { const s = slots[k]; if (s.src) try { s.src.stop(); } catch (e) {} if (recSlot === k) recSlot = -1; Object.assign(s, { state: 'empty', buf: null, rev: null, src: null, chunks: null }); E.onChange(); };
+      const tap = (k) => {
+        const s = slots[k]; sel = k;
+        if (s.state === 'empty') { if (recSlot >= 0) close(recSlot); s.chunks = []; s.state = 'rec'; recSlot = k; }
+        else if (s.state === 'rec') close(k);
+        else if (s.state === 'play') { if (s.src) try { s.src.stop(); } catch (e) {} s.src = null; s.state = 'pause'; }
+        else play(k);                                                                   // un-pause restarts from Start
+        E.onChange();
+      };
+      E.slotState = (k) => slots[k].state;
+      E.status = () => `T${String(sel + 1).padStart(2, '0')} ${slots[sel].state.toUpperCase()}`;
+      E.noteOn = (i, m, vel) => {
+        const k = E.slotOf(i);
+        if (k >= 0) { tap(k); return { slot: k, t: performance.now() }; }
+        return { note: pluck(m - 12, 0.4 * vel, input, true) };                         // right 4x4: the input you loop
+      };
+      E.noteOff = (h) => {
+        if (!h) return;
+        if (h.note) { release(h.note.g, ctx.currentTime, 0.25); return; }
+        if (performance.now() - h.t > 1000) clear(h.slot);                              // hold 1 s clears the loop
+      };
+      E.knob = (k, v) => { const s = slots[sel]; if (k.key in s) { s[k.key] = v; if (k.key === 'reverse' && s.src) play(sel); else applyStrip(s); } };
+      E.knobModelled = (k) => ['speed', 'filter', 'pan', 'volume', 'start', 'end', 'reverse', 'send_a'].includes(k.key);
+      E.stopFns.push(() => { sp.onaudioprocess = null; slots.forEach((s) => { if (s.src) try { s.src.stop(); } catch (e) {} }); });
+      return E;
+    }
 
     if (kind === 'mono') {                    // Aphex (MS-20) / Denis (West Coast): one voice, last-note priority
       const o1 = osc('sawtooth', 110, 0), o2 = osc(name === 'denis' ? 'triangle' : 'square', 110, 0);
@@ -410,6 +629,7 @@
   const pads = $$('.mpad'), knobs = $$('.mknob'), stepsEls = $$('.mstep');
   const list = document.getElementById('move-list');
   const L = DATA.ui;
+  let playBtn = null;
   let cur = null, engine = null, octave = 0, overlay = null, overlayUntil = 0, lastNote = null;
   const catColor = { synth: '--c-synth', drum: '--c-drum', fx: '--c-fx', midi: '--c-midi', loop: '--c-loop' };
 
@@ -425,6 +645,7 @@
     if (overlay && performance.now() < overlayUntil) right = overlay.text;
     else if (engine && engine.layout === 'punch') right = engine.lastFx !== undefined ? engine.fxNames[engine.lastFx] : (cur.pages[0] || '');
     else if (engine && engine.layout === 'lanes') right = engine.lanes.map((k) => k || '-').join('');
+    else if (engine && engine.status && (engine.layout === 'loops' || lastNote === null)) right = engine.status();
     else if (lastNote !== null) right = engine && engine.layout === 'drums' ? engine.slots[lastNote] : NOTE[lastNote % 12] + (Math.floor(lastNote / 12) - 1);
     else right = cur.pages[0] || '';
     txt(String(right).slice(0, 12), 127, 1, 8, 'right');
@@ -454,6 +675,7 @@
       let state = 'off', c = col;
       if (!engine || engine.layout === 'notes') { const n = padNote(i) % 12; state = n === 0 ? 'root' : [2, 4, 5, 7, 9, 11].includes(n) ? 'scale' : 'off'; }
       else if (engine.layout === 'drums' || engine.layout === 'punch') state = i % 8 < 4 ? 'scale' : 'dark';
+      else if (engine.layout === 'loops') { const k = engine.slotOf(i); if (k < 0) state = 'scale'; else { const st = engine.slotState(k); state = st === 'empty' ? 'dark' : 'root'; c = { rec: '#ff3b30', play: '#34c759', pause: '#f2f2f2', empty: c }[st]; } }
       else if (engine.layout === 'lanes') { const k = engine.lanes[i % 8], need = [7, 5, 3, 2][Math.floor(i / 8)]; state = k === need ? 'root' : 'scale'; }
       pd.dataset.state = state; pd.style.setProperty('--pc', c);
     });
@@ -463,7 +685,8 @@
     const m = MODS.find((x) => x.name === name); if (!m) return;
     audio();
     if (engine) engine.stop();
-    cur = m; lastNote = null; engine = makeEngine(name);
+    cur = m; lastNote = null; engine = makeEngine(name); engine.onChange = () => { paintPads(); drawOLED(); };
+    if (playBtn) playBtn.classList.toggle('on', false);
     for (const k in P) delete P[k];
     knobs.forEach((kn, i) => {
       const k = m.knobs[i];
@@ -474,10 +697,11 @@
       kn.dataset.v = v; kn.querySelector('.mk-l').textContent = k.label;
       const s = semOf(k); kn.dataset.sem = s || '';
       const common = s === 'gain' || s === 'reverb';
-      const modelled = engine.kind === 'euclid' && /^L[1-8]$/.test(k.label) || s && (common || (engine.modelled ? engine.modelled(s) : (HANDLES[engine.kind] || '').split(' ').includes(s)));
+      const modelled = engine.knobModelled ? engine.knobModelled(k) : engine.kind === 'euclid' && /^L[1-8]$/.test(k.label) || s && (common || (engine.modelled ? engine.modelled(s) : (HANDLES[engine.kind] || '').split(' ').includes(s)));
       kn.classList.toggle('unmodelled', !modelled);
       kn.style.setProperty('--v', v);
-      if (s) { P[s] = v; engine.set(s, v, k); }
+      if (engine.knobInit) { const iv = engine.knobInit(k); if (iv != null) { kn.dataset.v = clamp(iv); kn.style.setProperty('--v', clamp(iv)); } }
+      if (engine.knob) engine.knob(k, +kn.dataset.v); else if (s) { P[s] = v; engine.set(s, v, k); }
     });
     document.querySelector('.move-name').textContent = m.name;
     document.querySelector('.move-desc').textContent = m.desc;
@@ -527,7 +751,7 @@
       const text = (k.type === 'int' || k.type === 'enum' || Number.isInteger(k.min) && Number.isInteger(k.max) && k.max - k.min > 1 && k.max - k.min <= 400) ? String(Math.round(real)) : real.toFixed(2);
       const s = kn.dataset.sem;
       overlay = { label: k.label, text, v, modelled: !kn.classList.contains('unmodelled') }; overlayUntil = performance.now() + 1400; touched = i;
-      if (s && engine) { P[s] = v; engine.set(s, v, k); }
+      if (engine && engine.knob) engine.knob(k, v); else if (s && engine) { P[s] = v; engine.set(s, v, k); }
       drawOLED(); setTimeout(drawOLED, 1450);
     };
     kn.addEventListener('pointerdown', (e) => { if (!cur) load(MODS[0].name); kn.setPointerCapture(e.pointerId); y0 = e.clientY; v0 = +kn.dataset.v || 0; e.preventDefault(); });
@@ -558,6 +782,8 @@
     wheel.addEventListener('wheel', (e) => { e.preventDefault(); turn(-Math.sign(e.deltaY) * 28); }, { passive: false });
     wheel.addEventListener('keydown', (e) => { if (e.key === 'ArrowUp' || e.key === 'ArrowRight') { e.preventDefault(); jog(1); } if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') { e.preventDefault(); jog(-1); } });
   }
+  playBtn = $('.mplay');
+  if (playBtn) playBtn.addEventListener('click', () => { if (!cur) load(MODS[0].name); audio(); if (engine && engine.transport) { playBtn.classList.toggle('on', engine.transport()); drawOLED(); } });
   $('.mjog-l').addEventListener('click', () => jog(-1));
   $('.mjog-r').addEventListener('click', () => jog(1));
   $('.moct-d').addEventListener('click', () => { octave = Math.max(-2, octave - 1); paintPads(); });

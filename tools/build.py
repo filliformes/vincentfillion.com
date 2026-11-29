@@ -465,7 +465,7 @@ def page_lab(lang):
       <div class="mv-tracks" aria-hidden="true"><i style="--tc:#ff3b30"></i><i style="--tc:#ffd60a"></i><i style="--tc:#2e9bff"></i><i style="--tc:#a259ff"></i></div>
       <div class="move-pads">{padbtns}</div>
       <div class="mv-right" aria-hidden="true">{''.join('<span class="mround"></span>' for _ in range(8))}</div>
-      <div class="mv-transport" aria-hidden="true"><span class="mround mplay">▶</span><span class="mround">●</span></div>
+      <div class="mv-transport"><button class="mround mplay" type="button" aria-label="play">▶</button><span class="mround" aria-hidden="true">●</span></div>
       <div class="move-steps">{steps}</div>
       <div class="mv-arrows">
         <button class="mbtn mjog-l" type="button" aria-label="previous module">‹</button>

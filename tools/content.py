@@ -443,7 +443,7 @@ MODULES = [
     ("aphex", "synth", "C", {"fr": "Synthé monophonique hybride Korg MS-10/MS-20 : filtres KORG-35/OTA et baie de raccordement.", "en": "Korg MS-10/MS-20 hybrid mono synth: KORG-35/OTA filters and a patchbay."}),
     ("denis", "synth", "C", {"fr": "Synthé West Coast monophonique inspiré du Serge : matrice de modulation bipolaire, oscillateurs complexes.", "en": "Monophonic West Coast synth inspired by Serge: bipolar modulation matrix, complex oscillators."}),
     ("essaim", "synth", "C", {"fr": "Essaim de 32 oscillateurs rythmiques qui se déclenchent eux-mêmes : FM, filtres SVF, gammes.", "en": "A swarm of 32 self-triggering rhythmic oscillators: FM, SVF filters, scale quantization."}),
-    ("dissolver", "synth", "C", {"fr": "Générateur de nappes spectrales : dissout les transitoires en textures ambiantes.", "en": "Spectral pad generator: dissolves transients into evolving ambient textures."}),
+    ("dissolver", "fx", "C", {"fr": "Effet spectral : dissout les attaques de l'entrée en une nappe qui garde son spectre, la retient (Freeze) et la renvoie en écho sombre.", "en": "Spectral effect: dissolves the input's attacks into a pad that keeps its spectrum, holds it (Freeze) and returns it as a dark echo."}),
     ("fizzik", "synth", "C", {"fr": "Synthétiseur à modélisation physique.", "en": "Physical modelling synthesizer."}),
     ("mello", "synth", "C", {"fr": "Émulation de Mellotron : section ruban, plusieurs préamplis, multi-effets intégré.", "en": "Mellotron emulation: tape section, several preamp models, built-in multi-FX."}),
     ("wurl", "synth", "C", {"fr": "Piano électrique Wurlitzer 200A en modélisation physique (port d'OpenWurli).", "en": "Physically modelled Wurlitzer 200A electric piano (OpenWurli port)."}),
