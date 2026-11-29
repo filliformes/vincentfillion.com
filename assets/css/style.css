@@ -422,3 +422,8 @@ a.mention:hover, a.mention:focus-visible { color: var(--accent, #e2401c); text-d
 .cartel { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
 .cartel p { font-size: 15px; line-height: 1.55; }
 .prose .cartel p, .prose .cartel p:first-child { font-size: 15px; line-height: 1.55; max-width: none; }
+/* work galleries: a regular grid, every image the same frame (no more random columns) */
+.gallery { columns: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.gallery figure { margin: 0; }
+.gallery figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+@media (max-width: 700px) { .gallery { grid-template-columns: 1fr; } }

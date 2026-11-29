@@ -211,6 +211,17 @@ PROJECTS = [
                  "en": "Audiovisual composition, digital instrument building, live audiovisual processing."},
         "note": {"fr": "En duo avec <a href=\"https://www.xavierm.ca/\">Xavier Ménard</a>. Résidence avec le Laboratoire de musique contemporaine de Montréal et Codes d'accès.",
                  "en": "A duo with <a href=\"https://www.xavierm.ca/\">Xavier Ménard</a>. Residency with the Laboratoire de musique contemporaine de Montréal and Codes d'accès."},
+        "materials": {"fr": "planche à ressorts, boîte à musique concrète, DEL audio-réactives, projections vidéo",
+                      "en": "spring board, musique concrète box, audio-reactive LEDs, video projection"},
+        # summary of the full presentation text
+        "cartel": [
+            {"fr": "Une performance sur les détresses environnementales et les frustrations de la vie urbaine : gaspillage, lieux contaminés ou abandonnés, pollutions de l’air, sonores et lumineuses causées par les industries et l’étalement urbain.",
+             "en": "A performance about environmental distress and the frustrations of urban life: waste, contaminated or abandoned places, and the air, noise and light pollution caused by industry and urban sprawl."},
+            {"fr": "Le son naît de la planche à ressorts, un instrument inventé par les artistes, entre violoncelle et métallophone : jouée à mains nues, à l’archet et aux mailloches, amplifiée par micros-contacts et spatialisée en multicanal. S’y ajoute une « boîte à musique concrète », entre décor et instrument. Le tout est traité par ordinateur, synthétiseur, iPad et pédales d’effets.",
+             "en": "The sound comes from the spring board, an instrument invented by the artists, somewhere between a cello and a metallophone: played by hand, with bows and mallets, amplified with contact mics and spatialised over many channels. A “musique concrète box”, half set piece, half instrument, joins it. Everything is processed through a computer, a synthesizer, an iPad and effect pedals."},
+            {"fr": "À l’image, des bandes DEL audio-réactives posées sur les instruments rythment la scène, et des projections expérimentales (prises de vues urbaines abstraites, vidéo en direct des ressorts, textures analogiques) traduisent les enjeux environnementaux.",
+             "en": "On the visual side, audio-reactive LED strips on the instruments set the rhythm on stage, and experimental projections (abstract city footage, live video of the springs, analog textures) translate the environmental themes into images."},
+        ],
         "shown": [{"fr": "Suoni Per Il Popolo, Montréal, 12 juin 2019", "en": "Suoni Per Il Popolo, Montréal, June 12, 2019"}],
         "gallery": ["tumultes-visuel", "tumultes-1", "tumultes-6"],
         "photo_credits": {"tumultes-1": "Simon Chioini"},
