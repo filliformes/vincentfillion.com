@@ -150,7 +150,7 @@ def dots(text, tag="h1", cls=""):
 def page_head(title, lede=None, crumb=None):
     c = f'<p class="crumb">{crumb}</p>' if crumb else ""
     l = f'<p class="lede">{lede}</p>' if lede else ""
-    return f'<section class="wrap head">{c}{dots(title)}{l}</section>'
+    return f'<section class="wrap head">{dots(title)}{l}{c}</section>'
 
 
 SENT = __import__("re").compile(r"(?<!dir\.)(?<=[.!?»])\s+(?=[A-ZÀ-ÖØ-Þ«(])")
@@ -457,7 +457,7 @@ def page_about(lang):
     body = "".join(f"<p>{esc(p)}</p>" for p in A["body"][lang])
     title = label("about", lang)
     return head(lang, f"{title.capitalize()} · Vincent Fillion", href("about", lang), href("about", other(lang)), seed="about") \
-        + frame(lang, "about", href("about", other(lang)), fr_en(lang, "né à Montréal, 1994", "born in Montréal, 1994")) + page_head(title) + f"""
+        + frame(lang, "about", href("about", other(lang)), fr_en(lang, "né à Montréal, 1994", "born in Montréal, 1994")) + page_head(title, esc(t(A["lede"], lang))) + f"""
 <section class="wrap block split about">
   <figure class="portrait">{img('bio-live', 'Vincent Fillion', lazy=False, sizes='(min-width: 900px) 30vw, 100vw')}</figure>
   <div><div class="prose">{body}</div><dl class="spec">{facts}</dl></div>

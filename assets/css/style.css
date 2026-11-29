@@ -287,9 +287,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 1100px) { .works-3 { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 860px) { .works-3 { grid-template-columns: repeat(2, 1fr); } .others .other { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .works-3 { grid-template-columns: 1fr; } }
-[data-seed="projects"] .block { padding-block: 18px 24px; }
-[data-seed="music"] .block { padding-block: 24px 32px; }
-[data-seed="projects"] .head { padding-bottom: 14px; }
 .date-row { grid-template-columns: 13.5rem minmax(0, 3fr) minmax(0, 1.15fr) max-content; gap: 16px 24px; }
 .date-row .date { white-space: nowrap; }
 .say.bands { text-align: left; }
@@ -306,8 +303,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 .services dd { max-width: none; }
 
 /* studio: tighter */
-[data-seed="studio"] .head { padding-bottom: 10px; }
-[data-seed="studio"] .block { padding-block: 16px 20px; }
 [data-seed="studio"] .services > div { grid-template-columns: 15rem minmax(0, 1fr); padding: 8px 0; gap: 4px 24px; }
 [data-seed="studio"] .services dt { font-size: 16.5px; }
 [data-seed="studio"] .services dd { font-size: 15px; line-height: 1.45; }
@@ -315,4 +310,16 @@ ul { margin: 0; padding: 0; list-style: none; }
 [data-seed="studio"] .releases-6 { gap: 16px 12px; }
 [data-seed="studio"] .say { font-size: clamp(17px, 1.4vw, 20px); max-width: none; }
 @media (max-width: 560px) { [data-seed="studio"] .services > div { grid-template-columns: 1fr; } }
-.lede { max-width: 82ch; }
+
+/* ------------------------------------------------------------- one header for every page
+   title, signal line, intro, optional back link: same sizes and spacing everywhere */
+.head { padding-top: 92px; padding-bottom: 18px; }
+.head .dots { font-size: clamp(2.6rem, 5vw, 4.8rem); }
+.head .signal { height: 30px; margin-top: 12px; }
+.lede { max-width: 82ch; margin: 12px 0 0; font-size: 16.5px; line-height: 1.5; }
+.head .crumb { margin: 10px 0 0; }
+.block { padding-block: 18px 26px; }
+.head { padding-bottom: 22px; }
+.head + section { padding-top: 0; }
+@media (min-width: 861px) { .head { min-height: 322px; } }
+.lead { margin-top: 0; margin-bottom: 0; }

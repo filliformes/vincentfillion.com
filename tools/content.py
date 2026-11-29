@@ -465,6 +465,7 @@ MODULES = [
 
 # -------------------------------------------------------------------- about
 ABOUT = {
+    "lede": {"fr": "Artiste pluridisciplinaire basé à Montréal.", "en": "Multidisciplinary artist based in Montréal."},
     "facts": [
         ({"fr": "né", "en": "born"}, {"fr": "Montréal, 1994", "en": "Montréal, 1994"}),
         ({"fr": "vit", "en": "lives"}, {"fr": "Montréal", "en": "Montréal"}),
