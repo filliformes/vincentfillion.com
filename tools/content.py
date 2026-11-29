@@ -510,8 +510,8 @@ DATES_UI = {
     "title": {"fr": "dates", "en": "dates"},
     "lede": {"fr": "Performances, présentations, résidences, expositions et diffusions.", "en": "Performances, talks, residencies, exhibitions and screenings."},
     "upcoming": {"fr": "à venir et en cours", "en": "upcoming and ongoing"},
-    "bands": {"fr": "Je joue aussi régulièrement en spectacle avec Le Winston Band.", "en": "I also play shows regularly with Le Winston Band."},
-    "bands_link": {"fr": "dates de Le Winston Band", "en": "Le Winston Band tour dates"},
+    "bands": {"fr": "Je joue aussi régulièrement", "en": "I also play regularly"},
+    "bands_link": {"fr": "en spectacle avec Le Winston Band", "en": "on stage with Le Winston Band"},
 }
 DATES = [
     {"start": "2027-01-27", "title": "Jeu formes·ondes",

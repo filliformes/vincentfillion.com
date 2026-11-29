@@ -216,6 +216,8 @@ def fmt_range(e, lang):
     if not end:
         return fmt_date(s, lang)
     same_month = s[:7] == end[:7]
+    if s[:4] != end[:4]:
+        return f"{fmt_date(s, lang)} {'au' if lang == 'fr' else 'to'} {fmt_date(end, lang)}"
     if lang == "fr":
         if same_month:
             return f"{int(s[8:])}-{fmt_date(end, lang)}"
@@ -262,7 +264,7 @@ def page_dates(lang):
     for y in years:
         sections += f'<section class="wrap dates-sec"><div class="row-head"><h2>{y}</h2></div><ul class="dates">' + \
             "".join(date_row(e, lang) for e in past if e["start"][:4] == y) + "</ul></section>"
-    bands = f"""<section class="wrap block"><p class="say">{esc(t(D['bands'], lang))}
+    bands = f"""<section class="wrap block"><p class="say bands">{esc(t(D['bands'], lang))}
       <a href="https://lewinstonband.com/{'spectacles/' if lang == 'fr' else 'en/home/'}" rel="noopener">{esc(t(D['bands_link'], lang))} ↗</a></p></section>"""
     readout = fr_en(lang, f"{len(past)} dates passées, {len(up)} à venir", f"{len(past)} past dates, {len(up)} upcoming")
     return head(lang, "Dates · Vincent Fillion", href("dates", lang), href("dates", other(lang)), seed="dates") \

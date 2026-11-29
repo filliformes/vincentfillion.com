@@ -284,3 +284,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 560px) { .works-3 { grid-template-columns: 1fr; } }
 [data-seed="projects"] .block { padding-block: 18px 24px; }
 [data-seed="projects"] .head { padding-bottom: 14px; }
+.date-row { grid-template-columns: 13.5rem minmax(0, 3fr) minmax(0, 1.15fr) max-content; gap: 16px 24px; }
+.date-row .date { white-space: nowrap; }
+.say.bands { text-align: left; }
+@media (max-width: 860px) { .date-row { grid-template-columns: 1fr; } }
