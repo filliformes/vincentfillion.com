@@ -34,6 +34,7 @@ JOBS = {
     "quebecoiseries":  ("assets/img/quebecoiseries.png", 250),
     # added 2026-11-29: live photo + images pulled from the 2026 press kit PDF
     "bio-live":        ("Fichiers du site/live-bw.jpg", 1400),
+    "kamouropsie":     ("Fichiers du site/sat/s02-image5.jpg", 1400),   # photo: Léane Tremblay (SAT deck 2026)
     "ensemble-osc":    ("Fichiers du site/presse/p03-1.jpg", 1200),
     "ensemble-live":   ("Fichiers du site/presse/p11-1.jpg", 1800),
     "tumultes-visuel": ("Fichiers du site/presse/p02-0.jpg", 1600),

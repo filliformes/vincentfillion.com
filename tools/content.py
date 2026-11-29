@@ -61,7 +61,7 @@ HOME = {
         "fr": "Vincent Fillion est un artiste pluridisciplinaire basé à Montréal. Membre des groupes Le Winston Band, possibles et pas de signal, il conçoit aussi des instruments et effets audiovisuels sous le nom de Filliformes.",
         "en": "Vincent Fillion is a multidisciplinary artist based in Montréal. A member of Le Winston Band, possibles and pas de signal, he also designs audiovisual instruments and effects under the name Filliformes.",
     },
-    "featured": ["octocosme", "tumultes", "ensemble", "corollaire"],
+    "featured": ["octocosme", "tumultes", "kamouropsie", "corollaire"],
     "now_title": {"fr": "dates", "en": "dates"},
     "now": [
         ("11.2026", {"fr": "Palinopsia v1.3.4, mon instrument visuel joué en OSC.", "en": "Palinopsia v1.3.4, my OSC-played visual instrument."}, "https://github.com/filliformes/palinopsia"),
@@ -91,7 +91,8 @@ PROJECTS = [
         "press": [("Pointe-à-Callière", "https://pacmusee.qc.ca/fr/expositions/detail/grece-des-heros-temps-de-troie/"), ("Méduse Audio", "https://meduseaudio.com/")],
     },
     {
-        "id": "kamouropsie", "title": "KAMOUROPSIE", "year": "2026", "img": None,
+        "id": "kamouropsie", "title": "KAMOUROPSIE", "year": "2026", "img": "kamouropsie",
+        "credit": {"fr": "photo : Léane Tremblay", "en": "photo: Léane Tremblay"},
         "format": {"fr": "installation audiovisuelle : mur sonore et projection circulaire", "en": "audiovisual installation: a sound wall and a circular projection"},
         "text": {"fr": "Présentée à l'AN IN 5, au Centre d'art de Kamouraska.", "en": "Shown at AN IN 5, Centre d'art de Kamouraska."},
         "shown": [{"fr": "AN IN 5, Kamouraska, 16 au 25 octobre 2026", "en": "AN IN 5, Kamouraska, October 16-25, 2026"}],

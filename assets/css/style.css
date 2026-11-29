@@ -263,3 +263,4 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .dates-sec { padding-block: 10px 18px; }
 .dates-sec .row-head { margin-bottom: 4px; }
+.lead figcaption { margin-top: 8px; font-family: var(--mono); font-size: 12px; color: var(--mute); }
