@@ -413,3 +413,4 @@ ul { margin: 0; padding: 0; list-style: none; }
 .ctx { display: block; margin-top: 3px; font-size: 14px; line-height: 1.45; color: var(--mute); font-style: normal; text-align: left; }
 .date-row .note { font-style: normal; }
 [data-seed="studio"] .services dd { color: var(--fg); }
+.lead img { object-position: var(--focus, 50% 50%); }

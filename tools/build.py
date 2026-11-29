@@ -374,7 +374,7 @@ def page_project(p, lang):
     return head(lang, f"{p['title']} · Vincent Fillion", proj_href(pid), proj_href(pid), desc=t(p["format"], lang), seed=pid) \
         + frame(lang, "projects", proj_href(pid), readout) \
         + page_head(p["title"], f"{esc(t(p['year'], lang))}, {esc(t(p['format'], lang))}", crumb) + f"""
-<figure class="wrap lead">{img(lead, p['title'], lazy=False, full=True)}{f'<figcaption>{esc(t(p["credit"], lang))}</figcaption>' if p.get("credit") else ''}</figure>
+<figure class="wrap lead"{f' style="--focus:{p["focus"]}"' if p.get("focus") else ''}>{img(lead, p['title'], lazy=False, full=True)}{f'<figcaption>{esc(t(p["credit"], lang))}</figcaption>' if p.get("credit") else ''}</figure>
 <section class="wrap block split"><dl class="spec">{spec}</dl><div class="prose">{body}</div></section>
 {gallery}{credits}{press_html}
 """ + footer(lang)

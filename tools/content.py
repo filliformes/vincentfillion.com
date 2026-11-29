@@ -121,7 +121,7 @@ PROJECTS = [
         "link": "https://github.com/filliformes/kamouropsie",
     },
     {
-        "id": "cosmes", "title": "COSME[S]", "year": "2026", "img": "cosmes-wave",
+        "id": "cosmes", "title": "COSME[S]", "year": "2026", "img": "cosmes", "focus": "50% 22%",
         "format": {"fr": "performance audiovisuelle", "en": "audiovisual performance"},
         "text": {"fr": "Une performance audiovisuelle autour d'OCTOCOSM[E] et de datacomposa, un logiciel de composition OSC.",
                  "en": "An audiovisual performance around OCTOCOSM[E] and datacomposa, an OSC composition tool."},
