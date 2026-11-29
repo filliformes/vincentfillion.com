@@ -336,7 +336,9 @@ def page_project(p, lang):
     gallery = ""
     if gallery_keys:
         gallery = '<section class="wrap gallery">' + "".join(
-            f'<figure>{img(g, p["title"], sizes="(min-width: 900px) 33vw, 100vw")}</figure>' for g in gallery_keys) + "</section>"
+            f'<figure>{img(g, p["title"], sizes="(min-width: 900px) 33vw, 100vw")}'
+            + (f'<figcaption>{fr_en(lang, "photo : ", "photo: ")}{esc(p["photo_credits"][g])}</figcaption>' if g in p.get("photo_credits", {}) else "")
+            + '</figure>' for g in gallery_keys) + "</section>"
     crumb = f'<a href="{href("projects", lang)}">← {C.UI["back_projects"][lang]}</a>'
     readout = f"{esc(p['title'])}, {esc(t(p['year'], lang))}"
     return head(lang, f"{p['title']} · Vincent Fillion", proj_href(pid), proj_href(pid), desc=t(p["format"], lang), seed=pid) \

@@ -153,6 +153,7 @@ PROJECTS = [
                  "en": "A duo with <a href=\"https://www.xavierm.ca/\">Xavier Ménard</a>. Audiovisual composition, digital instrument building, live audiovisual processing. Residency with the Laboratoire de musique contemporaine de Montréal and Codes d'accès."},
         "shown": [{"fr": "Suoni Per Il Popolo, Montréal, 12 juin 2019", "en": "Suoni Per Il Popolo, Montréal, June 12, 2019"}],
         "gallery": ["tumultes-visuel", "tumultes-1", "tumultes-6"],
+        "photo_credits": {"tumultes-1": "Simon Chioini"},
         "press": [("Codes d'accès", "https://codesdacces.org/evenement/tumultes/?portfolioCats=29"), ("Francis Lecavalier", "https://francislecavalier.com/portfolio/tumultes/")],
     },
     {
