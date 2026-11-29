@@ -288,3 +288,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 .date-row .date { white-space: nowrap; }
 .say.bands { text-align: left; }
 @media (max-width: 860px) { .date-row { grid-template-columns: 1fr; } }
+/* every row shares the same columns, so venues line up */
+.date-row { grid-template-columns: 13.5rem minmax(0, 1fr) 17rem 10rem; }
+.date-row .where { text-align: left; }
+.date-row .links { justify-content: flex-end; }
+@media (max-width: 860px) { .date-row { grid-template-columns: 1fr; } .date-row .links { justify-content: flex-start; } }
