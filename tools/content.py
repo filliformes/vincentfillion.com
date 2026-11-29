@@ -32,7 +32,7 @@ PAGES = [
 ]
 
 ROLES = {
-    "fr": ["musicien", "ingé son", "mixage + mastering", "vj", "dév créatif", "artiste audiovisuel"],
+    "fr": ["musicien", "ingé son", "mixage + matriçage", "vj", "dév créatif", "artiste audiovisuel"],
     "en": ["musician", "sound engineer", "mixing + mastering", "vj", "creative dev", "audiovisual artist"],
 }
 
@@ -42,8 +42,8 @@ UI = {
     "theme": {"fr": "Jour / nuit", "en": "Day / night"},
     "lang_switch": {"fr": "English", "en": "Français"},
     "footer_note": {
-        "fr": "Fait main à Montréal. Aucun traqueur, aucun témoin, aucune plateforme. Hébergé gratuitement, code ouvert.",
-        "en": "Handmade in Montréal. No trackers, no cookies, no platform. Free hosting, open code.",
+        "fr": "Fait main à Montréal, sans Wix. Aucun traqueur publicitaire, aucun témoin. Hébergé gratuitement, code ouvert.",
+        "en": "Handmade in Montréal, no Wix. No ad trackers, no cookies. Free hosting, open code.",
     },
     "colophon": {
         "fr": "Caractères : Switzer (Fontshare) + JetBrains Mono. Couleurs prélevées sur la console d'OCTOCOSM[E].",
@@ -57,13 +57,13 @@ UI = {
 }
 
 META_DESC = {
-    "fr": "Vincent Fillion — artiste audiovisuel, musicien, ingénieur de mixage et de mastering, VJ et développeur créatif à Montréal.",
-    "en": "Vincent Fillion — audiovisual artist, musician, mixing and mastering engineer, VJ and creative developer in Montréal.",
+    "fr": "Vincent Fillion, artiste audiovisuel et artiste-luthier à Montréal : musique, mixage, matriçage, VJ et développement créatif.",
+    "en": "Vincent Fillion, audiovisual artist and instrument builder in Montréal: music, mixing, mastering, VJ and creative development.",
 }
 
 # ------------------------------------------------------------------ home page
 HOME = {
-    "title": {"fr": "Vincent Fillion — son, image, instruments", "en": "Vincent Fillion — sound, image, instruments"},
+    "title": {"fr": "Vincent Fillion · son, image, instruments", "en": "Vincent Fillion · sound, image, instruments"},
     "tagline": {
         "fr": "Je fais du son, de l'image et les instruments pour les jouer.",
         "en": "I make sound, images, and the instruments to play them.",
@@ -84,8 +84,8 @@ HOME = {
          "en": "<b>Palinopsia</b> v1.3.4 is out: my OSC-played visual instrument, dome-ready."},
         {"fr": "<b>Attention, c'est chaud !</b> de Le Winston Band est nommé à l'ADISQ 2026. Écoutez-le dans <a href=\"musique.html\">musique</a>.",
          "en": "<b>Attention, c'est chaud !</b> by Le Winston Band is nominated at the 2026 ADISQ. Listen in <a href=\"music.html\">music</a>."},
-        {"fr": "Plus de 25 instruments et effets libres pour l'Ableton Move. Essayez-les dans le <a href=\"labo.html\">labo</a>.",
-         "en": "Over 25 free instruments and effects for Ableton Move. Try them in the <a href=\"lab.html\">lab</a>."},
+        {"fr": "25 instruments et effets libres pour l'Ableton Move. Essayez-les dans le <a href=\"labo.html\">labo</a>.",
+         "en": "25 free instruments and effects for Ableton Move. Try them in the <a href=\"lab.html\">lab</a>."},
     ],
     "index_blurb": {
         "projects": {"fr": "installations, performances, vidéomusique", "en": "installations, performances, videomusic"},
@@ -104,8 +104,8 @@ PROJECTS = [
     {
         "id": "impressions", "title": "IMPRESSION[S]", "year": {"fr": "en cours", "en": "ongoing"}, "img": None,
         "format": {"fr": "recherche-création, maîtrise (UdeM)", "en": "research-creation, master's (UdeM)"},
-        "text": {"fr": "Trois instruments disposés autour d'un cercle de rétroprojection. Un écosystème de performance qui relie Pandore, dataFLOU et Palinopsia. Maîtrise en composition et création sonore sous la direction de Myriam Boucher (2025-2027).",
-                 "en": "Three instruments set around a rear-projection circle. A performance ecosystem tying together Pandore, dataFLOU and Palinopsia. Master's in composition and sound creation, supervised by Myriam Boucher (2025-2027)."},
+        "text": {"fr": "Installation performative : trois instruments (RES, PHASMA, ESSAIM) s'écoutent sur un réseau fermé, autour d'un cercle de rétroprojection. Le public n'en perçoit que des impressions. Lumière et projection : Palinopsia. Œuvre finale de ma maîtrise en composition et création sonore (dir. Myriam Boucher), performance publique en avril 2027.",
+                 "en": "A performative installation: three instruments (RES, PHASMA, ESSAIM) listen to each other on a closed network, around a rear-projection circle. The audience only gets impressions of it. Light and projection: Palinopsia. Final work of my master's in composition and sound creation (supervised by Myriam Boucher), public performance in April 2027."},
         "link": "https://github.com/filliformes/impressions",
     },
     {
@@ -197,7 +197,7 @@ PROJECTS = [
 
 # ------------------------------------------------------------ octocosme page
 OCTOCOSME = {
-    "subtitle": {"fr": "instrument-installation audiovisuel immersif — 2024", "en": "immersive audiovisual instrument-installation — 2024"},
+    "subtitle": {"fr": "instrument-installation audiovisuel immersif, 2024", "en": "immersive audiovisual instrument-installation, 2024"},
     "meta": [
         ({"fr": "année", "en": "year"}, "2024"),
         ({"fr": "première", "en": "premiere"}, {"fr": "25e Mois Multi, Québec, 1er au 11 février 2024", "en": "25th Mois Multi, Québec City, February 1-11, 2024"}),
@@ -234,7 +234,7 @@ OCTOCOSME = {
     "press_title": {"fr": "presse", "en": "press"},
     "press": [
         ("XN Québec", "Jam 360 : l'OCTOCOSM[E], un instrument-installation inventé", "https://www.xnquebec.co/lesnouvelles/jam-360-loctocosme-un-instrument-installation-invente/"),
-        ("Mois Multi", "OCTOCOSM[E] — Mois Multi 2024", "https://moismulti.org/programmation/octocosme/"),
+        ("Mois Multi", "OCTOCOSM[E], Mois Multi 2024", "https://moismulti.org/programmation/octocosme/"),
         ("Fisheye Immersive", "En février, le Mois Multi fait de Québec la capitale de l'immersif", "https://fisheyeimmersive.com/article/en-fevrier-le-mois-multi-fait-de-quebec-la-capitale-de-limmersif/"),
         ("Le Soleil", "Cinq expositions à découvrir cette année", "https://www.lesoleil.com/arts/arts-visuels/expositions/2024/01/17/cinq-expositions-a-decouvrir-cette-annee-6ZNQBIJ5X5FDZGWSTJQ7QWNM44/"),
         ("Mon Saint-Roch", "Le retour du Mois Multi", "https://monsaintroch.com/2024/le-retour-du-mois-multi/"),
@@ -325,25 +325,25 @@ MUSIC = {
 # ------------------------------------------------------------------ studio
 STUDIO = {
     "intro": {
-        "fr": "Un studio, pas une usine. Je travaille surtout avec des artistes indépendant·e·s et des projets autoproduits, du premier démo à la projection en salle.",
-        "en": "A studio, not a factory. I mostly work with independent artists and self-released projects, from first demo to the projection room.",
+        "fr": "Un studio, pas une usine. Je travaille surtout avec des artistes indépendant·e·s et des projets autoproduits.",
+        "en": "A studio, not a factory. I mostly work with independent artists and self-released projects.",
     },
     "services": [
         ("mix", {"fr": "Mixage", "en": "Mixing"},
-         {"fr": "Pop, rock, trip-hop, post-hardcore, expérimental. Un mix qui sert la chanson et garde ses aspérités.",
-          "en": "Pop, rock, trip-hop, post-hardcore, experimental. A mix that serves the song and keeps its rough edges."}),
+         {"fr": "pas de signal, possibles, Punir les corps, Folaube, Tribunal. Un mix qui sert la chanson et garde ses aspérités.",
+          "en": "pas de signal, possibles, Punir les corps, Folaube, Tribunal. A mix that serves the song and keeps its rough edges."}),
         ("master", {"fr": "Matriçage", "en": "Mastering"},
-         {"fr": "Pour le vinyle, la cassette et les plateformes. Fort quand il le faut, dynamique tout le temps.",
-          "en": "For vinyl, cassette and streaming. Loud when it should be, dynamic all the time."}),
+         {"fr": "pas de signal, Couleur Dauphin, Folaube, Tribunal, VAPEUR. Fort quand il le faut, sans écraser la dynamique.",
+          "en": "pas de signal, Couleur Dauphin, Folaube, Tribunal, VAPEUR. Loud when it should be, without crushing the dynamics."}),
         ("prod", {"fr": "Réalisation", "en": "Production"},
-         {"fr": "Réalisation d'albums, arrangements, enregistrement, batterie et programmation.",
-          "en": "Album production, arrangements, recording, drums and programming."}),
+         {"fr": "Réalisation d'albums, arrangements et enregistrement : Le Winston Band, pas de signal, possibles.",
+          "en": "Album production, arrangements and recording: Le Winston Band, pas de signal, possibles."}),
         ("sound", {"fr": "Conception sonore", "en": "Sound design"},
-         {"fr": "Pour le théâtre, l'installation, la vidéo et le multicanal.",
-          "en": "For theatre, installation, video and multichannel."}),
+         {"fr": "Pour le théâtre (Jamais dire jamais, Ta vie danse floue), l'installation, la vidéo et le multicanal.",
+          "en": "For theatre (Jamais dire jamais, Ta vie danse floue), installation, video and multichannel."}),
         ("vj", {"fr": "VJ et visuels live", "en": "VJ and live visuals"},
-         {"fr": "Visuels joués en direct avec mes propres instruments (Palinopsia), synchronisés à la musique par OSC et Ableton Link. Dôme bienvenu.",
-          "en": "Live-played visuals with my own instruments (Palinopsia), synced to the music over OSC and Ableton Link. Domes welcome."}),
+         {"fr": "Visuels joués en direct avec mon propre instrument, Palinopsia, synchronisés à la musique par OSC et Ableton Link. Projection en dôme possible.",
+          "en": "Visuals played live on my own instrument, Palinopsia, synced to the music over OSC and Ableton Link. Dome projection possible."}),
         ("dev", {"fr": "Développement créatif", "en": "Creative development"},
          {"fr": "Instruments, installations interactives et outils sur mesure : C/C++, DSP, WebGL, Electron, Max, Pure Data.",
           "en": "Instruments, interactive installations and custom tools: C/C++, DSP, WebGL, Electron, Max, Pure Data."}),
@@ -360,8 +360,8 @@ STUDIO = {
 # --------------------------------------------------------------------- lab
 LAB = {
     "intro": {
-        "fr": "Je construis mes propres instruments, et je les donne. Tout est libre et sur GitHub. Appuyez sur les pads pour entendre le caractère de chaque module de l'Ableton Move (des esquisses jouées dans votre navigateur, pas les vrais moteurs).",
-        "en": "I build my own instruments, and give them away. Everything is open source and on GitHub. Press the pads to hear each Ableton Move module's character (sketches played in your browser, not the real engines).",
+        "fr": "Je construis mes propres instruments et je les partage : tout est libre (open-source) et sur GitHub. Appuyez sur les pads pour entendre le caractère de chaque module pour l'Ableton Move (des esquisses jouées dans votre navigateur, pas les vrais moteurs).",
+        "en": "I build my own instruments and share them: everything is open source and on GitHub. Press the pads to hear each Ableton Move module's character (sketches played in your browser, not the real engines).",
     },
     "instruments_title": {"fr": "instruments", "en": "instruments"},
     "pads_title": {"fr": "modules pour l'Ableton Move (Schwung)", "en": "Ableton Move modules (Schwung)"},
@@ -382,14 +382,14 @@ INSTRUMENTS = [
     {
         "name": "Palinopsia", "tag": "v1.3.4", "repo": "palinopsia",
         "stack": "Electron · React · WebGL2 · ISF · OSC",
-        "text": {"fr": "Instrument visuel joué en OSC : compositeur à quatre couches de shaders ISF, des dizaines de générateurs et d'effets, sortie NDI/Spout/Syphon, prêt pour le dôme. Le frère visuel de Pandore et dataFLOU.",
-                 "en": "An OSC-played visual instrument: a four-layer ISF shader compositor with dozens of generators and effects, NDI/Spout/Syphon out, dome-ready. The visual sibling of Pandore and dataFLOU."},
+        "text": {"fr": "Instrument visuel joué en OSC : compositeur à quatre couches de shaders ISF, des dizaines de générateurs et d'effets, sortie NDI/Spout/Syphon, prêt pour le dôme. Le pendant visuel de pandore et de dataFLOU.",
+                 "en": "An OSC-played visual instrument: a four-layer ISF shader compositor with dozens of generators and effects, NDI/Spout/Syphon out, dome-ready. The visual counterpart of pandore and dataFLOU."},
     },
     {
-        "name": "Pandore", "tag": "hardware", "repo": "pandore",
+        "name": "pandore", "tag": "hardware", "repo": "pandore",
         "stack": "LattePanda Mu · C · Linux",
-        "text": {"fr": "Plateforme libre de prototypage d'instruments audionumériques, basée sur le LattePanda Mu.",
-                 "en": "An open-source platform for prototyping digital audio instruments, built on the LattePanda Mu."},
+        "text": {"fr": "Plateforme libre de prototypage d'instruments audionumériques autour du LattePanda Mu, conçue en résidence chez Artificiel.",
+                 "en": "An open-source platform for prototyping digital audio instruments around the LattePanda Mu, designed in residency at Artificiel."},
     },
     {
         "name": "dataFLOU", "tag": "compositor", "repo": "datacomposa",
@@ -452,15 +452,15 @@ ABOUT = {
     "body": {
         "fr": [
             "La démarche multidisciplinaire de Vincent Fillion prend racine dans la musique pop et rock. Grâce à un baccalauréat en musiques numériques à l'Université de Montréal achevé en 2018, il se plonge dans l'art sonore, l'expérimental et l'audiovisuel. Il y développe une avidité pour la démocratisation des pratiques liées aux arts technologiques.",
-            "La notion de simplexité audiovisuelle est intimement liée à son corpus d'œuvres, qui comprend pièces acousmatiques, vidéomusique, performance audiovisuelle et installations. En découle un besoin d'inventer de nouveaux moyens d'expression expérimentaux dénués de la pression de performance qu'implique la pratique d'un instrument de musique traditionnel. À travers ce parcours, il développe une expertise en logiciels libres, électronique et programmation créative.",
-            "Son travail a été présenté dans plusieurs festivals internationaux (Allemagne, États-Unis, Royaume-Uni, Canada). Il travaille maintenant à poursuivre cette démarche en installation, performance et conception audiovisuelle.",
-            "Aujourd'hui, il partage son temps entre le studio (mixage, matriçage, réalisation), la scène (plus de 600 spectacles avec Le Winston Band, VJ, performance audiovisuelle) et l'atelier, où il conçoit des instruments libres : Palinopsia, Pandore, dataFLOU et une famille de modules pour l'Ableton Move. Il poursuit une maîtrise en composition et création sonore à l'Université de Montréal.",
+            "La notion de simplexité audiovisuelle est intimement liée à son corpus d'œuvres, qui comprend pièces acousmatiques, vidéomusique, performance audiovisuelle et installations. En découle un besoin d'inventer de nouveaux moyens d'expression expérimentaux dénués de la pression de performance qu'implique la pratique d'un instrument de musique traditionnel. À travers ce parcours, il développe une expertise en logiciels libres, en électronique et en programmation créative.",
+            "Son travail a été présenté dans plusieurs festivals internationaux (Allemagne, États-Unis, Royaume-Uni, Canada). Il poursuit aujourd'hui cette démarche en installation, en performance et en conception audiovisuelle.",
+            "Il partage son temps entre le studio (mixage, matriçage, réalisation), la scène (plus de 600 spectacles avec Le Winston Band, VJ, performance audiovisuelle) et l'atelier d'artiste-luthier, où il conçoit des instruments libres : Palinopsia, pandore, dataFLOU et une famille de modules pour l'Ableton Move. Il fait une maîtrise en composition et création sonore à l'Université de Montréal (dir. Myriam Boucher) et est en stage et en résidence chez Artificiel.",
         ],
         "en": [
             "Vincent Fillion's multidisciplinary practice is rooted in pop and rock. After a bachelor's degree in digital music at the Université de Montréal, completed in 2018, he immersed himself in sound art, experimental music and audiovisual work, and developed a hunger for democratizing technological art practices.",
             "The notion of audiovisual simplexity runs through his body of work, which spans acousmatic pieces, videomusic, audiovisual performance and installations. From it comes a need to invent new experimental means of expression, free from the performance pressure that comes with playing a traditional instrument. Along the way, he built expertise in free software, electronics and creative coding.",
             "His work has been presented at international festivals in Germany, the United States, the United Kingdom and Canada. He continues this path through installation, performance and audiovisual design.",
-            "Today he splits his time between the studio (mixing, mastering, production), the stage (over 600 shows with Le Winston Band, VJ, audiovisual performance) and the workshop, where he designs free instruments: Palinopsia, Pandore, dataFLOU and a family of modules for Ableton Move. He is pursuing a master's in composition and sound creation at the Université de Montréal.",
+            "He splits his time between the studio (mixing, mastering, production), the stage (over 600 shows with Le Winston Band, VJ, audiovisual performance) and the instrument-building workshop, where he designs free instruments: Palinopsia, pandore, dataFLOU and a family of modules for Ableton Move. He is doing a master's in composition and sound creation at the Université de Montréal (supervised by Myriam Boucher) and is an intern and artist in residence at Artificiel.",
         ],
     },
 }
@@ -468,8 +468,8 @@ ABOUT = {
 # ------------------------------------------------------------------ contact
 CONTACT = {
     "intro": {
-        "fr": "Pour un mix, un master, une réalisation, un VJ, un instrument ou juste une question : écrivez-moi.",
-        "en": "For a mix, a master, a production, a VJ set, an instrument or just a question: write me.",
+        "fr": "Mixage, matriçage, réalisation, VJ, instrument sur mesure ou simple question : écrivez-moi.",
+        "en": "Mixing, mastering, production, VJ, a custom instrument or just a question: write me.",
     },
     "copy": {"fr": "copier", "en": "copy"},
     "copied": {"fr": "copié ✓", "en": "copied ✓"},
@@ -484,7 +484,7 @@ CONTACT = {
     "f_send": {"fr": "ouvrir dans mon courriel →", "en": "open in my email →"},
     "types": {
         # same order as STUDIO["services"] so studio cards can preselect the type
-        "fr": ["mixage", "mastering", "réalisation", "conception sonore", "vj / visuels", "développement", "diffusion / programmation", "autre"],
+        "fr": ["mixage", "matriçage", "réalisation", "conception sonore", "vj / visuels", "développement", "diffusion / programmation", "autre"],
         "en": ["mixing", "mastering", "production", "sound design", "vj / visuals", "development", "presenting / booking", "other"],
     },
     "elsewhere": {"fr": "ailleurs", "en": "elsewhere"},

@@ -248,12 +248,12 @@ def page_projects(lang):
     <summary{data_img}><span class="n mono">{i:02d}</span><span class="row-t">{esc(title)}</span><span class="row-f">{esc(fmt)}</span><span class="row-y mono">{esc(year)}</span><span class="plus" aria-hidden="true"></span></summary>
     <div class="row-body">{media}<div class="row-text"><p>{t(p['text'], lang)}</p>{shown}{gallery}{press}{more}</div></div>
   </details>""")
-    title = ("Projets" if lang == "fr" else "Projects") + " — Vincent Fillion"
+    title = ("Projets" if lang == "fr" else "Projects") + " · Vincent Fillion"
     return head(lang, "projects", title) + header(lang, "projects") + f"""
 <section class="wrap page-head">
   {section_label('01', label('projects', lang))}
   <h1 class="display">{'art sonore, installation, performance, vidéomusique' if lang == 'fr' else 'sound art, installation, performance, videomusic'}</h1>
-  <p class="lede mono">2018 — {YEAR}</p>
+  <p class="lede mono">2017-{YEAR}</p>
 </section>
 <section class="wrap rows">
   {''.join(rows)}
@@ -268,7 +268,7 @@ def page_octocosme(lang):
     body = "".join(f"<p>{esc(p)}</p>" for p in O["body"][lang])
     credits = "".join(f"<li><b>{esc(n)}</b><span>{esc(t(r, lang))}</span></li>" for n, r in O["credits"])
     gallery = "".join(f'<figure class="g-item">{img(g, "OCTOCOSM[E]", sizes="(min-width: 900px) 50vw, 100vw")}</figure>' for g in O["gallery"])
-    return head(lang, "octocosme", "OCTOCOSM[E] — Vincent Fillion", t(O["subtitle"], lang)) + header(lang, "octocosme") + f"""
+    return head(lang, "octocosme", "OCTOCOSM[E] · Vincent Fillion", t(O["subtitle"], lang)) + header(lang, "octocosme") + f"""
 <section class="wrap page-head">
   <p class="label"><a href="{href('projects', lang)}">{C.UI['back_projects'][lang]}</a></p>
   <h1 class="display xl">OCTOCOSM[E]</h1>
@@ -304,7 +304,7 @@ def release_card(r, lang, n, small=False):
     listen = C.UI["listen"][lang]
     return f"""<article class="rel{' rel-sm' if small else ''}" data-album="{r['album']}">
       <div class="cover">
-        <img src="{cover}" alt="{esc(r['artist'])} — {esc(r['title'])}" loading="lazy" decoding="async" width="700" height="700">
+        <img src="{cover}" alt="{esc(r['artist'])}, {esc(r['title'])}" loading="lazy" decoding="async" width="700" height="700">
         <button class="cover-play mono" type="button" aria-label="{listen} : {esc(r['artist'])}, {esc(r['title'])}"><span aria-hidden="true">▶</span> {listen}</button>
       </div>
       <p class="rel-meta mono"><span>{n:02d}</span><span>{meta}</span></p>
@@ -334,7 +334,7 @@ def page_music(lang):
     <div class="group-head"><h2 class="h2">{ttl}</h2>{role}</div>
     <div class="releases">{''.join(cards)}</div>
   </section>""")
-    title = ("Musique" if lang == "fr" else "Music") + " — Vincent Fillion"
+    title = ("Musique" if lang == "fr" else "Music") + " · Vincent Fillion"
     return head(lang, "music", title) + header(lang, "music") + f"""
 <section class="wrap page-head">
   {section_label('02', label('music', lang))}
@@ -362,7 +362,7 @@ def page_studio(lang):
       <p>{esc(t(text, lang))}</p>
       <span class="module-led" aria-hidden="true"></span>
     </a>""")
-    title = "Studio — Vincent Fillion"
+    title = "Studio · Vincent Fillion"
     return head(lang, "studio", title) + header(lang, "studio") + f"""
 <section class="wrap page-head">
   {section_label('03', 'studio')}
@@ -409,7 +409,7 @@ def page_lab(lang):
         f'<td><span class="dot" style="--kc:var({CAT_VAR[cat]})"></span>{esc(t(L["cats"][cat], lang))}</td>'
         f'<td class="mono">{code}</td><td>{esc(t(desc, lang))}</td></tr>'
         for name, cat, code, desc in C.MODULES)
-    title = ("Labo" if lang == "fr" else "Lab") + " — Vincent Fillion"
+    title = ("Labo" if lang == "fr" else "Lab") + " · Vincent Fillion"
     return head(lang, "lab", title) + header(lang, "lab") + f"""
 <section class="wrap page-head">
   {section_label('04', label('lab', lang))}
@@ -454,7 +454,7 @@ def page_about(lang):
     A = C.ABOUT
     facts = "".join(f"<div><dt>{esc(t(k, lang))}</dt><dd>{esc(t(v, lang))}</dd></div>" for k, v in A["facts"])
     body = "".join(f"<p>{esc(p)}</p>" for p in A["body"][lang])
-    title = ("Bio" if lang == "fr" else "About") + " — Vincent Fillion"
+    title = ("Bio" if lang == "fr" else "About") + " · Vincent Fillion"
     return head(lang, "about", title) + header(lang, "about") + f"""
 <section class="wrap page-head">
   {section_label('05', label('about', lang))}
@@ -477,7 +477,7 @@ def page_contact(lang):
     K = C.CONTACT
     opts = "".join(f'<option value="{i}">{esc(o)}</option>' for i, o in enumerate(K["types"][lang]))
     social = "".join(f'<li><a href="{u}" rel="me noopener">{n} ↗</a></li>' for n, u in C.SITE["social"])
-    title = "Contact — Vincent Fillion"
+    title = "Contact · Vincent Fillion"
     return head(lang, "contact", title) + header(lang, "contact") + f"""
 <section class="wrap page-head">
   {section_label('06', 'contact')}
@@ -538,7 +538,7 @@ location.replace((l==='en'?'en':'fr')+'/'+location.search+location.hash)})()</sc
 """, encoding="utf-8")
 
     (ROOT / "404.html").write_text("""<!doctype html><html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>404 — Vincent Fillion</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>404 · Vincent Fillion</title>
 <link rel="stylesheet" href="/assets/css/style.css"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <script>(function(){try{var t=localStorage.getItem('vf-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}})()</script>
 </head><body><main class="wrap page-head nf">
