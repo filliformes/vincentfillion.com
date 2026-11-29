@@ -184,7 +184,7 @@ PROJECTS = [
         "press": [("Quartier Libre", "http://quartierlibre.ca/laudiovisuel-montrelais-celebre-outre-atlantique/")],
     },
     {
-        "id": "quebecoiseries", "title": "QUÉBÉCOISERIES", "year": "2018", "img": "quebecoiseries",
+        "id": "quebecoiseries", "title": "QUÉBÉCOISERIES", "year": "2018", "img": "quebecoiseries-wave",
         "format": {"fr": "pièce acousmatique stéréo, 9:15", "en": "stereo acousmatic piece, 9:15"},
         "text": {"fr": "La nostalgie comme matériau de base ; l'échantillonnage comme technique ; le traitement comme enrobage. Pour « faire du neuf avec du vieux ». 4e prix, Jeu de temps / Times Play (JTTP) 2018.",
                  "en": "Nostalgia as raw material; sampling as technique; processing as coating. To “make new out of old”. 4th prize, Jeu de temps / Times Play (JTTP) 2018."},
