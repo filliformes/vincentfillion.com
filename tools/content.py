@@ -223,8 +223,9 @@ PROJECTS = [
              "en": "On the visual side, audio-reactive LED strips on the instruments set the rhythm on stage, and experimental projections (abstract city footage, live video of the springs, analog textures) translate the environmental themes into images."},
         ],
         "shown": [{"fr": "Suoni Per Il Popolo, Montréal, 12 juin 2019", "en": "Suoni Per Il Popolo, Montréal, June 12, 2019"}],
-        "gallery": ["tumultes-visuel", "tumultes-1", "tumultes-6"],
-        "photo_credits": {"tumultes-1": "Simon Chioini"},
+        "credit": {"fr": "photo : Jonathan Goulet", "en": "photo: Jonathan Goulet"},
+        "gallery": ["tumultes-visuel", "tumultes-1", "tumultes-boite", "tumultes-6"],
+        "photo_credits": {"tumultes-visuel": "Jonathan Goulet", "tumultes-1": "Jonathan Goulet", "tumultes-boite": "Jonathan Goulet", "tumultes-6": "Jonathan Goulet"},
         "press": [("Codes d'accès", "https://codesdacces.org/evenement/tumultes/?portfolioCats=29"), ("Francis Lecavalier", "https://francislecavalier.com/portfolio/tumultes/")],
     },
     {

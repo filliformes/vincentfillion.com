@@ -37,6 +37,7 @@ JOBS = {
     "ensemble-osc":    ("Fichiers du site/presse/p03-1.jpg", 1200),
     "ensemble-live":   ("Fichiers du site/presse/p11-1.jpg", 1800),
     "tumultes-visuel": ("Fichiers du site/presse/p02-0.jpg", 1600),
+    "tumultes-boite":  ("TUMULTES/tumultes-boite.jpg", 1600),       # boîte à musique concrète, photo: Jonathan Goulet
     "cosmes":          ("Fichiers du site/cosmes.jpg", 1600),          # OCTOCOSM[E] panel + datacomposa, COSME[S] 2026
     "tumultes-6":      ("Fichiers du site/presse/p10-0.jpg", 1400),
     "octocosme-p1":    ("Fichiers du site/presse/p01-1.jpg", 1600),

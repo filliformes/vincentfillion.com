@@ -374,10 +374,15 @@ def page_project(p, lang):
   <img class="cca" src="../assets/media/cca-black-{lang}.png" alt="{fr_en(lang, 'Conseil des arts du Canada', 'Canada Council for the Arts')}" loading="lazy"></section>"""
     gallery = ""
     if gallery_keys:
-        gallery = '<section class="wrap gallery">' + "".join(
+        pc = p.get("photo_credits", {})
+        # one photographer for every photo: a single credit line under the grid instead of one per photo
+        one = len(gallery_keys) > 1 and all(g in pc for g in gallery_keys) and len({pc[g] for g in gallery_keys}) == 1
+        gallery = f'<section class="wrap gallery" data-n="{len(gallery_keys)}">' + "".join(
             f'<figure>{img(g, p["title"], sizes="(min-width: 900px) 33vw, 100vw")}'
-            + (f'<figcaption>{fr_en(lang, "photo : ", "photo: ")}{esc(p["photo_credits"][g])}</figcaption>' if g in p.get("photo_credits", {}) else "")
+            + (f'<figcaption>{fr_en(lang, "photo : ", "photo: ")}{esc(pc[g])}</figcaption>' if g in pc and not one else "")
             + '</figure>' for g in gallery_keys) + "</section>"
+        if one:
+            gallery += f'<p class="wrap gallery-credit">{fr_en(lang, "photos : ", "photos: ")}{esc(pc[gallery_keys[0]])}</p>'
     video = ""
     # a work with a video: the main image is its thumbnail; a click swaps it for the player (main.js)
     lead_video = p.get("video", {}).get("drive", "")
