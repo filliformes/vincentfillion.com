@@ -292,7 +292,7 @@ def note_line(p, lang):
     """A project's optional second line, in italics."""
     if not p.get("note"):
         return ""
-    return f"{'<br>' if t(p.get('text', ''), lang) else ''}<i>{t(p['note'], lang)}</i>"
+    return f'<span class="ctx">{t(p["note"], lang)}</span>'
 
 
 def page_projects(lang):
@@ -425,7 +425,7 @@ def page_studio(lang):
             label, url = sv["link"]
             desc = desc.replace("{link}", f'<a href="{url}">{esc(label)}</a>')
         credits = t(sv["credits"], lang)
-        more = f'<br><i>{esc(credits)}</i>' if credits else ""
+        more = f'<span class="ctx">{esc(credits)}</span>' if credits else ""
         return f'<div><dt>{esc(t(sv["name"], lang))}</dt><dd>{desc} <span class="tools">{esc(t(sv["tools"], lang))}</span>{more}</dd></div>'
     services = "".join(service(sv) for sv in S["services"])
     creds = "".join(release_card(r, lang, small=True) for r in studio_credits())
