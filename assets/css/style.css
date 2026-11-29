@@ -90,7 +90,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .row-head h2 { font-size: 15px; font-weight: 500; }
 .row-head > a { font-size: 14px; color: var(--mute); }
 .row-head > a:hover { color: var(--accent); }
-.group-role { margin: 0; font-size: 14px; color: var(--mute); max-width: 70ch; text-align: right; }
+.group-role { margin: 0; font-size: 14px; color: var(--mute); max-width: 104ch; text-align: right; text-wrap: balance; }
 
 /* ------------------------------------------------------------- home stage */
 .stage { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: #000; color: #fff; }
@@ -283,6 +283,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 860px) { .works-3 { grid-template-columns: repeat(2, 1fr); } .others .other { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .works-3 { grid-template-columns: 1fr; } }
 [data-seed="projects"] .block { padding-block: 18px 24px; }
+[data-seed="music"] .block { padding-block: 24px 32px; }
 [data-seed="projects"] .head { padding-bottom: 14px; }
 .date-row { grid-template-columns: 13.5rem minmax(0, 3fr) minmax(0, 1.15fr) max-content; gap: 16px 24px; }
 .date-row .date { white-space: nowrap; }

@@ -358,7 +358,7 @@ def release_card(r, lang, small=False):
     award = f'<span class="award">{esc(t(r["award"], lang))}</span>' if r.get("award") else ""
     role = "" if small else f'<span class="rel-role">{esc(t(r["role"], lang))}</span>'
     listen = C.UI["listen"][lang]
-    return f"""<article class="rel" data-album="{r['album']}">
+    return f"""<article class="rel" data-{'track' if r.get('track') else 'album'}="{r['album']}">
       <div class="cover"><img src="{cover}" alt="{esc(r['artist'])}, {esc(r['title'])}" loading="lazy" decoding="async" width="700" height="700">
         <button class="cover-play" type="button" aria-label="{listen} : {esc(r['artist'])}, {esc(r['title'])}">▶ {listen}</button></div>
       <a class="rel-t" href="{r['url']}" rel="noopener">{esc(r['title'])}</a>

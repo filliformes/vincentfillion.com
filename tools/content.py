@@ -258,9 +258,10 @@ OCTOCOSME = {
 # ------------------------------------------------------------------- music
 # Source: CV artistique 2026 + dossier de presse 2026. Covers are Bandcamp art ids
 # (served from f4.bcbits.com/img/a<art>_16.jpg), album ids feed the embed player.
-def R(artist, title, year, album, url, art, role, label=None, award=None):
+def R(artist, title, year, album, url, art, role, label=None, award=None, track=False):
+    # track=True : a single Bandcamp track (its id goes in `album`, the player takes track=)
     return {"artist": artist, "title": title, "year": year, "album": album, "url": url,
-            "art": art, "role": role, "label": label, "award": award}
+            "art": art, "role": role, "label": label, "award": award, "track": track}
 
 MUSIC = {
     "intro": {
@@ -310,6 +311,8 @@ MUSIC = {
                   {"fr": "performance, production, réalisation, enregistrement, mixage, matriçage", "en": "performance, production, recording, mixing, mastering"}),
                 R("Punir les corps", "In Vibro", "2021", "2231731941", "https://punirlescorps.bandcamp.com/album/in-vibro", "2603061384",
                   {"fr": "performance, production, mixage", "en": "performance, production, mixing"}),
+                R("Lucky Lex", "Distance", "2020", "1348300601", "https://luckylex.bandcamp.com/track/distance", "3574939686",
+                  {"fr": "composition, enregistrement des voix, mixage", "en": "composition, vocal recording, mixing"}, track=True),
                 R("VAPEUR", "l'indifférence", "2017", "175599497", "https://vapeur.bandcamp.com/album/lindiff-rence-2", "2571038608",
                   {"fr": "performance, enregistrement, production, mixage", "en": "performance, recording, production, mixing"}),
                 R("VAPEUR", "l'effort", "2016", "4166070360", "https://vapeur.bandcamp.com/album/leffort", "0579795824",

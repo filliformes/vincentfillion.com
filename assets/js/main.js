@@ -338,7 +338,7 @@
     const card = btn.closest('.rel'), cover = btn.parentElement;
     const bg = (css('--bg') || '#ffffff').replace('#', ''), link = (css('--accent') || '#e2401c').replace('#', '');
     const f = document.createElement('iframe');
-    f.src = 'https://bandcamp.com/EmbeddedPlayer/album=' + card.dataset.album + '/size=large/bgcol=' + bg + '/linkcol=' + link + '/tracklist=true/artwork=small/transparent=true/';
+    f.src = 'https://bandcamp.com/EmbeddedPlayer/' + (card.dataset.track ? 'track=' + card.dataset.track : 'album=' + card.dataset.album) + '/size=large/bgcol=' + bg + '/linkcol=' + link + '/tracklist=true/artwork=small/transparent=true/';
     f.title = card.querySelector('.rel-t').textContent; f.setAttribute('seamless', ''); f.allow = 'autoplay';
     cover.replaceChildren(f);
   }));
